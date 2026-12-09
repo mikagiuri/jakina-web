@@ -4048,7 +4048,7 @@ KAPITULUAK["01ma_05geometria1"] = {
      "blokeak": [
       {
        "mota": "testua",
-       "html": "Argazkitik osatua (<code>ALGEBRA_ENE2013_0056</code>, 110-111 orriak; rotulua &quot;ALJEBRA IRAIDE&quot). <strong>IRAIDE</strong> unibertsitateko aljebrako irakaslea da (<strong>hirugarren iturria</strong> baieztatua: ez Chusa/Newton, ez Leo/Landeta). Ekuazio parametrikoak eta errango-baldintza (<math display=\"inline\"><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></math> ekuazio) <strong>zuzenak</strong> dira. Zuzenketarik ez aplikatu. Ikus <code>koadernoa_algebra2013_alg_0056.typ</code>."
+       "html": "Argazkitik osatua (<code>ALGEBRA_ENE2013_0056</code>, 110-111 orriak; rotulua &quot;ALJEBRA IRAIDE&quot;). <strong>IRAIDE</strong> unibertsitateko aljebrako irakaslea da (<strong>hirugarren iturria</strong> baieztatua: ez Chusa/Newton, ez Leo/Landeta). Ekuazio parametrikoak eta errango-baldintza (<math display=\"inline\"><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></math> ekuazio) <strong>zuzenak</strong> dira. Zuzenketarik ez aplikatu. Ikus <code>koadernoa_algebra2013_alg_0056.typ</code>."
       }
      ]
     },

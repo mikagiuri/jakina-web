@@ -657,66 +657,31 @@ KAPITULUAK["03mm_06probabilitatea"] = {
          "goiburua": [],
          "lerroak": [
           [
-           "// T4 REORG (2026-08-28): columns 1 → 5 (errenkadek 5 gelaxka dituzte)\n            columns: 5"
-          ],
-          [
+           "",
+           "SETA",
+           "VOVO",
+           "ADI",
            ""
           ],
           [
-           "SETA"
-          ],
-          [
-           "VOVO"
-          ],
-          [
-           "ADI"
-          ],
-          [
-           ""
-          ],
-          [
-           "IS"
-          ],
-          [
-           "400"
-          ],
-          [
-           "200"
-          ],
-          [
-           "400"
-          ],
-          [
+           "IS",
+           "400",
+           "200",
+           "400",
            "1 000"
           ],
           [
-           "EZ IS"
-          ],
-          [
-           "49 600"
-          ],
-          [
-           "19 800"
-          ],
-          [
-           "29 600"
-          ],
-          [
+           "EZ IS",
+           "49 600",
+           "19 800",
+           "29 600",
            "99 000"
           ],
           [
-           ""
-          ],
-          [
-           "50 000"
-          ],
-          [
-           "20 000"
-          ],
-          [
-           "30 000"
-          ],
-          [
+           "",
+           "50 000",
+           "20 000",
+           "30 000",
            "100 000"
           ]
          ]
@@ -6497,7 +6462,7 @@ KAPITULUAK["03mm_06probabilitatea"] = {
    "blokeak": [
     {
      "mota": "testua",
-     "html": "CAx koaderno horiaren 31. orrialdea, <strong>orri bakarra</strong>.  Orria osorik *gaztelaniaz* dago. Orain arte ingelesa ($1$-$17$, $22$-$25$) eta euskara ($18$-$21$, $26$-$29$) txandakatzen ziren; hemen *hirugarrena* agertzen da. Hizkuntza-araua berretsi behar da: ez dira bi hizkuntza, *hiru* baizik, eta bakoitzak momentuan kopiatzen ari den materiala laguntzen du —irudiz irudi egiaztatzekoa, ez aurrekotik heredatzekoa—. Gaia ere aldatzen da: EDPak utzi eta *konbinatoriara* itzultzen da, $1$-$21$.eko probabilitatearen oinarria. "
+     "html": "CAx koaderno horiaren 31. orrialdea, <strong>orri bakarra</strong>. <strong>⭐⭐ Koadernoaren hirugarren hizkuntza (gaztelania).</strong> Orria osorik <strong>gaztelaniaz</strong> dago. Orain arte ingelesa (<math display=\"inline\"><mn>1</mn></math>-<math display=\"inline\"><mn>17</mn></math>, <math display=\"inline\"><mn>22</mn></math>-<math display=\"inline\"><mn>25</mn></math>) eta euskara (<math display=\"inline\"><mn>18</mn></math>-<math display=\"inline\"><mn>21</mn></math>, <math display=\"inline\"><mn>26</mn></math>-<math display=\"inline\"><mn>29</mn></math>) txandakatzen ziren; hemen <strong>hirugarrena</strong> agertzen da. Hizkuntza-araua berretsi behar da: ez dira bi hizkuntza, <strong>hiru</strong> baizik, eta bakoitzak momentuan kopiatzen ari den materiala laguntzen du —irudiz irudi egiaztatzekoa, ez aurrekotik heredatzekoa—. Gaia ere aldatzen da: EDPak utzi eta <strong>konbinatoriara</strong> itzultzen da, <math display=\"inline\"><mn>1</mn></math>-<math display=\"inline\"><mn>21</mn></math>.eko probabilitatearen oinarria."
     },
     {
      "mota": "testua",
@@ -6782,7 +6747,7 @@ KAPITULUAK["03mm_06probabilitatea"] = {
    "blokeak": [
     {
      "mota": "testua",
-     "html": "CAx koaderno horiaren 34. orrialdea, <strong>orri bakarra</strong>, <strong>gaztelaniaz</strong>.  Hau da CAx koadernoaren *azken unitatea* ($21/21$) eta metodo matematikoetako koaderno berrien *corpus osoaren azkena* ($161/161$). Konbinatoria-blokea ($31$-$34$) lau orrialdetan ixten da. Bi problema klasikorekin bukatzen da, sailkapenaren *bi muturrak*: ordenatua eta errepikapenez (urtebetetzeak) eta ordenagabea, errepikapenik gabe (Morse). "
+     "html": "CAx koaderno horiaren 34. orrialdea, <strong>orri bakarra</strong>, <strong>gaztelaniaz</strong>. <strong>⭐⭐ Corpusaren azken orria.</strong> Hau da CAx koadernoaren <strong>azken unitatea</strong> (<math display=\"inline\"><mfrac><mn>21</mn><mn>21</mn></mfrac></math>) eta metodo matematikoetako koaderno berrien <strong>corpus osoaren azkena</strong> (<math display=\"inline\"><mfrac><mn>161</mn><mn>161</mn></mfrac></math>). Konbinatoria-blokea (<math display=\"inline\"><mn>31</mn></math>-<math display=\"inline\"><mn>34</mn></math>) lau orrialdetan ixten da. Bi problema klasikorekin bukatzen da, sailkapenaren <strong>bi muturrak</strong>: ordenatua eta errepikapenez (urtebetetzeak) eta ordenagabea, errepikapenik gabe (Morse)."
     },
     {
      "mota": "izenburua",
@@ -6806,7 +6771,7 @@ KAPITULUAK["03mm_06probabilitatea"] = {
     },
     {
      "mota": "testua",
-     "html": "Hemen <math display=\"inline\"><mrow><mi>m</mi><mo>&gt;</mo><mi>n</mi></mrow></math> ez da eragozpena (errepikapenez, mugarik gabe hauta daiteke).  Zenbaki hau *urtebetetzeen paradoxaren* izendatzailea da hain zuzen. «Denak desberdinak» kasuaren zenbakitzailea $V_(365,10) = 365 dot 364 dots.h 356$ litzateke, eta zatidurak taldean bat-etortzerik *ez* izateko probabilitatea ematen du: hamar lagunentzat $V_(365,10) \\/ 365^10 approx &quot;0,883&quot;$ (hots, $% 88$ inguru desberdinak, $% 12$ bat-etortzeren bat). Eskuizkribuak banaketa-kopurua bakarrik kalkulatzen du —enuntziatuak eskatzen duena—, baina problema jarraipen hori gogoan hartuta dago aukeratua, koadernoaren hasierako probabilitate-orrialdeekin bat. "
+     "html": "Hemen <math display=\"inline\"><mrow><mi>m</mi><mo>&gt;</mo><mi>n</mi></mrow></math> ez da eragozpena (errepikapenez, mugarik gabe hauta daiteke). <strong>⭐ Testuingurua: urtebetetzeen paradoxa.</strong> Zenbaki hau <strong>urtebetetzeen paradoxaren</strong> izendatzailea da hain zuzen. «Denak desberdinak» kasuaren zenbakitzailea <math display=\"inline\"><mrow><msub><mi>V</mi><mrow><mn>365</mn><mo>,</mo><mn>10</mn></mrow></msub><mo>=</mo><mn>365</mn><mo>⋅</mo><mn>364</mn><mi>…</mi><mn>356</mn></mrow></math> litzateke, eta zatidurak taldean bat-etortzerik <strong>ez</strong> izateko probabilitatea ematen du: hamar lagunentzat <math display=\"inline\"><mrow><msub><mi>V</mi><mrow><mn>365</mn><mo>,</mo><mn>10</mn></mrow></msub><mi>/</mi><msup><mn>365</mn><mn>10</mn></msup><mo>≈</mo><mspace width=\"0.222em\"></mspace><mn>0</mn><mo>,</mo><mn>883</mn></mrow></math> (hots, <math display=\"inline\"><mrow><mi>%</mi><mn>88</mn></mrow></math> inguru desberdinak, <math display=\"inline\"><mrow><mi>%</mi><mn>12</mn></mrow></math> bat-etortzeren bat). Eskuizkribuak banaketa-kopurua bakarrik kalkulatzen du —enuntziatuak eskatzen duena—, baina problema jarraipen hori gogoan hartuta dago aukeratua, koadernoaren hasierako probabilitate-orrialdeekin bat."
     },
     {
      "mota": "izenburua",

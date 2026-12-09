@@ -2833,7 +2833,7 @@ KAPITULUAK["02k1_01kimika"] = {
      "blokeak": [
       {
        "mota": "testua",
-       "html": "Teoria-eskeletoa OSATUTA (2026-07-23, 6 kapitulu): oinarriak/ estekiometria/disoluzioak, lotura kimikoa, zinetika, termokimika (M22-ra mugatua), azido-base orekak, hauspeaketa eta erredoxa. Geratzen dena: ariketa-bankuak ustiatzea — <code>Kimika/</code> (242 argazki, azterketa ebatziak), <code>QUMIIICA/</code> (ES, &quot;pdf javi&quot), <code>Kimikakoproblemak</code> (UEU, erreferentzia gisa) — eta fase-oreka/ propietate koligatiboen sakontzea nahi izanez gero (4. gaia). Plana §4."
+       "html": "Teoria-eskeletoa OSATUTA (2026-07-23, 6 kapitulu): oinarriak/ estekiometria/disoluzioak, lotura kimikoa, zinetika, termokimika (M22-ra mugatua), azido-base orekak, hauspeaketa eta erredoxa. Geratzen dena: ariketa-bankuak ustiatzea — <code>Kimika/</code> (242 argazki, azterketa ebatziak), <code>QUMIIICA/</code> (ES, &quot;pdf javi&quot;), <code>Kimikakoproblemak</code> (UEU, erreferentzia gisa) — eta fase-oreka/ propietate koligatiboen sakontzea nahi izanez gero (4. gaia). Plana §4."
       }
      ]
     }

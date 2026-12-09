@@ -116,7 +116,7 @@ function loadKapitulua(g){
   if (!KATALOGOA[gakoa] || !KATALOGOA[gakoa].eskuragarri){
     body.innerHTML = '<p class="hutsik">Este capítulo aún no está en la web.</p>'; toc.innerHTML = ""; return;
   }
-  if (body.dataset.gakoa === gakoa){ kapAtalera(atala || null); return; }
+  if (body.dataset.gakoa === gakoa && KAPITULUAK[gakoa]){ kapOrriaErakutsi(gakoa, KAPITULUAK[gakoa], atala || null); return; }
   // (UX 2026-10-20) kargatzeko eskeletoa: goiburua (katalogotik) jada margotuta, edukirik ez desplazatzeko
   const kat0 = KATALOGOA[gakoa];
   const goibHtml = '<div class="theory-head"><span class="kick" style="color:var(--accent)">' +
@@ -125,36 +125,8 @@ function loadKapitulua(g){
     '<div class="kap-eskeleto" aria-hidden="true"><span class="sk sk-l"></span><span class="sk sk-m"></span><span class="sk sk-l"></span><span class="sk sk-s"></span></div>' +
     '<p class="hutsik kap-kargatzen">Cargando…</p>';
   kapKargatu(gakoa).then(k => {
-    const kat = KATALOGOA[gakoa];
-    // (web-jakina-7) toggle Leer/Estudiar SOLO si el capítulo tiene datos de estudio (window.IKASGAI)
-    const ikasgaiHtml = (window.IKASGAI && window.IKASGAI[gakoa])
-      ? '<div class="kap-ikasgai" role="group" aria-label="Modo"><span class="on">Leer</span><a href="#ikasi/' + gakoa + '">Estudiar</a></div>'
-      : '';
-    const head = '<div class="theory-head"><span class="kick" style="color:var(--accent)">' + esc(kat.aroa ? kat.aroa + ". etapa · " + kat.maila : kat.azpititulua) +
-      '</span><h1>' + esc(k.azala) + '</h1>' + ikasgaiHtml + '</div>';
-    const sarrera = k.sarrera.map(b => blokeaHtml(b, k)).join("");
-    const atalak = k.atalak.map(a => '<h2 id="' + a.id + '" class="maila' + a.maila + '">' + a.izenburua + "</h2>" + a.blokeak.map(b => blokeaHtml(b, k)).join("")).join("");
-    const gakoak = Object.keys(KATALOGOA), i = gakoak.indexOf(gakoa);
-    // (UX 2026-10-20) aurrekoa/hurrengoa txarteletan, lab_iesmdb-ren erara
-    const nav = '<nav class="kap-nav" aria-label="Kapituluen artean">' +
-      (i > 0 ? '<a class="kap-nav-a" href="#kapitulua/' + gakoak[i - 1] + '"><small>← Anterior</small>' + esc(KATALOGOA[gakoak[i - 1]].azala) + "</a>" : "<span></span>") +
-      (i < gakoak.length - 1 ? '<a class="kap-nav-a" href="#kapitulua/' + gakoak[i + 1] + '"><small>Siguiente →</small>' + esc(KATALOGOA[gakoak[i + 1]].azala) + "</a>" : "") + "</nav>";
-    body.innerHTML = head + sarrera + atalak +
-      '<p class="kap-iturburua">Fuente: <code>edicion2/' + esc(k.iturburua) + "</code> (JAKINA, Typst). Los datos de la web los genera <code>tools/konbertatu_jakina.py</code>.</p>" + nav;
     body.dataset.gakoa = gakoa;
-    formulakJarri(body, k);
-    // (UX 2026-10-20) irisgarritasuna: irudi orori alt bat, ez badu (prop. 16)
-    body.querySelectorAll("img:not([alt])").forEach(im => { im.alt = "Irudia"; });
-    toc.innerHTML = '<div class="toc-title">Secciones del capítulo</div><ol>' +
-      k.atalak.map(a => '<li><a href="#kapitulua/' + gakoa + "/" + a.id + '" data-atala="' + a.id + '">' + a.izenburua.replace(/<[^>]+>/g, "") + "</a></li>").join("") + "</ol>";
-    /* (dsh-2, 19-10) zubiak B1 → Logika-txokoa: «Txokoan probatu» kaxa atal horien azpian.
-       Aditiboa eta atzeraezina; ez du datuik aldatzen. Taula zubiak_logika.js-en (dagoela konprobatuta). */
-    if (typeof ZUBIAK_LOGIKA !== "undefined" && typeof ZUBIAK_GAKOA !== "undefined" && gakoa === ZUBIAK_GAKOA) ZUBIAK_LOGIKA.forEach(z => {
-      const h = body.querySelector('h2[id="' + z.b1 + '"]'); if (!h) return;
-      if (h.nextElementSibling && h.nextElementSibling.classList && h.nextElementSibling.classList.contains("zubia")) return;
-      h.insertAdjacentHTML("afterend", '<p class="zubia"><span class="zubia-et">' + ZUBIAK_TXT.txokoan + '</span> <a href="#txokoa/' + esc(z.pieza) + '">' + esc(z.etiketa) + " →</a></p>");
-    });
-    if (atala) kapAtalera(atala);
+    kapOrriaErakutsi(gakoa, k, atala || null);
   }).catch(e => {
     console.error(e);
     // (UX 2026-10-20) errore atsegina: goiburua + «Saiatu berriz»
@@ -164,8 +136,169 @@ function loadKapitulua(g){
     if (btn) btn.addEventListener("click", () => { delete body.dataset.gakoa; loadKapitulua(g); });
   });
 }
+/* ===== Orrikatzea (2026-12-09): kapitulu bat ez da orri bakar amaigabea =====
+   Kapitulua ORRITAN banatzen da, datuak ukitu gabe (bistan bakarrik):
+   · 1. mailako izenburu bakoitzak orri berria hasten du;
+   · barruan, atal txikiak elkartu egiten dira orriak ORRI_TAMAINA karaktere inguru (4.500; hasieran 9.000 ziren, irakasleak erdira jaisteko eskatu zuen) izan arte;
+   · atal bakar bat handiegia bada, bere blokeen artean zatitzen da («(2/3)»).
+   Lehen orria aurkibidea da (sarrera + orrien zerrenda). Helbideak: #kapitulua/<gakoa> (aurkibidea),
+   #kapitulua/<gakoa>/orria-N eta, lehen bezala, #kapitulua/<gakoa>/<atalaren id> (atal hori duen orria irekitzen du). */
+const ORRI_TAMAINA = 4500;
+function kapTamaina(x){
+  return JSON.stringify(x).replace(/<math[\s\S]*?<\/math>/g, "MMMMMM").replace(/<[^>]+>/g, "").length;
+}
+function kapOrriak(k){
+  if (k._orriak) return k._orriak;
+  const tam = k.atalak.map(a => kapTamaina(a.blokeak));
+  const osoa = tam.reduce((s, x) => s + x, 0);
+  const orriak = [];
+  if (osoa <= ORRI_TAMAINA * 1.5 || k.atalak.length < 2){ k._orriak = null; return null; }   // kapitulu laburra: orri bakarra
+  const goiMaila = Math.min.apply(null, k.atalak.map(a => a.maila));
+  let unekoa = null;
+  const berria = () => { unekoa = { zatiak: [], tam: 0 }; orriak.push(unekoa); };
+  k.atalak.forEach((a, i) => {
+    if (tam[i] > ORRI_TAMAINA * 1.6 && a.blokeak.length > 1){
+      // atal handiegia: bere blokeen artean zatitu
+      const zatiak = []; let z = [], zt = 0;
+      a.blokeak.forEach(b => {
+        const bt = kapTamaina(b);
+        if (z.length && zt + bt > ORRI_TAMAINA){ zatiak.push(z); z = []; zt = 0; }
+        z.push(b); zt += bt;
+      });
+      if (z.length){ if (zatiak.length && zt < 1200) zatiak[zatiak.length - 1] = zatiak[zatiak.length - 1].concat(z); else zatiak.push(z); }   // buztan laburra aurreko zatiari
+      // izenburu hutsen ondoren (goiko mailakoa, edukirik gabe) lehen zatia orri berean doa
+      const itsatsi = unekoa && unekoa.tam < 1500 && unekoa.zatiak.length && a.maila !== goiMaila;
+      zatiak.forEach((bl, n) => {
+        if (!(n === 0 && itsatsi)) berria();
+        unekoa.zatiak.push({ a: a, blokeak: bl, n: n + 1, guztira: zatiak.length });
+        unekoa.tam += ORRI_TAMAINA;
+      });
+      return;
+    }
+    if (!unekoa || a.maila === goiMaila || (unekoa.tam > 300 && unekoa.tam + tam[i] > ORRI_TAMAINA * 1.25)) berria();
+    unekoa.zatiak.push({ a: a, blokeak: a.blokeak, n: 1, guztira: 1 });
+    unekoa.tam += tam[i];
+  });
+  // orri ia hutsak (atal labur bat bakarrik, goi-mailako izenbururik gabe) aurreko orriari erantsi
+  for (let i = orriak.length - 1; i > 0; i--){
+    const o = orriak[i], z0 = o.zatiak[0];
+    const benetan = o.zatiak.reduce((s, z) => s + kapTamaina(z.blokeak), 0);
+    if (benetan < 1000 && z0.a.maila !== goiMaila && z0.n === 1 && o.zatiak.every(z => z.guztira === 1)){
+      orriak[i - 1].zatiak = orriak[i - 1].zatiak.concat(o.zatiak); orriak.splice(i, 1);
+    }
+  }
+  k._orriak = orriak;
+  return orriak;
+}
+/* (2026-12-09) Oin-oharrak: datuetan paragrafo barruan datoz, kortxete artean («…detektatu[Badaude…]»), eta
+   irakurketa eteten dute. Bistan zenbaki txiki bihurtzen dira; sakatuta, oharra bertan zabaltzen da.
+   Labur-laburrak (jatorrizko orrialde-zenbakiak, «[123]») bere horretan uzten dira. */
+function kapOinOharrak(body){
+  let n = 0;
+  body.querySelectorAll("span.j-oin").forEach(s => {
+    if (s.textContent.length < 40) return;
+    n++;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "j-oin-b"; b.textContent = String(n);
+    b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-label", "Nota " + n);
+    const o = document.createElement("span");
+    o.className = "j-oin-t"; o.hidden = true;
+    o.innerHTML = s.innerHTML.replace(/^\[/, "").replace(/\]$/, "");
+    s.replaceWith(b, o);
+    b.addEventListener("click", () => { o.hidden = !o.hidden; b.setAttribute("aria-expanded", String(!o.hidden)); });
+  });
+}
+function kapTestuHutsa(html){
+  // izenburu baten testu soila (formulak barne): etiketak kenduta eta entitateak ebatzita («&#8289;» ez agertzeko)
+  const d = document.createElement("div"); d.innerHTML = html;
+  return d.textContent.replace(/[\u2061-\u2064]/g, "").replace(/\s+/g, " ").trim();
+}
+function kapOrriIzena(o){
+  const z = o.zatiak[0];
+  return kapTestuHutsa(z.a.izenburua) + (z.guztira > 1 ? " (" + z.n + "/" + z.guztira + ")" : "");
+}
+function kapOrriaErakutsi(gakoa, k, non){
+  const body = document.getElementById("kapbody"), toc = document.getElementById("kaptoc");
+  const kat = KATALOGOA[gakoa], orriak = kapOrriak(k);
+  // zein orri? «orria-N», atal baten id-a, edo ezer ez (aurkibidea)
+  let zenb = 0, atalId = null;
+  if (orriak && non){
+    const m = /^orria-(\d+)$/.exec(non);
+    if (m) zenb = Math.max(1, Math.min(orriak.length, +m[1]));
+    else {
+      const i = orriak.findIndex(o => o.zatiak.some(z => z.a.id === non));
+      if (i >= 0){ zenb = i + 1; if (orriak[i].zatiak[0].a.id !== non) atalId = non; }
+    }
+  } else if (!orriak && non) atalId = non;
+  const ikasgaiHtml = (window.IKASGAI && window.IKASGAI[gakoa])
+    ? '<div class="kap-ikasgai" role="group" aria-label="Modo"><span class="on">Leer</span><a href="#ikasi/' + gakoa + '">Estudiar</a></div>'
+    : '';
+  const kick = esc(kat.aroa ? kat.aroa + ". etapa · " + kat.maila : kat.azpititulua);
+  const atalHtml = z => '<h2 id="' + z.a.id + '" class="maila' + z.a.maila + '">' + z.a.izenburua +
+    (z.guztira > 1 ? ' <span class="kap-zatia">(' + z.n + "/" + z.guztira + ")</span>" : "") + "</h2>" + z.blokeak.map(b => blokeaHtml(b, k)).join("");
+  const gakoak = Object.keys(KATALOGOA).filter(x => KATALOGOA[x].eskuragarri || x === gakoa), gi = gakoak.indexOf(gakoa);   // webean ez daudenak saltatu
+  const txartela = (href, goikoa, testua) => '<a class="kap-nav-a" href="' + href + '"><small>' + goikoa + "</small>" + esc(testua) + "</a>";
+  const aurrekoKap = gi > 0 ? txartela("#kapitulua/" + gakoak[gi - 1], "← Anterior", KATALOGOA[gakoak[gi - 1]].azala) : "<span></span>";
+  const hurrengoKap = gi < gakoak.length - 1 ? txartela("#kapitulua/" + gakoak[gi + 1], "Siguiente →", KATALOGOA[gakoak[gi + 1]].azala) : "";
+  // (2026-12-09) «Iturburua» oina: datuetan dago, ikasleari ezkutatuta (j-barne); ?barne=1ekin ikusten da
+  const iturburua = '<p class="kap-iturburua j-barne">Iturburua: <code class="j-barne">edicion2/' + esc(k.iturburua) + "</code> (JAKINA, Typst).</p>";
+  let html;
+  if (!orriak){
+    // kapitulu laburra: lehen bezala, dena orri batean
+    html = '<div class="theory-head"><span class="kick" style="color:var(--accent)">' + kick + '</span><h1>' + esc(k.azala) + '</h1>' + ikasgaiHtml + '</div>' +
+      k.sarrera.map(b => blokeaHtml(b, k)).join("") + k.atalak.map(a => atalHtml({ a: a, blokeak: a.blokeak, n: 1, guztira: 1 })).join("") +
+      iturburua + '<nav class="kap-nav" aria-label="Kapituluen artean">' + aurrekoKap + hurrengoKap + "</nav>";
+  } else if (!zenb){
+    // aurkibidea: sarrera + orrien zerrenda (orri bakoitzaren atalekin)
+    const zerrenda = '<ol class="kap-aurkibidea">' + orriak.map((o, i) => {
+      const besteak = o.zatiak.slice(1).filter(z => z.n === 1).map(z => kapTestuHutsa(z.a.izenburua));
+      return '<li><a href="#kapitulua/' + gakoa + "/orria-" + (i + 1) + '"><span class="kap-aurk-z">' + (i + 1) + '</span><span class="kap-aurk-t">' + esc(kapOrriIzena(o)) +
+        (besteak.length ? '<small>' + besteak.map(esc).join(" · ") + "</small>" : "") + "</span></a></li>";
+    }).join("") + "</ol>";
+    html = '<div class="theory-head"><span class="kick" style="color:var(--accent)">' + kick + '</span><h1>' + esc(k.azala) + '</h1>' + ikasgaiHtml + '</div>' +
+      k.sarrera.map(b => blokeaHtml(b, k)).join("") +
+      '<h2 class="kap-aurk-izenb">Páginas del capítulo</h2>' + zerrenda + iturburua +
+      '<nav class="kap-nav" aria-label="Kapituluen artean">' + aurrekoKap +
+      txartela("#kapitulua/" + gakoa + "/orria-1", "Empezar a leer →", kapOrriIzena(orriak[0])) + "</nav>";
+  } else {
+    const o = orriak[zenb - 1];
+    const aurr = zenb > 1 ? txartela("#kapitulua/" + gakoa + "/orria-" + (zenb - 1), "← Página anterior", kapOrriIzena(orriak[zenb - 2]))
+      : txartela("#kapitulua/" + gakoa, "← Índice", k.azala);
+    const hurr = zenb < orriak.length ? txartela("#kapitulua/" + gakoa + "/orria-" + (zenb + 1), "Página siguiente →", kapOrriIzena(orriak[zenb]))
+      : (hurrengoKap ? hurrengoKap.replace("Siguiente →", "Capítulo siguiente →") : "");
+    html = '<div class="theory-head kap-head-txikia"><a class="kick kap-gora" href="#kapitulua/' + gakoa + '">↑ ' + esc(k.azala) + '</a>' +
+      '<span class="kap-orri-zenb">' + zenb + " / " + orriak.length + '</span>' + ikasgaiHtml + '</div>' +
+      o.zatiak.map(atalHtml).join("") +
+      '<nav class="kap-nav" aria-label="Entre páginas">' + aurr + hurr + "</nav>";
+  }
+  body.innerHTML = html;
+  body.dataset.orria = String(zenb);
+  formulakJarri(body, k);
+  kapOinOharrak(body);
+  if (window.jakinaBarnekoak) window.jakinaBarnekoak(body);
+  // (UX 2026-10-20) irisgarritasuna: irudi orori alt bat, ez badu (prop. 16)
+  body.querySelectorAll("img:not([alt])").forEach(im => { im.alt = "Irudia"; });
+  // alboko aurkibidea: orriak (orrikatuta badago) edo atalak (kapitulu laburra)
+  toc.classList.toggle("kap-toc-orriak", !!orriak);
+  toc.innerHTML = orriak
+    ? '<div class="toc-title">Páginas del capítulo</div><ol>' +
+      '<li><a href="#kapitulua/' + gakoa + '" aria-current="' + (!zenb) + '">Índice</a></li>' +
+      orriak.map((o, i) => '<li><a href="#kapitulua/' + gakoa + "/orria-" + (i + 1) + '" aria-current="' + (zenb === i + 1) + '"' + (zenb === i + 1 ? ' class="active"' : "") + ">" +
+        esc(kapOrriIzena(o)) + "</a></li>").join("") + "</ol>"
+    : '<div class="toc-title">Secciones del capítulo</div><ol>' +
+      k.atalak.map(a => '<li><a href="#kapitulua/' + gakoa + "/" + a.id + '" data-atala="' + a.id + '">' + a.izenburua.replace(/<[^>]+>/g, "") + "</a></li>").join("") + "</ol>";
+  /* (dsh-2, 19-10) zubiak B1 → Logika-txokoa: «Txokoan probatu» kaxa atal horien azpian.
+     Aditiboa eta atzeraezina; ez du datuik aldatzen. Taula zubiak_logika.js-en (dagoela konprobatuta). */
+  if (typeof ZUBIAK_LOGIKA !== "undefined" && typeof ZUBIAK_GAKOA !== "undefined" && gakoa === ZUBIAK_GAKOA) ZUBIAK_LOGIKA.forEach(z => {
+    const h = body.querySelector('h2[id="' + z.b1 + '"]'); if (!h) return;
+    if (h.nextElementSibling && h.nextElementSibling.classList && h.nextElementSibling.classList.contains("zubia")) return;
+    h.insertAdjacentHTML("afterend", '<p class="zubia"><span class="zubia-et">' + ZUBIAK_TXT.txokoan + '</span> <a href="#txokoa/' + esc(z.pieza) + '">' + esc(z.etiketa) + " →</a></p>");
+  });
+  const aktiboa = toc.querySelector("a.active"); if (aktiboa && aktiboa.scrollIntoView) aktiboa.scrollIntoView({ block: "nearest" });
+  if (atalId) kapAtalera(atalId); else window.scrollTo(0, 0);
+}
 function kapAtalera(id){
   const h = id && document.getElementById(id); if (h) h.scrollIntoView({ block: "start" });
-  document.querySelectorAll("#kaptoc a").forEach(a => a.setAttribute("aria-current", a.dataset.atala === id ? "true" : "false"));
+  document.querySelectorAll("#kaptoc a[data-atala]").forEach(a => a.setAttribute("aria-current", a.dataset.atala === id ? "true" : "false"));
 }
 window.loadKapitulua = loadKapitulua;

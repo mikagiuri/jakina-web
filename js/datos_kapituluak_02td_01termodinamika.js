@@ -77,7 +77,7 @@ KAPITULUAK["02td_01termodinamika"] = {
    "blokeak": [
     {
      "mota": "testua",
-     "html": "Gaien ondoko erreferentziak bibliografiako siglak dira (ikus @termo-biblio[]. atala): ZE-<math display=\"inline\"><mi>n</mi></math> Zemansky-ren <math display=\"inline\"><mi>n</mi></math>. kapitulua, CA2-<math display=\"inline\"><mi>n</mi></math> Callen-en bigarren edizioarena, MB-<math display=\"inline\"><mi>n</mi></math> Bailyn-ena."
+     "html": "Gaien ondoko erreferentziak bibliografiako siglak dira (ikus «Bibliografia» atala): ZE-<math display=\"inline\"><mi>n</mi></math> Zemansky-ren <math display=\"inline\"><mi>n</mi></math>. kapitulua, CA2-<math display=\"inline\"><mi>n</mi></math> Callen-en bigarren edizioarena, MB-<math display=\"inline\"><mi>n</mi></math> Bailyn-ena."
     },
     {
      "mota": "gai-kutxa",

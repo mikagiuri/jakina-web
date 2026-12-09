@@ -77,7 +77,7 @@ KAPITULUAK["02td_01termodinamika"] = {
    "blokeak": [
     {
      "mota": "testua",
-     "html": "Las referencias que acompañan a los temas son siglas de la bibliografía (véase la sección @termo-biblio[].): ZE-<math display=\"inline\"><mi>n</mi></math> capítulo <math display=\"inline\"><mi>n</mi></math>. de Zemansky, CA2-<math display=\"inline\"><mi>n</mi></math> de la segunda edición de Callen, MB-<math display=\"inline\"><mi>n</mi></math> de Bailyn."
+     "html": "Las referencias que acompañan a los temas son siglas de la bibliografía (véase la sección «Bibliografía»): ZE-<math display=\"inline\"><mi>n</mi></math> capítulo <math display=\"inline\"><mi>n</mi></math>. de Zemansky, CA2-<math display=\"inline\"><mi>n</mi></math> de la segunda edición de Callen, MB-<math display=\"inline\"><mi>n</mi></math> de Bailyn."
     },
     {
      "mota": "gai-kutxa",

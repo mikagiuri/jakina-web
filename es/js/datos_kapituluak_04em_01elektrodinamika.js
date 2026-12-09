@@ -2253,7 +2253,7 @@ KAPITULUAK["04em_01elektrodinamika"] = {
      "blokeak": [
       {
        "mota": "testua",
-       "html": "Cuaderno azul, <strong>Electromagnetismo I</strong>, 2013-09-11: la primera hoja distingue entre cargas puntuales y densidades lineal, superficial y volumétrica; el ejemplo 1 de la hoja 2 pide la carga total de una esfera <math display=\"inline\"><mrow><mi>ρ</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>r</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>a</mi><mi>/</mi><mi>r</mi></mrow></math>. Fotografías e. La figura es una reconstrucción editorial en CeTZ; la solución se ha reescrito a partir de la física."
+       "html": "Cuaderno azul, <strong>Electromagnetismo I</strong>, 2013-09-11: la primera hoja distingue entre cargas puntuales y densidades lineal, superficial y volumétrica; el ejemplo 1 de la hoja 2 pide la carga total de una esfera <math display=\"inline\"><mrow><mi>ρ</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>r</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>a</mi><mi>/</mi><mi>r</mi></mrow></math>. La figura es una reconstrucción editorial en CeTZ; la solución se ha reescrito a partir de la física."
       }
      ]
     }

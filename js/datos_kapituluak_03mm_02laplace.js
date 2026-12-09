@@ -903,11 +903,7 @@ KAPITULUAK["03mm_02laplace"] = {
       },
       {
        "mota": "testua",
-       "html": "<code>…_15S.jpg</code>"
-      },
-      {
-       "mota": "testua",
-       "html": ", <code>…_24S.jpg</code>, 2014-11-06): teoria errepasatua (<math display=\"inline\"><msup><mi>t</mi><mi>n</mi></msup></math>-z biderkatzea, deribatuaren eraldatua), pultsuaren planteamendua eta marrazkiak, frakzio sinpleak, alderantzizkoa lau gaitan eta zatikako forma, hasierako baldintzen egiaztapena, deribatuak eta <math display=\"inline\"><mi>π</mi></math>-ko alboko limiteak (<code>??</code> batekin eta bost zirriborro grafiko, bat okerra). Ebazpena zuzena da; hemen laburtua eta SymPy-z egiaztatua; transkripzio literala <code>he0024_0025_laplace_pulso_unitario.typ</code> fitxan (<code>output/review</code> karpeta)."
+       "html": "2014-11-06): teoria errepasatua (<math display=\"inline\"><msup><mi>t</mi><mi>n</mi></msup></math>-z biderkatzea, deribatuaren eraldatua), pultsuaren planteamendua eta marrazkiak, frakzio sinpleak, alderantzizkoa lau gaitan eta zatikako forma, hasierako baldintzen egiaztapena, deribatuak eta <math display=\"inline\"><mi>π</mi></math>-ko alboko limiteak (<code>??</code> batekin eta bost zirriborro grafiko, bat okerra). Ebazpena zuzena da; hemen laburtua eta SymPy-z egiaztatua; transkripzio literala <code>he0024_0025_laplace_pulso_unitario.typ</code> fitxan (<code>output/review</code> karpeta)."
       }
      ]
     },
@@ -2749,11 +2745,11 @@ KAPITULUAK["03mm_02laplace"] = {
      "blokeak": [
       {
        "mota": "testua",
-       "html": "«Hojas escaneadas 2026-09-01» corpusa, HE0005–HE0006 ("
+       "html": "«Hojas escaneadas 2026-09-01» corpusa, HE0005–HE0006"
       },
       {
        "mota": "testua",
-       "html": "): «LAPLACEREN TRANSFORMATUA: AZTERKETETAKO ARIKETAK» orri inprimatua, hamasei enuntziatu ebazpenik gabe; marjinetan egiaztapen-markak (1, 2, 3, 5, 6 eta 7), 2.ean baldintza biribilduta eta 4.aren ondoan «FALTA / COMPROBAR» oharra. Inprimakiko «hastapen-baldintzapen» (5, 6) isilean zuzenduta. 7. ariketak bertsio laburra du beherago ere, CG-01 koadernoko eranskinean (123.–124. orriak); 14.aren enuntziatuko «aurreko kapituluko 15. ariketa» aipamena edizio zaharreko zenbakiari dagokio. Ebazpen guztiak hemen eginak dira eta SymPy-z (tramoz tramoko hondarra, hasierako baldintzak, jarraitutasuna, eraldatutako ekuazioa, frakzio sinpleak) eta zenbakizko integrazio independentez egiaztatuak ("
+       "html": ": «LAPLACEREN TRANSFORMATUA: AZTERKETETAKO ARIKETAK» orri inprimatua, hamasei enuntziatu ebazpenik gabe; marjinetan egiaztapen-markak (1, 2, 3, 5, 6 eta 7), 2.ean baldintza biribilduta eta 4.aren ondoan «FALTA / COMPROBAR» oharra. Inprimakiko «hastapen-baldintzapen» (5, 6) isilean zuzenduta. 7. ariketak bertsio laburra du beherago ere, CG-01 koadernoko eranskinean (123.–124. orriak); 14.aren enuntziatuko «aurreko kapituluko 15. ariketa» aipamena edizio zaharreko zenbakiari dagokio. Ebazpen guztiak hemen eginak dira eta SymPy-z (tramoz tramoko hondarra, hasierako baldintzak, jarraitutasuna, eraldatutako ekuazioa, frakzio sinpleak) eta zenbakizko integrazio independentez egiaztatuak ("
       },
       {
        "mota": "testua",
@@ -4506,15 +4502,11 @@ KAPITULUAK["03mm_02laplace"] = {
      "blokeak": [
       {
        "mota": "testua",
-       "html": "«Hojas escaneadas 2026-09-01» corpusa, HE0027–HE0030 ("
+       "html": "«Hojas escaneadas 2026-09-01» corpusa, HE0027–HE0030"
       },
       {
        "mota": "testua",
-       "html": "<code>…_38S.jpg</code>"
-      },
-      {
-       "mota": "testua",
-       "html": ", <code>…_54S.jpg</code>, <code>…_02_24_01S.jpg</code>): problema bera ezabaketaz eta ordezkapenez ebatzia, bi akats jarraian (HE0027-n <math display=\"inline\"><mrow><mi>X</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>s</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>-ren zenbakitzaile askea <math display=\"inline\"><mrow><mn>6</mn><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>s</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math> idatzia, <math display=\"inline\"><mrow><mi>s</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>s</mi><mo>+</mo><mn>1</mn><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math> behar da; HE0028-n lau poloko deskonposizio oker bat), eta gero soluzio zuzena bi tarteetan ordezkatuz egiaztatua (HE0029) eta <math display=\"inline\"><mrow><mi>t</mi><mo>=</mo><mn>2</mn></mrow></math>-ko limiteak (HE0030). Egiaztapena da hemen jasotakoa; SymPy-z berretsia (2026-09-03, eta berriro 2026-09-06). Bigarren kotejua 2026-09-06an egina, lau orriak hitzez hitz irakurrita: HE0027-ko akatsaren jatorria bikoitza da (<math display=\"inline\"><mrow><mi>x</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mn>0</mn><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mn>1</mn></mrow></math> baldintza <math display=\"inline\"><mn>2</mn></math> gisa kopiatua <math display=\"inline\"><mi>Y</mi></math> ordezkatzean, eta <math display=\"inline\"><mi>s</mi></math> faktore bat galdua <math display=\"inline\"><mrow><mi>−</mi><mn>2</mn><mi>s</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>s</mi><mo>−</mo><mn>3</mn><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math> gaian), eta HE0030-n <math display=\"inline\"><mrow><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msup><mn>2</mn><mo>+</mo></msup><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>-ren konstantean «<math display=\"inline\"><mrow><mi>−</mi><mn>3</mn><mi>/</mi><mn>35</mn></mrow></math>» idatzia dago «<math display=\"inline\"><mrow><mi>+</mi><mn>3</mn><mi>/</mi><mn>35</mn></mrow></math>» behar denean (idazketa-lapsusa: jarraitutasuna betetzen da, eskuizkribuak ✓ markatzen duen bezala). Transkripzio diplomatiko osoa (bost geruzak):"
+       "html": ": problema bera ezabaketaz eta ordezkapenez ebatzia, bi akats jarraian (HE0027-n <math display=\"inline\"><mrow><mi>X</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>s</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>-ren zenbakitzaile askea <math display=\"inline\"><mrow><mn>6</mn><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>s</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math> idatzia, <math display=\"inline\"><mrow><mi>s</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>s</mi><mo>+</mo><mn>1</mn><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math> behar da; HE0028-n lau poloko deskonposizio oker bat), eta gero soluzio zuzena bi tarteetan ordezkatuz egiaztatua (HE0029) eta <math display=\"inline\"><mrow><mi>t</mi><mo>=</mo><mn>2</mn></mrow></math>-ko limiteak (HE0030). Egiaztapena da hemen jasotakoa; SymPy-z berretsia (2026-09-03, eta berriro 2026-09-06). Bigarren kotejua 2026-09-06an egina, lau orriak hitzez hitz irakurrita: HE0027-ko akatsaren jatorria bikoitza da (<math display=\"inline\"><mrow><mi>x</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mn>0</mn><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mn>1</mn></mrow></math> baldintza <math display=\"inline\"><mn>2</mn></math> gisa kopiatua <math display=\"inline\"><mi>Y</mi></math> ordezkatzean, eta <math display=\"inline\"><mi>s</mi></math> faktore bat galdua <math display=\"inline\"><mrow><mi>−</mi><mn>2</mn><mi>s</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>s</mi><mo>−</mo><mn>3</mn><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math> gaian), eta HE0030-n <math display=\"inline\"><mrow><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msup><mn>2</mn><mo>+</mo></msup><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>-ren konstantean «<math display=\"inline\"><mrow><mi>−</mi><mn>3</mn><mi>/</mi><mn>35</mn></mrow></math>» idatzia dago «<math display=\"inline\"><mrow><mi>+</mi><mn>3</mn><mi>/</mi><mn>35</mn></mrow></math>» behar denean (idazketa-lapsusa: jarraitutasuna betetzen da, eskuizkribuak ✓ markatzen duen bezala). Transkripzio diplomatiko osoa (bost geruzak):"
       },
       {
        "mota": "testua",

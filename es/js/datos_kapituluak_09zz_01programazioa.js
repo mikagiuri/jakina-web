@@ -40,7 +40,7 @@ KAPITULUAK["09zz_01programazioa"] = {
   },
   {
    "mota": "iturria",
-   "proiektua": "diario landeta 2 ene 2013 eta (ezker orria)",
+   "proiektua": "diario landeta 2 ene 2013 (ezker orria)",
    "xehetasuna": "COMPUTACIÓN LANDETA (landeta2), páginas 34-36, 2013/01/04 (examen): números amigos y divisores, test de primalidad, suma de primos, conversión decimal→binario y porcentaje de aparición de palabras en cadenas — transcripciones literales v3, algoritmos comprobados",
    "hizkuntza": "es"
   }
@@ -98,7 +98,7 @@ KAPITULUAK["09zz_01programazioa"] = {
      "blokeak": [
       {
        "mota": "testua",
-       "html": "Código recogido tal cual. ⚠ <strong>Correcciones (puestas sobre la mesa):</strong> (1) en <code>sumadivisores</code>, <code>suma = suma + 1</code> <strong>cuenta</strong> los divisores, no los suma — para los números amigos (cada uno igual a la suma de los divisores propios del otro) hace falta <code>suma = suma + i</code>; escrito así, <code>sonamigos</code> compararía recuentos y daría resultados erróneos (p. ej. 220 y 284 <strong>no</strong> saldrían como amigos). Igual en <code>sumaprimos</code> (<code>+ 1</code> cuenta primos; el rótulo rojo pide «suma»). Por el parecido entre el «1» manuscrito del autor (<math display=\"inline\"><mi mathvariant=\"normal\">Λ</mi></math>) y la «i», en el original podría ser también «+ i»; se ha conservado lo visible en la capa literal. (2) <code>esprimo</code> devuelve <code>True</code> para <math display=\"inline\"><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow></math> (y <math display=\"inline\"><mn>0</mn></math>), aunque <math display=\"inline\"><mn>1</mn></math> no es primo; con <code>range(1, n+1)</code> en <code>sumaprimos</code> se colaría ese <math display=\"inline\"><mn>1</mn></math> espurio. La conversión binaria es <strong>correcta</strong> (los ejemplos <math display=\"inline\"><mrow><mn>7</mn><mo>→</mo><mn>111</mn></mrow></math>, <math display=\"inline\"><mrow><mn>6</mn><mo>→</mo><mn>110</mn></mrow></math> son correctos; <code>convierte</code> es el mismo algoritmo). <strong>Fuente nueva:</strong> examen de «COMPUTACIÓN LANDETA» (no hay un módulo de computación fijado en JAKINA). Véase"
+       "html": "Código recogido tal cual. ⚠ <strong>Correcciones (propuestas):</strong> (1) en <code>sumadivisores</code>, <code>suma = suma + 1</code> <strong>cuenta</strong> los divisores, no los suma — para los números amigos (cada uno igual a la suma de los divisores propios del otro) hace falta <code>suma = suma + i</code>; escrito así, <code>sonamigos</code> compararía recuentos y daría resultados erróneos (p. ej. 220 y 284 <strong>no</strong> saldrían como amigos). Igual en <code>sumaprimos</code> (<code>+ 1</code> cuenta primos; el rótulo rojo pide «suma»). Por el parecido entre el «1» manuscrito del autor (<math display=\"inline\"><mi mathvariant=\"normal\">Λ</mi></math>) y la «i», en el original podría ser también «+ i»; se ha conservado lo visible en la capa literal. (2) <code>esprimo</code> devuelve <code>True</code> para <math display=\"inline\"><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow></math> (y <math display=\"inline\"><mn>0</mn></math>), aunque <math display=\"inline\"><mn>1</mn></math> no es primo; con <code>range(1, n+1)</code> en <code>sumaprimos</code> se colaría ese <math display=\"inline\"><mn>1</mn></math> espurio. La conversión binaria es <strong>correcta</strong> (los ejemplos <math display=\"inline\"><mrow><mn>7</mn><mo>→</mo><mn>111</mn></mrow></math>, <math display=\"inline\"><mrow><mn>6</mn><mo>→</mo><mn>110</mn></mrow></math> son correctos; <code>convierte</code> es el mismo algoritmo). <strong>Fuente nueva:</strong> examen de «COMPUTACIÓN LANDETA» (no hay un módulo de computación fijado en JAKINA). Véase"
       },
       {
        "mota": "testua",
@@ -145,7 +145,7 @@ KAPITULUAK["09zz_01programazioa"] = {
     },
     {
      "mota": "iturria",
-     "proiektua": "diario landeta 2 ene 2013 eta",
+     "proiektua": "diario landeta 2 ene 2013",
      "xehetasuna": "COMPUTACIÓN (landeta2), páginas 68-69 y 82-83, 2013/01/14-17: ficheros (r/w/a), recuento de vocales con diccionario, lista de divisores, SCILAB, alternar líneas de ficheros y juego de adivinar el número (random) — transcripciones literales v3",
      "hizkuntza": "es"
     }
@@ -570,7 +570,7 @@ KAPITULUAK["09zz_01programazioa"] = {
      "blokeak": [
       {
        "mota": "testua",
-       "html": "Completado a partir de la fotografía (<code>LANDETA1_0110</code>, páginas 218-219; &quot;COMPUTACIÓN LANDETA&quot;). La lógica es <strong>correcta</strong>. ⚠ <strong>Corrección (puesta sobre la mesa):</strong> la página original escribe el acceso al diccionario con <strong>paréntesis</strong> (<code>dic(palabra)</code>); en Python hacen falta <strong>corchetes</strong> (<code>dic[palabra]</code>). Corregido en el código. Es la <strong>versión exacta</strong> del histograma de <code>0100</code>/<code>p200</code>. Como en JAKINA no hay un módulo de computación fijado, se sitúa en el apartado <code>13_03</code> (M28). Véase <code>koadernoa_landeta1_konp_p218.typ</code>."
+       "html": "Completado a partir de la fotografía (<code>LANDETA1_0110</code>, páginas 218-219; &quot;COMPUTACIÓN LANDETA&quot;). La lógica es <strong>correcta</strong>. ⚠ <strong>Corrección (propuesta):</strong> la página original escribe el acceso al diccionario con <strong>paréntesis</strong> (<code>dic(palabra)</code>); en Python hacen falta <strong>corchetes</strong> (<code>dic[palabra]</code>). Corregido en el código. Es la <strong>versión exacta</strong> del histograma de <code>0100</code>/<code>p200</code>. Como en JAKINA no hay un módulo de computación fijado, se sitúa en el apartado <code>13_03</code> (M28). Véase <code>koadernoa_landeta1_konp_p218.typ</code>."
       }
      ]
     }
@@ -653,7 +653,7 @@ KAPITULUAK["09zz_01programazioa"] = {
      "blokeak": [
       {
        "mota": "testua",
-       "html": "Completado a partir de la fotografía (<code>NEWTON2_0071</code>, página 141; &quot;COMPUTACIÓN&quot;, EXAMEN). <strong>Buen ejemplo de control de entrada</strong> (el <code>while</code> obliga a un modelo válido). ⚠ <strong>Dos errores de código (puestos sobre la mesa):</strong> (1) la <strong>cadena de descuentos</strong> está en orden <strong>creciente</strong> (<code>&gt;= 4</code> primero), por lo que para cualquier cantidad mayor que <math display=\"inline\"><mn>4</mn></math> la captura <strong>la primera rama</strong> (<math display=\"inline\"><mn>0.9</mn></math>) y los demás <code>elif</code> (<code>0.85/0.80/0.75</code>) son <strong>inalcanzables</strong>; hace falta orden <strong>decreciente</strong> (<code>&gt;= 10</code> primero). (2) <code>else: precio = numsillas * 67</code> es <strong>inalcanzable</strong>, porque el <code>while</code> ya garantiza uno de los tres modelos. La estructura lógica está bien; los errores quedan señalados. Como no hay un módulo de computación fijado (M28), en el apartado <code>13_03</code>. Véase <code>koadernoa_newton2_konp_p140.typ</code>."
+       "html": "Completado a partir de la fotografía (<code>NEWTON2_0071</code>, página 141; &quot;COMPUTACIÓN&quot;, EXAMEN). <strong>Buen ejemplo de control de entrada</strong> (el <code>while</code> obliga a un modelo válido). ⚠ <strong>Dos errores de código (propuestos):</strong> (1) la <strong>cadena de descuentos</strong> está en orden <strong>creciente</strong> (<code>&gt;= 4</code> primero), por lo que para cualquier cantidad mayor que <math display=\"inline\"><mn>4</mn></math> la captura <strong>la primera rama</strong> (<math display=\"inline\"><mn>0.9</mn></math>) y los demás <code>elif</code> (<code>0.85/0.80/0.75</code>) son <strong>inalcanzables</strong>; hace falta orden <strong>decreciente</strong> (<code>&gt;= 10</code> primero). (2) <code>else: precio = numsillas * 67</code> es <strong>inalcanzable</strong>, porque el <code>while</code> ya garantiza uno de los tres modelos. La estructura lógica está bien; los errores quedan señalados. Como no hay un módulo de computación fijado (M28), en el apartado <code>13_03</code>. Véase <code>koadernoa_newton2_konp_p140.typ</code>."
       }
      ]
     }

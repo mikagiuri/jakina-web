@@ -3390,30 +3390,18 @@ KAPITULUAK["01ma_02matrizeak"] = {
          ],
          "lerroak": [
           [
-           "A"
-          ],
-          [
-           "250"
-          ],
-          [
+           "A",
+           "250",
            "100"
           ],
           [
-           "B"
-          ],
-          [
-           "500"
-          ],
-          [
+           "B",
+           "500",
            "180"
           ],
           [
-           "C"
-          ],
-          [
-           "1 000"
-          ],
-          [
+           "C",
+           "1 000",
            "330"
           ]
          ]
@@ -8619,7 +8607,7 @@ KAPITULUAK["01ma_02matrizeak"] = {
      "blokeak": [
       {
        "mota": "testua",
-       "html": "Completado a partir de la foto (<code>LANDETA1_0030</code>, páginas 58-59; &quot;ÁLGEBRA LANDETA&quot). La página es <strong>muy densa</strong> (letra pequeña, cálculos superpuestos, un post-it tapa una parte); aquí se presenta el <strong>método</strong>, no la aritmética borrosa del original. Verificado con SymPy: <math display=\"inline\"><mrow><mrow><mi mathvariant=\"normal\">det</mi><mo>&#8289;</mo></mrow><mi>A</mi><mo>=</mo><mn>40</mn><mo>≠</mo><mn>0</mn></mrow></math> (<math display=\"inline\"><mrow><mrow><mtext mathvariant=\"normal\">rk </mtext><mspace width=\"0.333em\"></mspace></mrow><mo>=</mo><mn>4</mn></mrow></math>) y <math display=\"inline\"><mrow><mtext mathvariant=\"normal\">rk</mtext><mo stretchy=\"false\" form=\"prefix\">(</mo><msup><mi>A</mi><mo>′</mo></msup><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mn>3</mn></mrow></math>. La forma canónica <math display=\"inline\"><mrow><mi>A</mi><mo>=</mo><mi>P</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mtable><mtr><mtd columnalign=\"center\" style=\"text-align: center\"><msub><mi>I</mi><mi>r</mi></msub></mtd><mtd columnalign=\"center\" style=\"text-align: center\"><mn>0</mn></mtd></mtr><mtr><mtd columnalign=\"center\" style=\"text-align: center\"><mn>0</mn></mtd><mtd columnalign=\"center\" style=\"text-align: center\"><mn>0</mn></mtd></mtr></mtable><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mi>Q</mi></mrow></math> (forma normal de Smith, por equivalencia) es estándar. Sin correcciones. Véase <code>koadernoa_landeta1_alg_p058.typ</code>."
+       "html": "Completado a partir de la foto (<code>LANDETA1_0030</code>, páginas 58-59; &quot;ÁLGEBRA LANDETA&quot;). La página es <strong>muy densa</strong> (letra pequeña, cálculos superpuestos, un post-it tapa una parte); aquí se presenta el <strong>método</strong>, no la aritmética borrosa del original. Verificado con SymPy: <math display=\"inline\"><mrow><mrow><mi mathvariant=\"normal\">det</mi><mo>&#8289;</mo></mrow><mi>A</mi><mo>=</mo><mn>40</mn><mo>≠</mo><mn>0</mn></mrow></math> (<math display=\"inline\"><mrow><mrow><mtext mathvariant=\"normal\">rk </mtext><mspace width=\"0.333em\"></mspace></mrow><mo>=</mo><mn>4</mn></mrow></math>) y <math display=\"inline\"><mrow><mtext mathvariant=\"normal\">rk</mtext><mo stretchy=\"false\" form=\"prefix\">(</mo><msup><mi>A</mi><mo>′</mo></msup><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mn>3</mn></mrow></math>. La forma canónica <math display=\"inline\"><mrow><mi>A</mi><mo>=</mo><mi>P</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mtable><mtr><mtd columnalign=\"center\" style=\"text-align: center\"><msub><mi>I</mi><mi>r</mi></msub></mtd><mtd columnalign=\"center\" style=\"text-align: center\"><mn>0</mn></mtd></mtr><mtr><mtd columnalign=\"center\" style=\"text-align: center\"><mn>0</mn></mtd><mtd columnalign=\"center\" style=\"text-align: center\"><mn>0</mn></mtd></mtr></mtable><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mi>Q</mi></mrow></math> (forma normal de Smith, por equivalencia) es estándar. Sin correcciones. Véase <code>koadernoa_landeta1_alg_p058.typ</code>."
       }
      ]
     },
@@ -8700,7 +8688,7 @@ KAPITULUAK["01ma_02matrizeak"] = {
      "blokeak": [
       {
        "mota": "testua",
-       "html": "Completado a partir de la foto (<code>LANDETA1_0031</code>, páginas 60-61; &quot;ÁLGEBRA LANDETA&quot). Es la página <strong>más densa</strong> de la serie (muchos cálculos matriciales superpuestos); aquí se presenta el <strong>algoritmo</strong>, no las matrices intermedias borrosas. Verificado con SymPy: <math display=\"inline\"><mrow><mtext mathvariant=\"normal\">rk</mtext><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>A</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mn>3</mn></mrow></math> y el menor <span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mrow><mi mathvariant=\"normal\">det</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mtable><mtr><mtd columnalign=\"center\" style=\"text-align: center\"><mn>2</mn></mtd><mtd columnalign=\"center\" style=\"text-align: center\"><mn>2</mn></mtd><mtd columnalign=\"center\" style=\"text-align: center\"><mn>0</mn></mtd></mtr><mtr><mtd columnalign=\"center\" style=\"text-align: center\"><mn>3</mn></mtd><mtd columnalign=\"center\" style=\"text-align: center\"><mn>4</mn></mtd><mtd columnalign=\"center\" style=\"text-align: center\"><mn>1</mn></mtd></mtr><mtr><mtd columnalign=\"center\" style=\"text-align: center\"><mn>2</mn></mtd><mtd columnalign=\"center\" style=\"text-align: center\"><mn>2</mn></mtd><mtd columnalign=\"center\" style=\"text-align: center\"><mn>2</mn></mtd></mtr></mtable><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mn>4</mn><mo>≠</mo><mn>0</mn></mrow></math></span>. El procedimiento <math display=\"inline\"><mrow><mo stretchy=\"true\" form=\"prefix\">[</mo><mi>I</mi><mo stretchy=\"false\" form=\"prefix\">|</mo><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">|</mo><mi>I</mi><mo stretchy=\"true\" form=\"postfix\">]</mo></mrow></math> (filas→<math display=\"inline\"><mi>P</mi></math>, columnas→<math display=\"inline\"><mi>Q</mi></math>) es estándar. Sin correcciones. Véase <code>koadernoa_landeta1_alg_p060.typ</code>."
+       "html": "Completado a partir de la foto (<code>LANDETA1_0031</code>, páginas 60-61; &quot;ÁLGEBRA LANDETA&quot;). Es la página <strong>más densa</strong> de la serie (muchos cálculos matriciales superpuestos); aquí se presenta el <strong>algoritmo</strong>, no las matrices intermedias borrosas. Verificado con SymPy: <math display=\"inline\"><mrow><mtext mathvariant=\"normal\">rk</mtext><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>A</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mn>3</mn></mrow></math> y el menor <span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mrow><mi mathvariant=\"normal\">det</mi><mo>&#8289;</mo></mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mtable><mtr><mtd columnalign=\"center\" style=\"text-align: center\"><mn>2</mn></mtd><mtd columnalign=\"center\" style=\"text-align: center\"><mn>2</mn></mtd><mtd columnalign=\"center\" style=\"text-align: center\"><mn>0</mn></mtd></mtr><mtr><mtd columnalign=\"center\" style=\"text-align: center\"><mn>3</mn></mtd><mtd columnalign=\"center\" style=\"text-align: center\"><mn>4</mn></mtd><mtd columnalign=\"center\" style=\"text-align: center\"><mn>1</mn></mtd></mtr><mtr><mtd columnalign=\"center\" style=\"text-align: center\"><mn>2</mn></mtd><mtd columnalign=\"center\" style=\"text-align: center\"><mn>2</mn></mtd><mtd columnalign=\"center\" style=\"text-align: center\"><mn>2</mn></mtd></mtr></mtable><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mn>4</mn><mo>≠</mo><mn>0</mn></mrow></math></span>. El procedimiento <math display=\"inline\"><mrow><mo stretchy=\"true\" form=\"prefix\">[</mo><mi>I</mi><mo stretchy=\"false\" form=\"prefix\">|</mo><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">|</mo><mi>I</mi><mo stretchy=\"true\" form=\"postfix\">]</mo></mrow></math> (filas→<math display=\"inline\"><mi>P</mi></math>, columnas→<math display=\"inline\"><mi>Q</mi></math>) es estándar. Sin correcciones. Véase <code>koadernoa_landeta1_alg_p060.typ</code>."
       }
      ]
     },
@@ -9091,7 +9079,7 @@ KAPITULUAK["01ma_02matrizeak"] = {
      "blokeak": [
       {
        "mota": "testua",
-       "html": "Completado a partir de la foto (<code>LANDETA1_0024</code>, páginas 46-47; &quot;ÁLGEBRA LANDETA&quot). Verificado con SymPy: <math display=\"inline\"><mrow><mrow><mi mathvariant=\"normal\">det</mi><mo>&#8289;</mo></mrow><mi>R</mi><mo>=</mo><mn>64</mn><mo>≠</mo><mn>0</mn></mrow></math>, por tanto <math display=\"inline\"><mrow><mtext mathvariant=\"normal\">rk</mtext><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>R</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mn>4</mn></mrow></math> (la lectura dudosa &quot;<math display=\"inline\"><mrow><mo stretchy=\"false\" form=\"prefix\">|</mo><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">|</mo><mo>≤</mo><mn>0</mn></mrow></math>&quot; del original se aclara aquí: <math display=\"inline\"><mrow><mrow><mi mathvariant=\"normal\">det</mi><mo>&#8289;</mo></mrow><mi>R</mi><mo>≠</mo><mn>0</mn></mrow></math>, rango máximo). Las dimensiones de <math display=\"inline\"><mrow><msub><mi>P</mi><mi>n</mi></msub><mo stretchy=\"false\" form=\"prefix\">[</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">]</mo></mrow></math> y <math display=\"inline\"><mrow><msub><mi>M</mi><mrow><mn>2</mn><mo>×</mo><mn>2</mn></mrow></msub><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>K</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math> (<math display=\"inline\"><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></math>, <math display=\"inline\"><mn>4</mn></math>) y la de <math display=\"inline\"><mi>U</mi></math> (<math display=\"inline\"><mn>2</mn></math>) son correctas. Sin correcciones. Véase <code>koadernoa_landeta1_alg_p046.typ</code>."
+       "html": "Completado a partir de la foto (<code>LANDETA1_0024</code>, páginas 46-47; &quot;ÁLGEBRA LANDETA&quot;). Verificado con SymPy: <math display=\"inline\"><mrow><mrow><mi mathvariant=\"normal\">det</mi><mo>&#8289;</mo></mrow><mi>R</mi><mo>=</mo><mn>64</mn><mo>≠</mo><mn>0</mn></mrow></math>, por tanto <math display=\"inline\"><mrow><mtext mathvariant=\"normal\">rk</mtext><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>R</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mn>4</mn></mrow></math> (la lectura dudosa &quot;<math display=\"inline\"><mrow><mo stretchy=\"false\" form=\"prefix\">|</mo><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">|</mo><mo>≤</mo><mn>0</mn></mrow></math>&quot; del original se aclara aquí: <math display=\"inline\"><mrow><mrow><mi mathvariant=\"normal\">det</mi><mo>&#8289;</mo></mrow><mi>R</mi><mo>≠</mo><mn>0</mn></mrow></math>, rango máximo). Las dimensiones de <math display=\"inline\"><mrow><msub><mi>P</mi><mi>n</mi></msub><mo stretchy=\"false\" form=\"prefix\">[</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">]</mo></mrow></math> y <math display=\"inline\"><mrow><msub><mi>M</mi><mrow><mn>2</mn><mo>×</mo><mn>2</mn></mrow></msub><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>K</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math> (<math display=\"inline\"><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></math>, <math display=\"inline\"><mn>4</mn></math>) y la de <math display=\"inline\"><mi>U</mi></math> (<math display=\"inline\"><mn>2</mn></math>) son correctas. Sin correcciones. Véase <code>koadernoa_landeta1_alg_p046.typ</code>."
       }
      ]
     },
@@ -9166,7 +9154,7 @@ KAPITULUAK["01ma_02matrizeak"] = {
      "blokeak": [
       {
        "mota": "testua",
-       "html": "Completado a partir de la foto (<code>LANDETA1_0032</code>, páginas 62-63; &quot;ÁLGEBRA LANDETA&quot). <strong>Página mixta:</strong> esta cara contiene álgebra (final de PAQ + aplicación a sistemas); <strong>la página derecha es de QUÍMICA</strong> (hibridación <math display=\"inline\"><mrow><mi>s</mi><msup><mi>p</mi><mn>3</mn></msup></mrow></math> del oxígeno, geometría molecular <math display=\"inline\"><mrow><mn>105</mn><msup><mi></mi><mo>∘</mo></msup></mrow></math>/<math display=\"inline\"><mrow><mn>96</mn><msup><mi></mi><mo>∘</mo></msup></mrow></math>) y irá por separado al apartado <math display=\"inline\"><mn>07</mn></math> (química). Los números del sistema original son borrosos/dudosos; aquí se recogen <math display=\"inline\"><mi>P</mi></math> (legible) y la forma general de los sistemas. Sin correcciones. Véase <code>koadernoa_landeta1_alg_p062.typ</code>."
+       "html": "Completado a partir de la foto (<code>LANDETA1_0032</code>, páginas 62-63; &quot;ÁLGEBRA LANDETA&quot;). <strong>Página mixta:</strong> esta cara contiene álgebra (final de PAQ + aplicación a sistemas); <strong>la página derecha es de QUÍMICA</strong> (hibridación <math display=\"inline\"><mrow><mi>s</mi><msup><mi>p</mi><mn>3</mn></msup></mrow></math> del oxígeno, geometría molecular <math display=\"inline\"><mrow><mn>105</mn><msup><mi></mi><mo>∘</mo></msup></mrow></math>/<math display=\"inline\"><mrow><mn>96</mn><msup><mi></mi><mo>∘</mo></msup></mrow></math>) y irá por separado al apartado <math display=\"inline\"><mn>07</mn></math> (química). Los números del sistema original son borrosos/dudosos; aquí se recogen <math display=\"inline\"><mi>P</mi></math> (legible) y la forma general de los sistemas. Sin correcciones. Véase <code>koadernoa_landeta1_alg_p062.typ</code>."
       }
      ]
     },

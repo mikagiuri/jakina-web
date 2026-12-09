@@ -8360,7 +8360,7 @@ KAPITULUAK["03mm_07estatistika"] = {
    "blokeak": [
     {
      "mota": "testua",
-     "html": "CAx koaderno horiaren 18.-19. orri bikoitza.  Orri hauetan koadernoa *ingelesetik euskarara* pasatzen da (lehen aldiz CAx sortan). Ezkerreko goialdea ingelesez dago oraindik (mikrotxipen Bayes-en problema, hitzez hitz aipatua); behealdea eta eskuineko orri osoa *euskaraz* idatzita daude, abiadura handian, eta enuntziatuetako hainbat hitz *irakurgaitzak* dira. Garapen matematikoa, aldiz, irakurgarria da eta bere osotasunean egiaztatu da. "
+     "html": "CAx koaderno horiaren 18.-19. orri bikoitza. <strong>⚠ Hizkuntza-aldaketa.</strong> Orri hauetan koadernoa <strong>ingelesetik euskarara</strong> pasatzen da (lehen aldiz CAx sortan). Ezkerreko goialdea ingelesez dago oraindik (mikrotxipen Bayes-en problema, hitzez hitz aipatua); behealdea eta eskuineko orri osoa <strong>euskaraz</strong> idatzita daude, abiadura handian, eta enuntziatuetako hainbat hitz <strong>irakurgaitzak</strong> dira. Garapen matematikoa, aldiz, irakurgarria da eta bere osotasunean egiaztatu da."
     },
     {
      "mota": "izenburua",

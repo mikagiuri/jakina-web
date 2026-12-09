@@ -2033,8 +2033,9 @@ KAPITULUAK["03mm_02serieak"] = {
      "html": "<strong>Adibidea 63:</strong> <math display=\"inline\"><mrow><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><msup><mi>y</mi><mo>″</mo></msup><mo>−</mo><mi>x</mi><msup><mi>y</mi><mo>′</mo></msup><mo>+</mo><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo stretchy=\"false\" form=\"postfix\">)</mo><mi>y</mi><mo>=</mo><mn>0</mn></mrow></math> (<math display=\"inline\"><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow></math> p.s.e.). <math display=\"inline\"><mrow><mi>y</mi><mo>=</mo><mo>∑</mo><msub><mi>C</mi><mi>n</mi></msub><msup><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mi>r</mi></mrow></msup></mrow></math>: <math display=\"block\"><mrow><mn>2</mn><mo>∑</mo><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>n</mi><mo>+</mo><mi>r</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>n</mi><mo>+</mo><mi>r</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\" form=\"postfix\">)</mo><msub><mi>C</mi><mi>n</mi></msub><msup><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mi>r</mi></mrow></msup><mo>−</mo><mo>∑</mo><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>n</mi><mo>+</mo><mi>r</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><msub><mi>C</mi><mi>n</mi></msub><msup><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mi>r</mi></mrow></msup><mo>+</mo><mo>∑</mo><msub><mi>C</mi><mi>n</mi></msub><msup><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mi>r</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>−</mo><mn>5</mn><mo>∑</mo><msub><mi>C</mi><mi>n</mi></msub><msup><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mi>r</mi></mrow></msup><mo>=</mo><mn>0</mn><mi>.</mi></mrow></math> (Ekuazio indiziala eta errekurrentzia hurrengo orrian.)"
     },
     {
-     "mota": "oharra",
-     "titulua": "Iturriaren oharrak — $C_4$-ren zuzenketa",
+     "mota": "kutxa",
+     "kolorea": "laranja",
+     "titulua": "Iturriaren oharrak — <math display=\"inline\"><msub><mi>C</mi><mn>4</mn></msub></math>-ren zuzenketa",
      "blokeak": [
       {
        "mota": "testua",

@@ -8360,7 +8360,7 @@ KAPITULUAK["03mm_07estatistika"] = {
    "blokeak": [
     {
      "mota": "testua",
-     "html": "Doble página 18-19 del cuaderno amarillo CAx.  En estas páginas el cuaderno pasa del *inglés al euskera* (por primera vez en la serie CAx). La parte superior izquierda aún está en inglés (el problema de Bayes de los microchips, citado literalmente); la parte inferior y toda la página derecha están escritas *en euskera*, a gran velocidad, y varias palabras de los enunciados son *ilegibles*. El desarrollo matemático, en cambio, es legible y se ha comprobado por completo. "
+     "html": "Doble página 18-19 del cuaderno amarillo CAx. <strong>⚠ Cambio de lengua.</strong> En estas páginas el cuaderno pasa del <strong>inglés al euskera</strong> (por primera vez en la serie CAx). La parte superior izquierda aún está en inglés (el problema de Bayes de los microchips, citado literalmente); la parte inferior y toda la página derecha están escritas <strong>en euskera</strong>, a gran velocidad, y varias palabras de los enunciados son <strong>ilegibles</strong>. El desarrollo matemático, en cambio, es legible y se ha comprobado por completo. "
     },
     {
      "mota": "izenburua",

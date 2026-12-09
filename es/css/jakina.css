@@ -397,3 +397,35 @@ code.j-kodea{font-family:var(--mono);font-size:.86rem;line-height:1.5;color:var(
   #ikasi .smodes{flex-wrap:wrap;overflow-x:visible}
   #ikasi .smode{padding:7px 11px}
 }
+
+/* ===== Orrikatzea (2026-12-09): kapitulua orritan, aurkibidearekin ===== */
+.kap-head-txikia{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.kap-head-txikia .kap-gora{color:var(--accent);font-family:var(--sans);font-size:.8rem;font-weight:600;letter-spacing:.04em;text-transform:none;flex:1 1 auto;min-width:0}
+.kap-head-txikia .kap-ikasgai{margin:0}
+.kap-orri-zenb{font-family:var(--sans);font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.kap-zatia{font-family:var(--sans);font-size:.6em;font-weight:500;color:var(--muted)}
+.theory h2.kap-aurk-izenb{font-family:var(--sans);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.8em 0 .6em;border:0;padding:0}
+.kap-aurkibidea{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.kap-aurkibidea a{display:flex;gap:12px;align-items:baseline;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 14px;color:var(--ink);text-decoration:none}
+.kap-aurkibidea a:hover{border-color:var(--accent)}
+.kap-aurk-z{font-family:var(--sans);font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;min-width:1.8em}
+.kap-aurk-t{min-width:0;overflow-wrap:anywhere}
+.kap-aurk-t small{display:block;color:var(--muted);font-family:var(--sans);font-size:.76rem;line-height:1.45;margin-top:3px}
+@media (max-width:879px){.toc.kap-toc-orriak{display:none}}
+/* (2026-12-09) taula baten gelaxka estuan sareta bat (irudia + oina): zutabeka jarrita testuak zabalera 0 hartzen zuen
+   eta errenkada izugarri luzatzen zen; gelaxka barruan, bata bestearen azpian */
+.j-taula td .j-sarea{display:block}
+.j-taula td .j-sarea .j-gelaxka{display:block;margin:2px 0}
+.j-taula td img{max-width:100%;height:auto}
+
+/* (2026-12-09) oin-oharrak: zenbaki txikia + bertan zabaltzen den oharra */
+.j-oin-b{font:600 .68em var(--sans);vertical-align:super;line-height:1;margin:0 1px 0 2px;padding:1px 5px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--accent);cursor:pointer}
+.j-oin-b:hover,.j-oin-b[aria-expanded="true"]{border-color:var(--accent)}
+.j-oin-t{display:block;margin:.5em 0 .7em;padding:8px 12px;border-inline-start:3px solid var(--accent);background:var(--surface);border-radius:0 8px 8px 0;font-size:.9em;line-height:1.5;color:var(--ink)}
+.j-oin-t[hidden]{display:none}
+@media print{.j-oin-t[hidden]{display:block}.j-oin-b{border:0;padding:0}}
+
+/* (2026-12-09) barne-iturriak (fitxategi-izenak): ikasleari ezkutatuta; ?barne=1ekin agerian, markatuta */
+.j-barne{display:none !important}
+html.barne-ikusi .j-barne{display:revert !important}
+html.barne-ikusi code.j-barne{outline:1px dashed var(--accent)}

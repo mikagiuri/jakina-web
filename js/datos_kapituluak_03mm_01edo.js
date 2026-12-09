@@ -1410,63 +1410,43 @@ KAPITULUAK["03mm_01edo"] = {
      ],
      "lerroak": [
       [
-       "Ekuazio diferentziala"
-      ],
-      [
+       "Ekuazio diferentziala",
        "Funtzio ezezagun bat eta haren deribatuak dituen ekuazioa"
       ],
       [
-       "EDO"
-      ],
-      [
+       "EDO",
        "Aldagai bakarrarekiko deribatuak"
       ],
       [
-       "EDP"
-      ],
-      [
+       "EDP",
        "Hainbat aldagairekiko deribatu partzialak"
       ],
       [
-       "Ordena"
-      ],
-      [
+       "Ordena",
        "Agertzen den deribatu altuena"
       ],
       [
-       "Soluzio orokorra"
-      ],
-      [
+       "Soluzio orokorra",
        "Konstanteak dituen soluzio-familia"
       ],
       [
-       "Soluzio partikularra"
-      ],
-      [
+       "Soluzio partikularra",
        "Hasierako edo mugaldeko baldintzak betetzen dituen soluzioa"
       ],
       [
-       "Lineala"
-      ],
-      [
+       "Lineala",
        "Ezezaguna eta haren deribatuak lehen mailan agertzen dira eta ez daude biderkatuta"
       ],
       [
-       "Ez-lineala"
-      ],
-      [
+       "Ez-lineala",
        "Ezezagunaren potentziak, biderkadurak edo funtzioak agertzen dira"
       ],
       [
-       "Homogeneoa"
-      ],
-      [
+       "Homogeneoa",
        "Ekuazio lineal batean, gai independentea zero da"
       ],
       [
-       "Ez-homogeneoa"
-      ],
-      [
+       "Ez-homogeneoa",
        "Ekuazio lineal batean, kanpoko gai ez-nulu bat agertzen da"
       ]
      ]

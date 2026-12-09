@@ -1934,8 +1934,9 @@ KAPITULUAK["02fg_04elektromagnetismoa"] = {
      "html": "<math display=\"inline\"><mrow><msub><mi>λ</mi><mn>0</mn></msub><mo>&gt;</mo><mn>0</mn></mrow></math> bada, eraztunaren goiko erdia positiboa da eta behekoa negatiboa, beraz zentroko eremuak <math display=\"inline\"><mrow><mi>−</mi><mover><mi>j</mi><mo accent=\"true\">→</mo></mover></mrow></math> noranzkoa du: <math display=\"inline\"><mrow><mover><mi>E</mi><mo accent=\"true\">→</mo></mover><mo>=</mo><mi>−</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>λ</mi><mn>0</mn></msub><mi>/</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mn>4</mn><msub><mi>ε</mi><mn>0</mn></msub><mi>a</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mover><mi>j</mi><mo accent=\"true\">→</mo></mover></mrow></math>."
     },
     {
-     "mota": "oharra",
-     "titulua": "Iturriaren oharrak — $a$ faktorea (egileak zuzendua)",
+     "mota": "kutxa",
+     "kolorea": "laranja",
+     "titulua": "Iturriaren oharrak — <math display=\"inline\"><mi>a</mi></math> faktorea (egileak zuzendua)",
      "blokeak": [
       {
        "mota": "testua",
@@ -2811,8 +2812,9 @@ KAPITULUAK["02fg_04elektromagnetismoa"] = {
      "html": "<math display=\"block\"><mrow><mi>d</mi><mi>S</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>m</mi><mi>d</mi><mi>z</mi><mo>,</mo><mspace width=\"1.0em\"></mspace><mi>m</mi><mo>=</mo><msqrt><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><msup><mi>z</mi><mn>2</mn></msup></mrow></msqrt><mo>,</mo><mspace width=\"1.0em\"></mspace><mi>r</mi><mo>=</mo><mi>a</mi><mo>,</mo><mspace width=\"1.0em\"></mspace><mrow><mi mathvariant=\"normal\">cos</mi><mo>&#8289;</mo></mrow><mi>θ</mi><mo>=</mo><mfrac><mi>z</mi><mi>a</mi></mfrac><mi>.</mi></mrow></math> <math display=\"block\"><mrow><mi>d</mi><mi>E</mi><mo>=</mo><mfrac><mrow><mi>σ</mi><mn>2</mn><mi>π</mi><msqrt><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><msup><mi>z</mi><mn>2</mn></msup></mrow></msqrt><mi>d</mi><mi>z</mi></mrow><mrow><mn>4</mn><mi>π</mi><msub><mi>ε</mi><mn>0</mn></msub><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mi>.</mi></mrow></math> <math display=\"block\"><mrow><mi>d</mi><msub><mi>E</mi><mi>z</mi></msub><mo>=</mo><mi>d</mi><mi>E</mi><mrow><mi mathvariant=\"normal\">cos</mi><mo>&#8289;</mo></mrow><mi>θ</mi><mo>=</mo><mfrac><mrow><mi>σ</mi><mi>z</mi><msqrt><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><msup><mi>z</mi><mn>2</mn></msup></mrow></msqrt><mi>d</mi><mi>z</mi></mrow><mrow><mn>2</mn><msub><mi>ε</mi><mn>0</mn></msub><msup><mi>a</mi><mn>3</mn></msup></mrow></mfrac><mi>.</mi></mrow></math> <math display=\"block\"><mrow><msub><mi>E</mi><mi>z</mi></msub><mo>=</mo><mo>∫</mo><mi>d</mi><msub><mi>E</mi><mi>z</mi></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msubsup><mo>∫</mo><mn>0</mn><mi>a</mi></msubsup><mfrac><mi>σ</mi><mrow><mn>2</mn><msub><mi>ε</mi><mn>0</mn></msub><msup><mi>a</mi><mn>3</mn></msup></mrow></mfrac><msup><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><msup><mi>z</mi><mn>2</mn></msup><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></msup><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>−</mi><mn>2</mn><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mi>d</mi><mi>z</mi><mi>.</mi></mrow></math>"
     },
     {
-     "mota": "oharra",
-     "titulua": "Iturriaren oharrak — $dif S$ okerra (egileak p193an zuzendua)",
+     "mota": "kutxa",
+     "kolorea": "laranja",
+     "titulua": "Iturriaren oharrak — <math display=\"inline\"><mrow><mi>d</mi><mi>S</mi></mrow></math> okerra (egileak p193an zuzendua)",
      "blokeak": [
       {
        "mota": "testua",
@@ -3114,8 +3116,9 @@ KAPITULUAK["02fg_04elektromagnetismoa"] = {
      "html": "<math display=\"block\"><mrow><mi>d</mi><mi mathvariant=\"normal\">Φ</mi><mo>=</mo><mover><mi>E</mi><mo accent=\"true\">→</mo></mover><mo>⋅</mo><mi>d</mi><mover><mi>S</mi><mo accent=\"true\">→</mo></mover><mo>=</mo><mfrac><mn>1</mn><mrow><mn>4</mn><mi>π</mi><msub><mi>ε</mi><mn>0</mn></msub></mrow></mfrac><mfrac><mn>1</mn><mrow><msup><mi>y</mi><mn>2</mn></msup><mo>+</mo><msup><mi>z</mi><mn>2</mn></msup></mrow></mfrac><mover><mi>u</mi><mo accent=\"true\">→</mo></mover><mo>⋅</mo><mi>d</mi><mi>y</mi><mi>d</mi><mi>z</mi><mover><mi>u</mi><mo accent=\"true\">→</mo></mover><mi>.</mi></mrow></math> (Karga erpin/zentroan duen kubo baten aurpegiko fluxu klasikoa; garapena hurrengo orrian.)"
     },
     {
-     "mota": "oharra",
-     "titulua": "Iturriaren oharrak — $V$-ren berreraikuntza",
+     "mota": "kutxa",
+     "kolorea": "laranja",
+     "titulua": "Iturriaren oharrak — <math display=\"inline\"><mi>V</mi></math>-ren berreraikuntza",
      "blokeak": [
       {
        "mota": "testua",

@@ -158,3 +158,89 @@ window.esc = esc;
   new MutationObserver(gero).observe(kap, { childList: true, subtree: true });
   window.addEventListener("resize", gero);
 })();
+
+/* ----- (2026-12-09) Barne-iturriak: datuetan daude, baina ikasleak ez ditu ikusten -----
+   Egilearen erabakia: iturburu-fitxategien aipamenak (<code>koadernoa_…_p056.typ</code>, ITURRIA kutxetako
+   fitxategi-izenak, «Iturburua» oina) GUK iturriak egiaztatzeko daude; ez dira kentzen, ezkutatu baizik.
+   Ikusteko: helbideari ?barne=1 gehitu (fitxa itxi arte irauten du); ?barne=0-k berriz ezkutatzen ditu. */
+(function(){
+  let ikusi = false;
+  try {
+    const m = /[?&]barne=([01])/.exec(location.search);
+    if (m) sessionStorage.setItem("jakina-barne", m[1]);
+    ikusi = sessionStorage.getItem("jakina-barne") === "1";
+  } catch (e){ ikusi = /[?&]barne=1/.test(location.search); }
+  if (ikusi) document.documentElement.classList.add("barne-ikusi");
+  // (2026-12-09, egilearen agindua: «ocúltalos también») fitxategiez gain, koaderno- eta eskaner-identifikadoreak:
+  //  · fitxategiak eta barne-bideak: koadernoa_…_p056.typ, metodoak/ebazpenak/…, output/review, kalkulua/38
+  //  · eskaneatutako orrien kodeak: LANDETA1_0048, METMATCG01_0123, CALCULO1_ENE13_005, #CAxp12, C12p34
+  //  · koaderno-izen teknikoak: koadernoa_…_mk, teoria_manuscrita, algebra_lineal_avanzada, edf_eus…
+  const FITX_RE = [
+    /^[\w\/.\-…]+\.(?:typ|tex)$/,
+    /^[A-Za-z][\w.\-]{5,}(?:\/[\w.\-–]+)+$/,
+    /^[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*_\d+[a-z]?$/,
+    /^#?C[A-Za-z0-9]{1,4}p\d+(?:-p?\d+)?$/,
+    /^(?:koadernoa|teoria|algebra|ocw|edf|fismo|materialak|fullmekanika|a\d+)(?:_[A-Za-z0-9]+)*$|^_mk$/
+  ];
+  const FITX = { test: s => FITX_RE.some(r => r.test(s)) };
+  // ITURRIA kutxetako «proiektua»: koadernoen barne-izenak (liburuen izenburuak, ordea, agerian geratzen dira)
+  const KOADERNO = /^(?:CG-\d+\b|[Cc]\d*[A-Za-z]*met\w*$|CAx\b|diario\b|cuaderno\b|[a-z0-9]+(?:_[A-Za-z0-9]+)+$)/;
+  const TARTEKOA = /^[\s,]*(?:eta|y)?[\s,]*$/;
+  const bildu = (testuNodoa, hasi, buka) => {            // testu-nodo baten zati bat <span class="j-barne"> batean
+    if (hasi >= buka) return;
+    const z = testuNodoa.splitText(hasi); z.splitText(buka - hasi);
+    const s = document.createElement("span"); s.className = "j-barne"; z.replaceWith(s); s.appendChild(z);
+  };
+  const ezkutua = n => n && n.nodeType === 1 && n.classList.contains("j-barne");
+  function barnekoak(root){
+    (root || document).querySelectorAll("code:not(.j-barne):not(.j-kodea)").forEach(c => {
+      const iturriKutxa = c.parentNode.classList && (c.parentNode.classList.contains("j-iturria") || c.parentNode.classList.contains("j-itzulgai"));
+      if (!(FITX.test(c.textContent.trim()) || (iturriKutxa && KOADERNO.test(c.textContent.trim())))) return;
+      c.classList.add("j-barne");
+      const kutxa = c.parentNode;
+      if (kutxa.classList && (kutxa.classList.contains("j-iturria") || kutxa.classList.contains("j-itzulgai"))){
+        // ITURRIA kutxa: fitxategi-izena beste ezer ez badu, kutxa osoa; bestela « — » bereizlea bakarrik
+        const ondoren = c.nextSibling;
+        if (ondoren && ondoren.nodeType === 3 && /^\s*—\s*\S/.test(ondoren.data)) bildu(ondoren, 0, ondoren.data.indexOf("—") + 2);
+        else kutxa.classList.add("j-barne");
+        return;
+      }
+      if (kutxa.tagName === "P" && kutxa.childNodes.length === 1){                                           // <p><code>F</code></p>
+        kutxa.classList.add("j-barne");
+        // «… Ikus</p><p>F</p><p>.»: aurreko paragrafoaren «Ikus» eta hurrengoaren puntu soltea ere bai
+        const au = kutxa.previousElementSibling, hu = kutxa.nextElementSibling;
+        const azkena = au && au.lastChild && au.lastChild.nodeType === 3 ? au.lastChild : null;
+        const lehena = hu && hu.firstChild && hu.firstChild.nodeType === 3 ? hu.firstChild : null;
+        let mm;
+        if (azkena && (mm = /\s*(?:Ikus|Véase)\s*$/.exec(azkena.data))) bildu(azkena, mm.index, azkena.data.length);
+        if (lehena && (mm = /^\s*\.\s*/.exec(lehena.data))) bildu(lehena, 0, mm[0].length);
+        return;
+      }
+      // «(F)», «(F, F eta F)»: parentesi osoa
+      let e = c.previousSibling, d = c.nextSibling;
+      while (e && ((e.nodeType === 3 && TARTEKOA.test(e.data)) || ezkutua(e) || (e.nodeType === 1 && e.tagName === "CODE" && FITX.test(e.textContent.trim())))) e = e.previousSibling;
+      while (d && ((d.nodeType === 3 && TARTEKOA.test(d.data)) || ezkutua(d) || (d.nodeType === 1 && d.tagName === "CODE" && FITX.test(d.textContent.trim())))) d = d.nextSibling;
+      if (e && d && e.nodeType === 3 && d.nodeType === 3 && /\s*\(\s*$/.test(e.data) && /^\s*\)/.test(d.data)){
+        for (let n = e.nextSibling; n && n !== d; n = n.nextSibling) if (n.nodeType === 3 && n.data.trim()) { const s = document.createElement("span"); s.className = "j-barne"; n.replaceWith(s); s.appendChild(n); n = s; }
+        bildu(d, 0, d.data.indexOf(")") + 1);
+        bildu(e, e.data.search(/\s*\(\s*$/), e.data.length);
+        return;
+      }
+      const a = c.previousSibling, b = c.nextSibling;
+      const at = a && a.nodeType === 3 ? a.data : "", bt = b && b.nodeType === 3 ? b.data : "";
+      let m;
+      if ((m = /\s*(?:Ikus|Véase)\s*$/.exec(at)) && /^\s*\./.test(bt)){ bildu(b, 0, bt.indexOf(".") + 1); bildu(a, m.index, at.length); if (/[.!?]\s*$/.test(at.slice(0, m.index)) === false) {} return; }
+      if (/\(\s*$/.test(at) && (m = /^\s*[,;]\s*/.exec(bt))){ bildu(b, 0, m[0].length); return; }           // «(F, 58-59 orriak; …» → «(58-59 orriak; …»
+      if ((m = /^-(?:eko|ko|e?n|k)\b\s*/.exec(bt))){ bildu(b, 0, m[0].length); return; }                  // «(F-eko 105. ariketa»
+      if ((m = /\s+de\s*$/.exec(at))){ bildu(a, m.index, at.length); return; }                             // «(ejercicio 105 de F)»
+      if ((m = /,\s*$/.exec(at)) && /^\s*[);.]/.test(bt)){ bildu(a, m.index, at.length); return; }         // «(59. orria, F)»
+      if (/:\s*$/.test(at) && (m = /^\s*,\s*/.exec(bt))){ bildu(b, 0, m[0].length); return; }             // «Osagarri ebatzia: F, 2014ko…»
+    });
+  }
+  window.jakinaBarnekoak = barnekoak;
+  if (window.MutationObserver){
+    let t = 0;
+    new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => barnekoak(document), 60); }).observe(document.body, { childList: true, subtree: true });
+  }
+  document.addEventListener("DOMContentLoaded", () => barnekoak(document));
+})();

@@ -2253,7 +2253,7 @@ KAPITULUAK["04em_01elektrodinamika"] = {
      "blokeak": [
       {
        "mota": "testua",
-       "html": "Cuaderno azul, <strong>Elektromagnetismoa I</strong>, 2013-09-11: lehen orriak karga puntualak eta dentsitate lineal, gainazaleko eta bolumetrikoak bereizten ditu; 2. orriko 1. adibideak <math display=\"inline\"><mrow><mi>ρ</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>r</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>a</mi><mi>/</mi><mi>r</mi></mrow></math> esfera baten karga osoa eskatzen du. Argazkiak eta. Irudia CeTZ berreraikuntza editoriala da; ebazpena fisikatik berridatzi da."
+       "html": "Cuaderno azul, <strong>Elektromagnetismoa I</strong>, 2013-09-11: lehen orriak karga puntualak eta dentsitate lineal, gainazaleko eta bolumetrikoak bereizten ditu; 2. orriko 1. adibideak <math display=\"inline\"><mrow><mi>ρ</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>r</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>a</mi><mi>/</mi><mi>r</mi></mrow></math> esfera baten karga osoa eskatzen du. Irudia CeTZ berreraikuntza editoriala da; ebazpena fisikatik berridatzi da."
       }
      ]
     }

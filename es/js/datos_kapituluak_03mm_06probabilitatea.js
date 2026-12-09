@@ -657,66 +657,31 @@ KAPITULUAK["03mm_06probabilitatea"] = {
          "goiburua": [],
          "lerroak": [
           [
-           "// T4 REORG (2026-08-28): columns 1 → 5 (las filas tienen 5 celdas)\n            columns: 5"
-          ],
-          [
+           "",
+           "SETA",
+           "VOVO",
+           "ADI",
            ""
           ],
           [
-           "SETA"
-          ],
-          [
-           "VOVO"
-          ],
-          [
-           "ADI"
-          ],
-          [
-           ""
-          ],
-          [
-           "IS"
-          ],
-          [
-           "400"
-          ],
-          [
-           "200"
-          ],
-          [
-           "400"
-          ],
-          [
+           "IS",
+           "400",
+           "200",
+           "400",
            "1 000"
           ],
           [
-           "EZ IS"
-          ],
-          [
-           "49 600"
-          ],
-          [
-           "19 800"
-          ],
-          [
-           "29 600"
-          ],
-          [
+           "EZ IS",
+           "49 600",
+           "19 800",
+           "29 600",
            "99 000"
           ],
           [
-           ""
-          ],
-          [
-           "50 000"
-          ],
-          [
-           "20 000"
-          ],
-          [
-           "30 000"
-          ],
-          [
+           "",
+           "50 000",
+           "20 000",
+           "30 000",
            "100 000"
           ]
          ]
@@ -6497,7 +6462,7 @@ KAPITULUAK["03mm_06probabilitatea"] = {
    "blokeak": [
     {
      "mota": "testua",
-     "html": "Página 31 del cuaderno amarillo CAx, <strong>hoja suelta</strong>.  La hoja está íntegramente *en castellano*. Hasta ahora se alternaban el inglés ($1$-$17$, $22$-$25$) y el euskera ($18$-$21$, $26$-$29$); aquí aparece la *tercera*. Hay que reafirmar la regla de lenguas: no son dos lenguas, sino *tres*, y cada una acompaña al material que se está copiando en ese momento —a comprobar imagen por imagen, no a heredar de la anterior—. También cambia el tema: se abandonan las EDP y se vuelve a la *combinatoria*, base de la probabilidad de $1$-$21$. "
+     "html": "Página 31 del cuaderno amarillo CAx, <strong>hoja suelta</strong>. <strong>⭐⭐ Tercera lengua del cuaderno (castellano).</strong> La hoja está íntegramente <strong>en castellano</strong>. Hasta ahora se alternaban el inglés (<math display=\"inline\"><mn>1</mn></math>-<math display=\"inline\"><mn>17</mn></math>, <math display=\"inline\"><mn>22</mn></math>-<math display=\"inline\"><mn>25</mn></math>) y el euskera (<math display=\"inline\"><mn>18</mn></math>-<math display=\"inline\"><mn>21</mn></math>, <math display=\"inline\"><mn>26</mn></math>-<math display=\"inline\"><mn>29</mn></math>); aquí aparece la <strong>tercera</strong>. Hay que reafirmar la regla de lenguas: no son dos lenguas, sino <strong>tres</strong>, y cada una acompaña al material que se está copiando en ese momento —a comprobar imagen por imagen, no a heredar de la anterior—. También cambia el tema: se abandonan las EDP y se vuelve a la <strong>combinatoria</strong>, base de la probabilidad de <math display=\"inline\"><mn>1</mn></math>-<math display=\"inline\"><mn>21</mn></math>. "
     },
     {
      "mota": "testua",
@@ -6782,7 +6747,7 @@ KAPITULUAK["03mm_06probabilitatea"] = {
    "blokeak": [
     {
      "mota": "testua",
-     "html": "Página 34 del cuaderno amarillo CAx, <strong>hoja suelta</strong>, <strong>en castellano</strong>.  Esta es la *última unidad* del cuaderno CAx ($21/21$) y la última de todo el *corpus* de los cuadernos nuevos de métodos matemáticos ($161/161$). El bloque de combinatoria ($31$-$34$) se cierra en cuatro páginas. Termina con dos problemas clásicos, los *dos extremos* de la clasificación: ordenado y con repetición (cumpleaños) y sin orden y sin repetición (Morse). "
+     "html": "Página 34 del cuaderno amarillo CAx, <strong>hoja suelta</strong>, <strong>en castellano</strong>. <strong>⭐⭐ Última hoja del corpus.</strong> Esta es la <strong>última unidad</strong> del cuaderno CAx (<math display=\"inline\"><mfrac><mn>21</mn><mn>21</mn></mfrac></math>) y la última de todo el <strong>corpus</strong> de los cuadernos nuevos de métodos matemáticos (<math display=\"inline\"><mfrac><mn>161</mn><mn>161</mn></mfrac></math>). El bloque de combinatoria (<math display=\"inline\"><mn>31</mn></math>-<math display=\"inline\"><mn>34</mn></math>) se cierra en cuatro páginas. Termina con dos problemas clásicos, los <strong>dos extremos</strong> de la clasificación: ordenado y con repetición (cumpleaños) y sin orden y sin repetición (Morse). "
     },
     {
      "mota": "izenburua",
@@ -6806,7 +6771,7 @@ KAPITULUAK["03mm_06probabilitatea"] = {
     },
     {
      "mota": "testua",
-     "html": "Aquí <math display=\"inline\"><mrow><mi>m</mi><mo>&gt;</mo><mi>n</mi></mrow></math> no es un obstáculo (con repetición, puede elegirse sin límite).  Este número es precisamente el denominador de la *paradoja del cumpleaños*. El numerador del caso «todos distintos» sería $V_(365,10) = 365 dot 364 dots.h 356$, y el cociente da la probabilidad de que *no* haya coincidencias en el grupo: para diez amigos $V_(365,10) \\/ 365^10 approx &quot;0,883&quot;$ (es decir, alrededor del $% 88$ distintos, un $% 12$ con alguna coincidencia). El manuscrito solo calcula el número de distribuciones —lo que pide el enunciado—, pero el problema está elegido pensando en esa continuación, en consonancia con las páginas de probabilidad del principio del cuaderno. "
+     "html": "Aquí <math display=\"inline\"><mrow><mi>m</mi><mo>&gt;</mo><mi>n</mi></mrow></math> no es un obstáculo (con repetición, puede elegirse sin límite). <strong>⭐ Contexto: la paradoja del cumpleaños.</strong> Este número es precisamente el denominador de la <strong>paradoja del cumpleaños</strong>. El numerador del caso «todos distintos» sería <math display=\"inline\"><mrow><msub><mi>V</mi><mrow><mn>365</mn><mo>,</mo><mn>10</mn></mrow></msub><mo>=</mo><mn>365</mn><mo>⋅</mo><mn>364</mn><mi>…</mi><mn>356</mn></mrow></math>, y el cociente da la probabilidad de que <strong>no</strong> haya coincidencias en el grupo: para diez amigos <math display=\"inline\"><mrow><msub><mi>V</mi><mrow><mn>365</mn><mo>,</mo><mn>10</mn></mrow></msub><mi>/</mi><msup><mn>365</mn><mn>10</mn></msup><mo>≈</mo><mspace width=\"0.222em\"></mspace><mn>0</mn><mo>,</mo><mn>883</mn></mrow></math> (es decir, alrededor del <math display=\"inline\"><mrow><mi>%</mi><mn>88</mn></mrow></math> distintos, un <math display=\"inline\"><mrow><mi>%</mi><mn>12</mn></mrow></math> con alguna coincidencia). El manuscrito solo calcula el número de distribuciones —lo que pide el enunciado—, pero el problema está elegido pensando en esa continuación, en consonancia con las páginas de probabilidad del principio del cuaderno. "
     },
     {
      "mota": "izenburua",

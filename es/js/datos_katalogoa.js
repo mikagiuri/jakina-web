@@ -151,7 +151,7 @@ const KATALOGOA = {
   "azpititulua": "Etapa II - L1",
   "aroa": "II",
   "maila": "L1",
-  "eskuragarri": true
+  "eskuragarri": false
  },
  "02k1_01kimika": {
   "titulua": "JAKINA - B5 - Química",

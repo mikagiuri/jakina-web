@@ -1493,8 +1493,9 @@ KAPITULUAK["03mm_04sturm"] = {
      "html": "<math display=\"block\"><mrow><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msubsup><mrow><mo stretchy=\"true\" form=\"prefix\">[</mo><mfrac><mrow><mrow><mi mathvariant=\"normal\">sin</mi><mo>&#8289;</mo></mrow><mo stretchy=\"false\" form=\"prefix\">(</mo><mfrac><mrow><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>n</mi><mo>+</mo><mi>m</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mi>π</mi><mi>x</mi></mrow><mi>L</mi></mfrac><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow><mrow><mi>n</mi><mo>+</mo><mi>m</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mrow><mi mathvariant=\"normal\">sin</mi><mo>&#8289;</mo></mrow><mo stretchy=\"false\" form=\"prefix\">(</mo><mfrac><mrow><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>n</mi><mo>−</mo><mi>m</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mi>π</mi><mi>x</mi></mrow><mi>L</mi></mfrac><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow><mrow><mi>n</mi><mo>−</mo><mi>m</mi></mrow></mfrac><mo stretchy=\"true\" form=\"postfix\">]</mo></mrow><mn>0</mn><mi>L</mi></msubsup><mo>=</mo><mn>0</mn><mi>.</mi></mrow></math>"
     },
     {
-     "mota": "oharra",
-     "titulua": "Kontuz $n = m$ denean",
+     "mota": "kutxa",
+     "kolorea": "laranja",
+     "titulua": "Kontuz <math display=\"inline\"><mrow><mi>n</mi><mo>=</mo><mi>m</mi></mrow></math> denean",
      "blokeak": [
       {
        "mota": "testua",

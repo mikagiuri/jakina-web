@@ -40,7 +40,7 @@ KAPITULUAK["09zz_01programazioa"] = {
   },
   {
    "mota": "iturria",
-   "proiektua": "diario landeta 2 ene 2013 eta (ezker orria)",
+   "proiektua": "diario landeta 2 ene 2013 (ezker orria)",
    "xehetasuna": "KONPUTAZIOA LANDETA (landeta2), 34.-36. orrialdeak, 2013/01/04 (azterketa): zenbaki adiskideak eta zatitzaileak, lehentasun-testa, lehenen batura, hamartar→bitar bihurketa, eta kateetako hitzen agerpen-portzentajea — v3 transkripzio literalak, algoritmoak egiaztatuta",
    "hizkuntza": "es"
   }
@@ -145,7 +145,7 @@ KAPITULUAK["09zz_01programazioa"] = {
     },
     {
      "mota": "iturria",
-     "proiektua": "diario landeta 2 ene 2013 eta",
+     "proiektua": "diario landeta 2 ene 2013",
      "xehetasuna": "KONPUTAZIOA (landeta2), 68.-69. eta 82.-83. orrialdeak, 2013/01/14-17: fitxategiak (r/w/a), bokalen zenbaketa hiztegiz, zatitzaileen zerrenda, SCILAB, fitxategien lerroak txandakatzea eta zenbakia asmatzeko jokoa (random) — v3 transkripzio literalak",
      "hizkuntza": "es"
     }

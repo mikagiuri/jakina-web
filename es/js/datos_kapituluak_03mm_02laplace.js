@@ -903,11 +903,7 @@ KAPITULUAK["03mm_02laplace"] = {
       },
       {
        "mota": "testua",
-       "html": "<code>…_15S.jpg</code>"
-      },
-      {
-       "mota": "testua",
-       "html": ", <code>…_24S.jpg</code>, 6-11-2014): teoría repasada (multiplicación por <math display=\"inline\"><msup><mi>t</mi><mi>n</mi></msup></math>, transformada de la derivada), planteamiento del pulso y dibujos, fracciones simples, inversa en cuatro términos y forma por trozos, comprobación de las condiciones iniciales, derivadas y límites laterales en <math display=\"inline\"><mi>π</mi></math> (con un <code>??</code> y cinco bocetos gráficos, uno equivocado). La resolución es correcta; aquí abreviada y comprobada con SymPy; transcripción literal en la ficha <code>he0024_0025_laplace_pulso_unitario.typ</code> (carpeta <code>output/review</code>)."
+       "html": "6-11-2014): teoría repasada (multiplicación por <math display=\"inline\"><msup><mi>t</mi><mi>n</mi></msup></math>, transformada de la derivada), planteamiento del pulso y dibujos, fracciones simples, inversa en cuatro términos y forma por trozos, comprobación de las condiciones iniciales, derivadas y límites laterales en <math display=\"inline\"><mi>π</mi></math> (con un <code>??</code> y cinco bocetos gráficos, uno equivocado). La resolución es correcta; aquí abreviada y comprobada con SymPy; transcripción literal en la ficha <code>he0024_0025_laplace_pulso_unitario.typ</code> (carpeta <code>output/review</code>)."
       }
      ]
     },
@@ -2749,11 +2745,11 @@ KAPITULUAK["03mm_02laplace"] = {
      "blokeak": [
       {
        "mota": "testua",
-       "html": "Corpus «Hojas escaneadas 2026-09-01», HE0005–HE0006 ("
+       "html": "Corpus «Hojas escaneadas 2026-09-01», HE0005–HE0006"
       },
       {
        "mota": "testua",
-       "html": "): hoja impresa «TRANSFORMADA DE LAPLACE: EJERCICIOS DE EXÁMENES», dieciséis enunciados sin resolver; en los márgenes, marcas de comprobación (1, 2, 3, 5, 6 y 7), en el 2 la condición redondeada y junto al 4 la nota «FALTA / COMPROBAR». El «hastapen-baldintzapen» (5, 6) del impreso, corregido en silencio. El ejercicio 7 tiene también una versión breve más abajo, en el apéndice del cuaderno CG-01 (páginas 123–124); la mención del «ejercicio 15 del capítulo anterior» en el enunciado del 14 corresponde a la numeración de la edición antigua. Todas las resoluciones están hechas aquí y comprobadas con SymPy (resto por tramos, condiciones iniciales, continuidad, ecuación transformada, fracciones simples) y con integración numérica independiente ("
+       "html": ": hoja impresa «TRANSFORMADA DE LAPLACE: EJERCICIOS DE EXÁMENES», dieciséis enunciados sin resolver; en los márgenes, marcas de comprobación (1, 2, 3, 5, 6 y 7), en el 2 la condición redondeada y junto al 4 la nota «FALTA / COMPROBAR». El «hastapen-baldintzapen» (5, 6) del impreso, corregido en silencio. El ejercicio 7 tiene también una versión breve más abajo, en el apéndice del cuaderno CG-01 (páginas 123–124); la mención del «ejercicio 15 del capítulo anterior» en el enunciado del 14 corresponde a la numeración de la edición antigua. Todas las resoluciones están hechas aquí y comprobadas con SymPy (resto por tramos, condiciones iniciales, continuidad, ecuación transformada, fracciones simples) y con integración numérica independiente ("
       },
       {
        "mota": "testua",
@@ -4506,15 +4502,11 @@ KAPITULUAK["03mm_02laplace"] = {
      "blokeak": [
       {
        "mota": "testua",
-       "html": "Corpus «Hojas escaneadas 2026-09-01», HE0027–HE0030 ("
+       "html": "Corpus «Hojas escaneadas 2026-09-01», HE0027–HE0030"
       },
       {
        "mota": "testua",
-       "html": "<code>…_38S.jpg</code>"
-      },
-      {
-       "mota": "testua",
-       "html": ", <code>…_54S.jpg</code>, <code>…_02_24_01S.jpg</code>): el mismo problema resuelto por eliminación y por sustitución, con dos errores seguidos (en HE0027 el numerador libre de <math display=\"inline\"><mrow><mi>X</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>s</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math> escrito <math display=\"inline\"><mrow><mn>6</mn><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>s</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>, cuando debe ser <math display=\"inline\"><mrow><mi>s</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>s</mi><mo>+</mo><mn>1</mn><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>; en HE0028 una descomposición errónea en cuatro polos), y después la solución correcta comprobada sustituyendo en los dos intervalos (HE0029) y los límites en <math display=\"inline\"><mrow><mi>t</mi><mo>=</mo><mn>2</mn></mrow></math> (HE0030). Lo recogido aquí es la comprobación; reafirmada con SymPy (03-09-2026, y de nuevo el 06-09-2026). Segundo cotejo hecho el 06-09-2026, leyendo las cuatro hojas palabra por palabra: el origen del error de HE0027 es doble (la condición <math display=\"inline\"><mrow><mi>x</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mn>0</mn><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mn>1</mn></mrow></math> copiada como <math display=\"inline\"><mn>2</mn></math> al sustituir <math display=\"inline\"><mi>Y</mi></math>, y un factor <math display=\"inline\"><mi>s</mi></math> perdido en el término <math display=\"inline\"><mrow><mi>−</mi><mn>2</mn><mi>s</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>s</mi><mo>−</mo><mn>3</mn><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>), y en HE0030, en la constante de <math display=\"inline\"><mrow><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msup><mn>2</mn><mo>+</mo></msup><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math> está escrito «<math display=\"inline\"><mrow><mi>−</mi><mn>3</mn><mi>/</mi><mn>35</mn></mrow></math>» cuando debe ser «<math display=\"inline\"><mrow><mi>+</mi><mn>3</mn><mi>/</mi><mn>35</mn></mrow></math>» (lapsus de escritura: la continuidad se cumple, como el manuscrito marca con ✓). Transcripción diplomática completa (las cinco capas):"
+       "html": ": el mismo problema resuelto por eliminación y por sustitución, con dos errores seguidos (en HE0027 el numerador libre de <math display=\"inline\"><mrow><mi>X</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>s</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math> escrito <math display=\"inline\"><mrow><mn>6</mn><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>s</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>, cuando debe ser <math display=\"inline\"><mrow><mi>s</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>s</mi><mo>+</mo><mn>1</mn><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>; en HE0028 una descomposición errónea en cuatro polos), y después la solución correcta comprobada sustituyendo en los dos intervalos (HE0029) y los límites en <math display=\"inline\"><mrow><mi>t</mi><mo>=</mo><mn>2</mn></mrow></math> (HE0030). Lo recogido aquí es la comprobación; reafirmada con SymPy (03-09-2026, y de nuevo el 06-09-2026). Segundo cotejo hecho el 06-09-2026, leyendo las cuatro hojas palabra por palabra: el origen del error de HE0027 es doble (la condición <math display=\"inline\"><mrow><mi>x</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mn>0</mn><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mn>1</mn></mrow></math> copiada como <math display=\"inline\"><mn>2</mn></math> al sustituir <math display=\"inline\"><mi>Y</mi></math>, y un factor <math display=\"inline\"><mi>s</mi></math> perdido en el término <math display=\"inline\"><mrow><mi>−</mi><mn>2</mn><mi>s</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>s</mi><mo>−</mo><mn>3</mn><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>), y en HE0030, en la constante de <math display=\"inline\"><mrow><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msup><mn>2</mn><mo>+</mo></msup><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math> está escrito «<math display=\"inline\"><mrow><mi>−</mi><mn>3</mn><mi>/</mi><mn>35</mn></mrow></math>» cuando debe ser «<math display=\"inline\"><mrow><mi>+</mi><mn>3</mn><mi>/</mi><mn>35</mn></mrow></math>» (lapsus de escritura: la continuidad se cumple, como el manuscrito marca con ✓). Transcripción diplomática completa (las cinco capas):"
       },
       {
        "mota": "testua",

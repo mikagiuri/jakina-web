@@ -2833,7 +2833,7 @@ KAPITULUAK["02k1_01kimika"] = {
      "blokeak": [
       {
        "mota": "testua",
-       "html": "Esqueleto teórico COMPLETADO (2026-07-23, 6 capítulos): fundamentos/estequiometría/disoluciones, enlace químico, cinética, termoquímica (limitada a M22), equilibrios ácido-base, precipitación y redox. Lo que queda: explotar los bancos de ejercicios — <code>Kimika/</code> (242 fotos, exámenes resueltos), <code>QUMIIICA/</code> (ES, &quot;pdf javi&quot), <code>Kimikakoproblemak</code> (UEU, como referencia) — y, si se desea, profundizar en el equilibrio de fases/propiedades coligativas (tema 4). Plan §4."
+       "html": "Esqueleto teórico COMPLETADO (2026-07-23, 6 capítulos): fundamentos/estequiometría/disoluciones, enlace químico, cinética, termoquímica (limitada a M22), equilibrios ácido-base, precipitación y redox. Lo que queda: explotar los bancos de ejercicios — <code>Kimika/</code> (242 fotos, exámenes resueltos), <code>QUMIIICA/</code> (ES, &quot;pdf javi&quot;), <code>Kimikakoproblemak</code> (UEU, como referencia) — y, si se desea, profundizar en el equilibrio de fases/propiedades coligativas (tema 4). Plan §4."
       }
      ]
     }
