@@ -196,7 +196,8 @@ KAPITULUAK["02td_01termodinamika"] = {
        "mota": "testua",
        "html": "Atal hau erabiltzailearen material propioetatik eraikitzen da. Irizpidea ez da laburpena egitea, baizik eta gardenkietako edukia osorik eta modu garatuan jasotzea: pausoak, formulak, arrazoibideak, irudi-eskemak eta iturrian agertzen diren zalantzak gordeta."
       }
-     ]
+     ],
+     "barne": true
     }
    ]
   },
@@ -19323,7 +19324,8 @@ KAPITULUAK["02td_01termodinamika"] = {
      "mota": "testua",
      "html": "Jatorrizko bildumaren hiru blokeen (Ariketak / Azterketak / Azterketatxoak) goiburu, iturri eta transkribatze-oharrak, hemen gordeta; problemak beren gaietan daude orain, jatorria etiketan."
     }
-   ]
+   ],
+   "barne": true
   },
   {
    "id": "a70",

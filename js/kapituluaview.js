@@ -13,7 +13,12 @@ function kapKargatu(g){
   if (!kapKargak[g]) kapKargak[g] = new Promise((ok, ko) => {
     const s = document.createElement("script");
     s.src = "js/datos_kapituluak_" + g + ".js";
-    s.onload = () => KAPITULUAK[g] ? ok(KAPITULUAK[g]) : ko(new Error("datuak falta dira: " + g));
+    s.onload = () => {
+      const k = KAPITULUAK[g]; if (!k) return ko(new Error("datuak falta dira: " + g));
+      // (10-12) atal «barneak» (iturrien erregistroa): ikasleari ezkutatuta, ?barne=1ekin agerian
+      if (k.atalak && !document.documentElement.classList.contains("barne-ikusi")) k.atalak = k.atalak.filter(a => !a.barne);
+      ok(k);
+    };
     s.onerror = () => ko(new Error("ezin izan da kargatu: " + s.src));
     document.head.appendChild(s);
   });
@@ -31,7 +36,7 @@ function blokeaHtml(b, k){
       '<li><span class="j-marka">' + esc(b.etiketak[i] || "") + '</span><span class="j-elte">' + e + "</span></li>").join("") + "</ul>";
       const t = b.ordenatua ? "ol" : "ul"; return "<" + t + ">" + b.elementuak.map(e => "<li>" + e + "</li>").join("") + "</" + t + ">"; }
     case "oharra": case "abisua":
-      return '<div class="j-' + b.mota + '"><span class="j-et">' + esc(b.titulua) + '.</span> ' + azpi(b.blokeak).replace(/^<p>|<\/p>$/g, "") + "</div>";
+      return '<div class="j-' + b.mota + (b.barne ? " j-barne" : "") + '"><span class="j-et">' + esc(b.titulua) + '.</span> ' + azpi(b.blokeak).replace(/^<p>|<\/p>$/g, "") + "</div>";
     case "iturria":
       return '<div class="j-erreg j-iturria"><span class="j-et">ITURRIA</span><code>' + esc(b.proiektua) + "</code>" +
         (b.xehetasuna ? " — " + esc(b.xehetasuna) : "") + '<span class="j-hizk">[' + esc((b.hizkuntza || "").toUpperCase()) + "]</span></div>";
@@ -40,6 +45,10 @@ function blokeaHtml(b, k){
         esc(b.proiektua) + "</code>" + (b.orrialdeak ? " (" + esc(b.orrialdeak) + " orr.)" : "") + "</div>";
     case "hutsunea":
       return '<div class="j-erreg j-hutsunea"><span class="j-et">HUTSUNEA</span> <strong>' + esc(b.izenburua) + "</strong>" + azpi(b.blokeak) + "</div>";
+    case "fitch":    // (jakina, 10-12) demostración de Fitch con texto real: número | barras + fórmula | justificación
+      return '<div class="fitch">' + (b.lerroak || []).map(l =>
+        '<span class="fi-n">' + esc(l.n) + '</span><span class="fi-c" style="--m:' + ((l.maila | 0) + 1) + '"><span class="fi-f' +
+        (l.hip ? " fi-as" : "") + '">' + l.f + '</span></span><span class="fi-r">' + (l.testua || "") + "</span>").join("") + "</div>";
     case "irudia": {
       // (UX 2026-10-20) figura temática incrustada (b.berria: SVG geometría + etiquetas HTML/MathML, currentColor);
       // si no existe, fallback a la imagen SVG de Typst (sin regresión). La emite el conversor (web-jakina-claude).

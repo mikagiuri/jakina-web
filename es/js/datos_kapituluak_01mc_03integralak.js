@@ -168,7 +168,8 @@ KAPITULUAK["01mc_03integralak"] = {
        "mota": "testua",
        "html": "El texto es una adaptación editorial abreviada y fiel al euskera, no una copia literal. Las cuatro figuras son esquemas propios generados con CeTZ: la de las sumas se ciñe a los razonamientos de las páginas 348–351 (PDF 353–356), la de los ejemplos a las 353–354 (PDF 358–359), la de la división del intervalo a las 368–369 (PDF 373–374) y la del intervalo local <math display=\"inline\"><mi>h</mi></math> a las 399–401 (PDF 404–406); no reutilizan ninguna imagen ráster del libro."
       }
-     ]
+     ],
+     "barne": true
     },
     {
      "mota": "testua",

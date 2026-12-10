@@ -244,7 +244,96 @@ window.esc = esc;
   window.jakinaBarnekoak = barnekoak;
   if (window.MutationObserver){
     let t = 0;
-    new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => barnekoak(document), 60); }).observe(document.body, { childList: true, subtree: true });
+    new MutationObserver(() => { if (!t) t = setTimeout(() => { t = 0; barnekoak(document); }, 60); }).observe(document.body, { childList: true, subtree: true });
   }
   document.addEventListener("DOMContentLoaded", () => barnekoak(document));
+})();
+
+/* ----- (2026-12-10) Irudi tematikoak: Typst-en SVGak orrian txertatuta, gaiaren koloreekin -----
+   Lehen irudi bakoitza <img> zen, kutxa zuri batean, liburuko kolore finkoekin (gaueko moduan, orban zuri bat).
+   Orain SVGa deskargatu eta orrian bertan txertatzen da (inline), koloreak ordezkatuta:
+     beltza/tinta → testuaren kolorea (currentColor); grisak → testuaren kolore leundua; zuria → orriaren hondoa;
+     liburuko paleta (urdina, gorria, berdea, laranja) → --fg-* aldagaiak (argian liburukoak, gauez argiagoak);
+     paletaren tonu argiak → kolore beraren nahasketa hondoarekin.
+   Datuak eta SVG fitxategiak EZ dira aldatzen; zerbaitek huts egiten badu, <img> geratzen da lehen bezala.
+   Argazkiak dituzten SVGak (<image>) ez dira ukitzen. */
+(function(){
+  const PALETA = { urdina: [0x1a,0x4f,0x8a], gorria: [0xb3,0x36,0x2a], berdea: [0x2e,0x7d,0x32], laranja: [0xc9,0x6f,0x0a] };
+  const katxea = {};
+  function kolorea(hex){
+    const m = /^#([0-9a-f]{6})$/i.exec(hex); if (!m) return null;
+    const n = parseInt(m[1], 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    if (max <= 0x30 || m[1].toLowerCase() === "1d2733") return "currentColor";                 // beltza eta «tinta»
+    if (min >= 0xfa) return "var(--bg)";                                                      // zuria
+    if (max - min <= 6){                                                                      // grisak
+      const p = Math.round((255 - r) / 255 * 100);
+      return "color-mix(in srgb, currentColor " + Math.max(12, Math.min(100, Math.round(p * 1.25))) + "%, transparent)";
+    }
+    for (const iz in PALETA){
+      const P = PALETA[iz];
+      if (Math.abs(r - P[0]) <= 2 && Math.abs(g - P[1]) <= 2 && Math.abs(b - P[2]) <= 2) return "var(--fg-" + iz + ")";
+      // tonu argia: c = P + (255 − P)·t
+      const ts = [r, g, b].map((c, i) => (c - P[i]) / (255 - P[i]));
+      const t = (ts[0] + ts[1] + ts[2]) / 3;
+      if (t > 0.05 && t < 0.97 && ts.every(x => Math.abs(x - t) < 0.05))
+        return "color-mix(in srgb, var(--fg-" + iz + ") " + Math.round((1 - t) * 100) + "%, var(--bg))";
+    }
+    return null;                                                                              // beste edozein: bere horretan
+  }
+  function egokitu(svg){
+    if (/<image\b|<script\b|<foreignObject\b/i.test(svg)) return null;
+    return svg.replace(/\b(fill|stroke)="(#[0-9a-fA-F]{6})"/g, (osoa, at, hex) => { const k = kolorea(hex); return k ? at + '="' + k + '"' : osoa; });
+  }
+  function kargatu(src){
+    if (!katxea[src]) katxea[src] = fetch(src).then(r => r.ok ? r.text() : Promise.reject(new Error(r.status))).then(egokitu);
+    return katxea[src];
+  }
+  function txertatu(img){
+    if (img.dataset.fg) return; img.dataset.fg = "1";
+    const src = img.getAttribute("src");
+    kargatu(src).then(testua => {
+      if (!testua || !img.isConnected) return;
+      const d = document.createElement("div"); d.innerHTML = testua;
+      const svg = d.querySelector("svg"); if (!svg) return;
+      const w = parseFloat(svg.getAttribute("width")), h = parseFloat(svg.getAttribute("height"));
+      svg.removeAttribute("width"); svg.removeAttribute("height");
+      svg.setAttribute("role", "img"); svg.setAttribute("aria-label", img.getAttribute("alt") || "Irudia");
+      if (img.classList.contains("formula")){
+        svg.setAttribute("class", "fg-formula" + (img.classList.contains("formula-d") ? " fg-formula-d" : ""));
+        svg.setAttribute("style", img.getAttribute("style") || "");
+      } else {
+        // irudia: lehengo zabalera × 1,25, barruko letra testuaren neurrira hurbiltzeko (inoiz ez zutabea baino zabalago)
+        const zab = parseFloat(img.getAttribute("width")) || (img.style.width ? parseFloat(img.style.width) : 0) || (w ? w * 4 / 3 : 0);
+        svg.setAttribute("class", "fg-irudia" + (img.classList.contains("irudi-l") ? " fg-irudi-l" : ""));
+        if (zab) svg.style.width = Math.round(zab * 1.25) + "px";
+        if (w && h) svg.style.aspectRatio = w + " / " + h;
+      }
+      img.replaceWith(svg);
+    }).catch(() => {});                                                                       // huts eginez gero, <img> bere horretan
+  }
+  // Zein irudi dauden pantailatik gertu: getBoundingClientRect bidez (IntersectionObserver-ek ez du balio hemen:
+  // taula eta sareta barruko irudiak, overflow:auto duten edukiontzietan, ez ditu «ikusten» begi-bistan egon arren).
+  function gertukoak(){
+    const H = window.innerHeight || 800;
+    document.querySelectorAll('img[src*="media/irudiak/"]:not([data-fg]), img[src*="media/formulak/"]:not([data-fg])').forEach(img => {
+      if (!img.offsetParent) return;                                    // bista ezkutuan dagoena, ez
+      const r = img.getBoundingClientRect();
+      if (r.bottom > -800 && r.top < H + 800) txertatu(img);
+    });
+  }
+  function irudiak(){
+    if (!window.fetch || !window.CSS || !CSS.supports || !CSS.supports("color", "color-mix(in srgb, red 50%, blue)")) return;
+    gertukoak();
+  }
+  let korrituz = 0;
+  window.addEventListener("scroll", () => { if (!korrituz) korrituz = setTimeout(() => { korrituz = 0; irudiak(); }, 120); }, { passive: true, capture: true });
+  window.addEventListener("resize", () => irudiak());
+  window.jakinaIrudiak = irudiak;
+  if (window.MutationObserver){
+    let t = 0;
+    // (atzerapen finkoa, ez «azken aldaketatik»: beste zerbaitek DOMa etengabe ukitzen badu ere exekutatzen da)
+    new MutationObserver(() => { if (!t) t = setTimeout(() => { t = 0; irudiak(document); }, 80); }).observe(document.body, { childList: true, subtree: true });
+  }
+  document.addEventListener("DOMContentLoaded", () => irudiak(document));
 })();

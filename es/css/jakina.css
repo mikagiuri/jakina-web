@@ -195,7 +195,9 @@ img.irudi-l{display:block;max-width:100%;height:auto;margin:.2em auto;background
 .fitch{display:grid;grid-template-columns:auto auto auto;width:fit-content;max-width:100%;overflow-x:auto;margin:.4em auto;line-height:1.5;font-size:1em}
 .fitch > span{padding:.14em 0}
 .fi-n{text-align:end;padding-right:.7em !important;color:var(--muted);font-family:var(--sans);font-size:.85em;align-self:center}
-.fi-c{padding-right:.8em}
+.fi-c{padding-right:.8em;padding-left:calc(var(--m,1) * .9em + .2em) !important;
+  background-image:repeating-linear-gradient(to right,currentColor 0 .07em,transparent .07em .9em);
+  background-size:calc(var(--m,1) * .9em) 100%;background-repeat:no-repeat}
 .fi-f{display:inline-block}
 .fi-as{border-bottom:.07em solid currentColor;padding-bottom:.1em}
 .fi-r{padding-left:.6em !important;color:var(--muted);font-family:var(--sans);font-size:.85em;align-self:center;white-space:nowrap}
@@ -429,3 +431,13 @@ code.j-kodea{font-family:var(--mono);font-size:.86rem;line-height:1.5;color:var(
 .j-barne{display:none !important}
 html.barne-ikusi .j-barne{display:revert !important}
 html.barne-ikusi code.j-barne{outline:1px dashed var(--accent)}
+
+/* (2026-12-10) irudi tematikoak: SVGa orrian txertatuta (app.js), hondo gardena eta gaiaren koloreak */
+:root{--fg-urdina:#1a4f8a;--fg-gorria:#b3362a;--fg-berdea:#2e7d32;--fg-laranja:#c96f0a}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){--fg-urdina:#86b6ec;--fg-gorria:#f08a7c;--fg-berdea:#84cc88;--fg-laranja:#ecaa55} }
+:root[data-theme="dark"]{--fg-urdina:#86b6ec;--fg-gorria:#f08a7c;--fg-berdea:#84cc88;--fg-laranja:#ecaa55}
+svg.fg-irudia{display:block;max-width:100%;height:auto;margin:0 auto;color:var(--ink);overflow:visible}
+.j-irudia svg.fg-irudia{margin:6px auto}   /* (10-12) margen y no relleno: con relleno y ancho fijo el dibujo encogía un 4–15 % */
+svg.fg-irudi-l{margin:.2em auto}
+svg.fg-formula{display:inline-block;vertical-align:middle;max-width:100%;height:auto;color:var(--ink)}
+svg.fg-formula-d{display:block;margin:.7em auto}

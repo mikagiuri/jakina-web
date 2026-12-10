@@ -168,7 +168,8 @@ KAPITULUAK["01mc_03integralak"] = {
        "mota": "testua",
        "html": "Testua euskarazko egokitzapen editorial laburtu eta fidela da, ez hitzez hitzeko kopia. Lau irudiak CeTZ bidez sortutako eskema propioak dira: baturen irudia 348–351 (PDF 353–356), adibideena 353–354 (PDF 358–359), tarte-zatiketarena 368–369 (PDF 373–374) eta <math display=\"inline\"><mi>h</mi></math>-tarte lokalena 399–401 (PDF 404–406) orrialdeetako arrazoibideei lotuta daude; ez dute liburuko rasterrik berrerabiltzen."
       }
-     ]
+     ],
+     "barne": true
     },
     {
      "mota": "testua",

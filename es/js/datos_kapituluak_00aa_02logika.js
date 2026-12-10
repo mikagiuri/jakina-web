@@ -2022,10 +2022,65 @@ KAPITULUAK["00aa_02logika"] = {
      "html": "TND, <math display=\"inline\"><mrow><mi>α</mi><mo>∨</mo><mo>¬</mo><mi>α</mi></mrow></math>, no tiene premisas. Su justificación tiene dos recintos de contradicción claros y anidados: fuera se supone la negación de la disyunción; dentro se supone <math display=\"inline\"><mrow><mo>¬</mo><mi>α</mi></mrow></math>. Esa estructura puede expresarse sin perder información con los componentes <code>subproof</code>, <code>assume</code> y <code>step</code> de Frederic."
     },
     {
-     "mota": "irudia",
-     "oina": null,
-     "src": "../media/irudiak/ac5a8a0e832dfdcb.svg",
-     "zabalera": 286
+     "mota": "fitch",
+     "lerroak": [
+      {
+       "n": "1",
+       "maila": 1,
+       "f": "<math display=\"inline\"><mrow><mo>¬</mo><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>α</mi><mo>∨</mo><mo>¬</mo><mi>α</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+       "testua": "Suposición",
+       "hip": true
+      },
+      {
+       "n": "2",
+       "maila": 2,
+       "f": "<math display=\"inline\"><mrow><mo>¬</mo><mi>α</mi></mrow></math>",
+       "testua": "Suposición",
+       "hip": true
+      },
+      {
+       "n": "3",
+       "maila": 2,
+       "f": "<math display=\"inline\"><mrow><mi>α</mi><mo>∨</mo><mo>¬</mo><mi>α</mi></mrow></math>",
+       "testua": "ID 2",
+       "hip": false
+      },
+      {
+       "n": "4",
+       "maila": 2,
+       "f": "<math display=\"inline\"><mi>⊥</mi></math>",
+       "testua": "Contradicción 1, 3",
+       "hip": false
+      },
+      {
+       "n": "5",
+       "maila": 1,
+       "f": "<math display=\"inline\"><mi>α</mi></math>",
+       "testua": "RAA 2-4",
+       "hip": false
+      },
+      {
+       "n": "6",
+       "maila": 1,
+       "f": "<math display=\"inline\"><mrow><mi>α</mi><mo>∨</mo><mo>¬</mo><mi>α</mi></mrow></math>",
+       "testua": "ID 5",
+       "hip": false
+      },
+      {
+       "n": "7",
+       "maila": 1,
+       "f": "<math display=\"inline\"><mi>⊥</mi></math>",
+       "testua": "Contradicción 1, 6",
+       "hip": false
+      },
+      {
+       "n": "8",
+       "maila": 0,
+       "f": "<math display=\"inline\"><mrow><mi>α</mi><mo>∨</mo><mo>¬</mo><mi>α</mi></mrow></math>",
+       "testua": "RAA 1-7",
+       "hip": false
+      }
+     ]
     },
     {
      "mota": "testua",
@@ -2676,10 +2731,37 @@ KAPITULUAK["00aa_02logika"] = {
        "html": "Las marcas <code>?</code> indican los objetivos de construcción de Mosterín: el general de la línea 1 y la condición de la línea 2. Repetir en la línea 4 la hipótesis de la 3 cumple el objetivo local."
       },
       {
-       "mota": "irudia",
-       "oina": null,
-       "src": "../media/irudiak/5e6b59300255297c.svg",
-       "zabalera": 332
+       "mota": "fitch",
+       "lerroak": [
+        {
+         "n": "1",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>α</mi><mo>→</mo><mi>α</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "Objetivo <code>?</code>",
+         "hip": false
+        },
+        {
+         "n": "2",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>α</mi><mo>→</mo><mi>α</mi></mrow></math>",
+         "testua": "Objetivo <code>?</code>; <math display=\"inline\"><mi>x</mi></math> arbitraria",
+         "hip": false
+        },
+        {
+         "n": "3",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mi>α</mi></math>",
+         "testua": "Hipótesis",
+         "hip": true
+        },
+        {
+         "n": "4",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mi>α</mi></math>",
+         "testua": "R, 3",
+         "hip": false
+        }
+       ]
       },
       {
        "mota": "testua",
@@ -2719,10 +2801,51 @@ KAPITULUAK["00aa_02logika"] = {
        "html": "Las líneas 1 y 4 son objetivos <code>?</code>. La subprueba de las líneas 5-6 es de reducción al absurdo; al terminar se generaliza el resultado para la <math display=\"inline\"><mi>x</mi></math> arbitraria."
       },
       {
-       "mota": "irudia",
-       "oina": null,
-       "src": "../media/irudiak/dc35a127a015988f.svg",
-       "zabalera": 415
+       "mota": "fitch",
+       "lerroak": [
+        {
+         "n": "1",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "Objetivo <code>?</code>",
+         "hip": false
+        },
+        {
+         "n": "2",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∨</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "Premisa <math display=\"inline\"><msub><mi>α</mi><mn>1</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "3",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∨</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "GEG, 2",
+         "hip": false
+        },
+        {
+         "n": "4",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "Objetivo <code>?</code>; <math display=\"inline\"><mi>x</mi></math> arbitraria",
+         "hip": false
+        },
+        {
+         "n": "5",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "Hipótesis por contradicción",
+         "hip": true
+        },
+        {
+         "n": "6",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "ED, 3, 5",
+         "hip": false
+        }
+       ]
       },
       {
        "mota": "testua",
@@ -2764,10 +2887,58 @@ KAPITULUAK["00aa_02logika"] = {
        "html": "<code>u</code> es una nueva variable crítica en la aplicación de EP de la línea 3: no está en la conclusión y no aparece libre en ninguna fórmula abierta usada fuera de la subprueba."
       },
       {
-       "mota": "irudia",
-       "oina": null,
-       "src": "../media/irudiak/6f0072c9da631b2f.svg",
-       "zabalera": 324
+       "mota": "fitch",
+       "lerroak": [
+        {
+         "n": "1",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>x</mi><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mo>∃</mo><mi>x</mi><mi>Q</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "Objetivo <code>?</code>",
+         "hip": false
+        },
+        {
+         "n": "2",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>x</mi><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "Hipótesis",
+         "hip": true
+        },
+        {
+         "n": "3",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EP, 2; <math display=\"inline\"><mi>u</mi></math> nueva",
+         "hip": false
+        },
+        {
+         "n": "4",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>Q</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "Premisa <math display=\"inline\"><msub><mi>α</mi><mn>1</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "5",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>Q</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EG, 4",
+         "hip": false
+        },
+        {
+         "n": "6",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>Q</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "MP, 5, 3",
+         "hip": false
+        },
+        {
+         "n": "7",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>x</mi><mi>Q</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "IP, 6",
+         "hip": false
+        }
+       ]
       },
       {
        "mota": "testua",
@@ -2810,10 +2981,86 @@ KAPITULUAK["00aa_02logika"] = {
        "html": "Las marcas <code>?</code> de las líneas 1, 4 y 7 son objetivos. La línea 2 abre el marco externo de reducción al absurdo; las líneas 5-6 y 8-9 muestran los casos arbitrarios de dos generalizaciones."
       },
       {
-       "mota": "irudia",
-       "oina": null,
-       "src": "../media/irudiak/33b83b1743d8cd91.svg",
-       "zabalera": 436
+       "mota": "fitch",
+       "lerroak": [
+        {
+         "n": "1",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mo>∀</mo><mi>x</mi><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "Objetivo <code>?</code>",
+         "hip": false
+        },
+        {
+         "n": "2",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mo>∃</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mo>∀</mo><mi>x</mi><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "Hipótesis por contradicción",
+         "hip": true
+        },
+        {
+         "n": "3",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>y</mi><mo>¬</mo><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mo>∀</mo><mi>x</mi><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "NP, 2",
+         "hip": false
+        },
+        {
+         "n": "4",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mo>¬</mo><mo>∀</mo><mi>x</mi><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "Objetivo <code>?</code>",
+         "hip": false
+        },
+        {
+         "n": "5",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mo>∀</mo><mi>x</mi><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "EG, 3; <math display=\"inline\"><mi>y</mi></math> arbitraria",
+         "hip": false
+        },
+        {
+         "n": "6",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mo>¬</mo><mo>∀</mo><mi>x</mi><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "NCC, 5",
+         "hip": false
+        },
+        {
+         "n": "7",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "Objetivo <code>?</code>",
+         "hip": false
+        },
+        {
+         "n": "8",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mo>¬</mo><mo>∀</mo><mi>x</mi><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EG, 4; <math display=\"inline\"><mi>x</mi></math> arbitraria",
+         "hip": false
+        },
+        {
+         "n": "9",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EC, 8",
+         "hip": false
+        },
+        {
+         "n": "10",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mo>¬</mo><mo>∀</mo><mi>x</mi><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EG, 4",
+         "hip": false
+        },
+        {
+         "n": "11",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mo>∀</mo><mi>x</mi><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EC, 10",
+         "hip": false
+        }
+       ]
       },
       {
        "mota": "testua",
@@ -2860,10 +3107,79 @@ KAPITULUAK["00aa_02logika"] = {
        "html": "<code>z</code> es la nueva variable crítica del EP de la línea 7. El objetivo <code>?</code> de la línea 8 es condicional; la deducción original la cierra con la repetición de la línea 9."
       },
       {
-       "mota": "irudia",
-       "oina": null,
-       "src": "../media/irudiak/48e47d859db88724.svg",
-       "zabalera": 434
+       "mota": "fitch",
+       "lerroak": [
+        {
+         "n": "1",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mo>∃</mo><mi>x</mi><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "Objetivo <code>?</code>",
+         "hip": false
+        },
+        {
+         "n": "2",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mo>∃</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mo>∃</mo><mi>x</mi><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "Hipótesis por contradicción",
+         "hip": true
+        },
+        {
+         "n": "3",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>y</mi><mo>¬</mo><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mo>∃</mo><mi>x</mi><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "NP, 2",
+         "hip": false
+        },
+        {
+         "n": "4",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mo>∃</mo><mi>x</mi><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "EG, 3",
+         "hip": false
+        },
+        {
+         "n": "5",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>x</mi><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mo>¬</mo><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "NCC, 4",
+         "hip": false
+        },
+        {
+         "n": "6",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>x</mi><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EC, 5",
+         "hip": false
+        },
+        {
+         "n": "7",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EP, 6; <math display=\"inline\"><mi>z</mi></math> nueva",
+         "hip": false
+        },
+        {
+         "n": "8",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>x</mi><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "Objetivo <code>?</code>",
+         "hip": false
+        },
+        {
+         "n": "9",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "R, 7",
+         "hip": false
+        },
+        {
+         "n": "10",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mo>∃</mo><mi>x</mi><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "IP, 8",
+         "hip": false
+        }
+       ]
       },
       {
        "mota": "testua",
@@ -2916,10 +3232,100 @@ KAPITULUAK["00aa_02logika"] = {
        "html": "Las líneas 1, 2 y 5 son los objetivos <code>?</code> de Mosterín. <code>u</code> es la nueva variable crítica del EP de la línea 8 y no se usa una vez cerrado el objetivo 5."
       },
       {
-       "mota": "irudia",
-       "oina": null,
-       "src": "../media/irudiak/84604e772960ba5b.svg",
-       "zabalera": 623
+       "mota": "fitch",
+       "lerroak": [
+        {
+         "n": "1",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "Objetivo <code>?</code>",
+         "hip": false
+        },
+        {
+         "n": "2",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "Objetivo <code>?</code>; <math display=\"inline\"><mi>x</mi></math> arbitraria",
+         "hip": false
+        },
+        {
+         "n": "3",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "Hipótesis por contradicción",
+         "hip": true
+        },
+        {
+         "n": "4",
+         "maila": 1,
+         "f": "<span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mo>∃</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mo>¬</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>∨</mo><mo>∀</mo><mi>x</mi><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∨</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math></span>",
+         "testua": "Premisa <math display=\"inline\"><msub><mi>α</mi><mn>1</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "5",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mo>∃</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mo>¬</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "Objetivo <code>?</code>",
+         "hip": false
+        },
+        {
+         "n": "6",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mo>¬</mo><mo>∃</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mo>¬</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "Hipótesis por contradicción",
+         "hip": true
+        },
+        {
+         "n": "7",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mo>¬</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "DN, 6",
+         "hip": false
+        },
+        {
+         "n": "8",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mo>¬</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EP, 7; <math display=\"inline\"><mi>u</mi></math> nueva",
+         "hip": false
+        },
+        {
+         "n": "9",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EC, 8",
+         "hip": false
+        },
+        {
+         "n": "10",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EC, 8",
+         "hip": false
+        },
+        {
+         "n": "11",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∨</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "ED, 4, 5",
+         "hip": false
+        },
+        {
+         "n": "12",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∨</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "GEG, 11",
+         "hip": false
+        },
+        {
+         "n": "13",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "ED, 12, 3",
+         "hip": false
+        }
+       ]
       },
       {
        "mota": "testua",
@@ -2984,10 +3390,149 @@ KAPITULUAK["00aa_02logika"] = {
        "html": "<code>x_0</code> es la nueva variable crítica del EP de la línea 3. <code>w</code> es el término elegido para introducir el existencial de la línea 5; en las líneas 14-19, <math display=\"inline\"><mi>y</mi></math> es arbitraria. Las marcas <code>?</code> son los objetivos de las líneas 1, 5, 14 y 15."
       },
       {
-       "mota": "irudia",
-       "oina": null,
-       "src": "../media/irudiak/041d357b583d4731.svg",
-       "zabalera": 657
+       "mota": "fitch",
+       "lerroak": [
+        {
+         "n": "1",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>L</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mo>∀</mo><mi>x</mi><mo>∃</mo><mi>u</mi><mi>C</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "Objetivo <code>?</code>",
+         "hip": false
+        },
+        {
+         "n": "2",
+         "maila": 0,
+         "f": "<span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mo>∃</mo><mi>x</mi><mo>∀</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>L</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∨</mo><mi>L</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>m</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>C</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math></span>",
+         "testua": "Premisa <math display=\"inline\"><msub><mi>α</mi><mn>2</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "3",
+         "maila": 0,
+         "f": "<span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mo>∀</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>L</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∨</mo><mi>L</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>m</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>C</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><mi>y</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math></span>",
+         "testua": "EP, 2; <math display=\"inline\"><msub><mi>x</mi><mn>0</mn></msub></math> nueva",
+         "hip": false
+        },
+        {
+         "n": "4",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>L</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>w</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∨</mo><mi>L</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>w</mi><mo>,</mo><mi>m</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>C</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><mi>w</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "EG, 3",
+         "hip": false
+        },
+        {
+         "n": "5",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>L</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>w</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mo>∀</mo><mi>x</mi><mo>∃</mo><mi>u</mi><mi>C</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "Objetivo <code>?</code>",
+         "hip": false
+        },
+        {
+         "n": "6",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>L</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>w</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "Hipótesis",
+         "hip": true
+        },
+        {
+         "n": "7",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>L</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>w</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∨</mo><mi>L</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>w</mi><mo>,</mo><mi>m</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "ID, 6",
+         "hip": false
+        },
+        {
+         "n": "8",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>C</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><mi>w</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "MP, 4, 7",
+         "hip": false
+        },
+        {
+         "n": "9",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>L</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>w</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>C</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><mi>w</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "IC, 6, 8",
+         "hip": false
+        },
+        {
+         "n": "10",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>L</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>C</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><mi>y</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "IP, 9",
+         "hip": false
+        },
+        {
+         "n": "11",
+         "maila": 1,
+         "f": "<span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mo>∃</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>L</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>C</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo><mo>¬</mo><mo>∀</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>L</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>m</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>C</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math></span>",
+         "testua": "Premisa <math display=\"inline\"><msub><mi>α</mi><mn>1</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "12",
+         "maila": 1,
+         "f": "<span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mo>∃</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>L</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>C</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><mi>y</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo><mo>¬</mo><mo>∀</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>L</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>m</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>C</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><mi>y</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math></span>",
+         "testua": "EG, 11",
+         "hip": false
+        },
+        {
+         "n": "13",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mo>∀</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>L</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>m</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>C</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><mi>y</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "MP, 12, 10",
+         "hip": false
+        },
+        {
+         "n": "14",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>L</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>m</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>C</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><mi>y</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "Objetivo <code>?</code>",
+         "hip": false
+        },
+        {
+         "n": "15",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>L</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>m</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>C</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><mi>y</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "Objetivo <code>?</code>; <math display=\"inline\"><mi>y</mi></math> arbitraria",
+         "hip": false
+        },
+        {
+         "n": "16",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>L</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>m</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "Hipótesis",
+         "hip": true
+        },
+        {
+         "n": "17",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>L</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∨</mo><mi>L</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>m</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "ID, 16",
+         "hip": false
+        },
+        {
+         "n": "18",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>L</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∨</mo><mi>L</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>m</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>C</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><mi>y</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "EG, 3",
+         "hip": false
+        },
+        {
+         "n": "19",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>C</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><mi>y</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "MP, 18, 17",
+         "hip": false
+        },
+        {
+         "n": "20",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>L</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mo>∀</mo><mi>x</mi><mo>∃</mo><mi>u</mi><mi>C</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "IP, 5",
+         "hip": false
+        }
+       ]
       },
       {
        "mota": "testua",
@@ -3043,10 +3588,163 @@ KAPITULUAK["00aa_02logika"] = {
        "html": "Las líneas 1 y 2 son el objetivo <code>?</code> general y el condicional. <math display=\"inline\"><mrow><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi></mrow></math> son arbitrarias; <code>w</code> es la nueva variable crítica del EP de la línea 8."
       },
       {
-       "mota": "irudia",
-       "oina": null,
-       "src": "../media/irudiak/64abf5f1dc861ea2.svg",
-       "zabalera": 476
+       "mota": "fitch",
+       "lerroak": [
+        {
+         "n": "1",
+         "maila": 0,
+         "f": "<span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mi>y</mi><mi>z</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math></span>",
+         "testua": "Objetivo <code>?</code>",
+         "hip": false
+        },
+        {
+         "n": "2",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "Objetivo <code>?</code>",
+         "hip": false
+        },
+        {
+         "n": "3",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "Hipótesis",
+         "hip": true
+        },
+        {
+         "n": "4",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EC, 3",
+         "hip": false
+        },
+        {
+         "n": "5",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EC, 3",
+         "hip": false
+        },
+        {
+         "n": "6",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mo>∃</mo><mi>y</mi><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "Premisa <math display=\"inline\"><msub><mi>α</mi><mn>2</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "7",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>y</mi><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>z</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EG, 6",
+         "hip": false
+        },
+        {
+         "n": "8",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>z</mi><mo>,</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EP, 7; <math display=\"inline\"><mi>w</mi></math> nueva",
+         "hip": false
+        },
+        {
+         "n": "9",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>z</mi><mo>,</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "R, 8",
+         "hip": false
+        },
+        {
+         "n": "10",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>z</mi><mo>,</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>z</mi><mo>,</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "IC, 8, 9",
+         "hip": false
+        },
+        {
+         "n": "11",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>u</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>z</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>z</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "IP, 10",
+         "hip": false
+        },
+        {
+         "n": "12",
+         "maila": 1,
+         "f": "<span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mo>∃</mo><mi>u</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math></span>",
+         "testua": "Premisa <math display=\"inline\"><msub><mi>α</mi><mn>1</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "13",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>u</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>z</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>z</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>z</mi><mo>,</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "GEG, 12",
+         "hip": false
+        },
+        {
+         "n": "14",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>z</mi><mo>,</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "MP, 13, 11",
+         "hip": false
+        },
+        {
+         "n": "15",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>z</mi><mo>,</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "IC, 14, 5",
+         "hip": false
+        },
+        {
+         "n": "16",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>u</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>z</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "IP, 15",
+         "hip": false
+        },
+        {
+         "n": "17",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>u</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>z</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>z</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "GEG, 12",
+         "hip": false
+        },
+        {
+         "n": "18",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>z</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "MP, 17, 16",
+         "hip": false
+        },
+        {
+         "n": "19",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>z</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "IC, 4, 18",
+         "hip": false
+        },
+        {
+         "n": "20",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>u</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>z</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "IP, 19",
+         "hip": false
+        },
+        {
+         "n": "21",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>u</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>z</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "GEG, 12",
+         "hip": false
+        },
+        {
+         "n": "22",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "MP, 21, 20",
+         "hip": false
+        }
+       ]
       },
       {
        "mota": "testua",
@@ -3111,10 +3809,93 @@ KAPITULUAK["00aa_02logika"] = {
        "html": "Las líneas 1 y 7 son objetivos <code>?</code>. La subprueba por contradicción de las líneas 8-10 da <math display=\"inline\"><mrow><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>c</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>; el resultado se usa en las líneas exteriores 11-12, según el alcance original."
       },
       {
-       "mota": "irudia",
-       "oina": null,
-       "src": "../media/irudiak/6416e787c99682d6.svg",
-       "zabalera": 487
+       "mota": "fitch",
+       "lerroak": [
+        {
+         "n": "1",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mo>∃</mo><mi>x</mi><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>c</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "Objetivo <code>?</code>",
+         "hip": false
+        },
+        {
+         "n": "2",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>c</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mo>¬</mo><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "Premisa <math display=\"inline\"><msub><mi>α</mi><mn>1</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "3",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "Premisa <math display=\"inline\"><msub><mi>α</mi><mn>2</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "4",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>c</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mo>¬</mo><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>c</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EG, 2",
+         "hip": false
+        },
+        {
+         "n": "5",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>c</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mo>¬</mo><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>c</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EB, 4",
+         "hip": false
+        },
+        {
+         "n": "6",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mo>¬</mo><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>c</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>c</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EB, 4",
+         "hip": false
+        },
+        {
+         "n": "7",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>c</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "Objetivo <code>?</code>",
+         "hip": false
+        },
+        {
+         "n": "8",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>c</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "Hipótesis por contradicción",
+         "hip": true
+        },
+        {
+         "n": "9",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mo>¬</mo><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>c</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "IC, 3, 8",
+         "hip": false
+        },
+        {
+         "n": "10",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>c</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "MP, 6, 9",
+         "hip": false
+        },
+        {
+         "n": "11",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mo>¬</mo><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>c</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "MP, 5, 7",
+         "hip": false
+        },
+        {
+         "n": "12",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>c</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EC, 11",
+         "hip": false
+        }
+       ]
       },
       {
        "mota": "testua",
@@ -3169,10 +3950,163 @@ KAPITULUAK["00aa_02logika"] = {
        "html": "<code>w,u</code> son dos variables críticas nuevas y distintas de GEP en la línea 4; <code>y_0</code> es la variable crítica nueva de EP en la línea 15. Las líneas 1 y 6 son objetivos <code>?</code>."
       },
       {
-       "mota": "irudia",
-       "oina": null,
-       "src": "../media/irudiak/4e4810f5d045971e.svg",
-       "zabalera": 606
+       "mota": "fitch",
+       "lerroak": [
+        {
+         "n": "1",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mo>¬</mo><mo>∀</mo><mi>x</mi><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "Objetivo <code>?</code>",
+         "hip": false
+        },
+        {
+         "n": "2",
+         "maila": 0,
+         "f": "<span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mo>∀</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo><mo>∀</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math></span>",
+         "testua": "Premisa <math display=\"inline\"><msub><mi>α</mi><mn>1</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "3",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>x</mi><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mo>¬</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "Premisa <math display=\"inline\"><msub><mi>α</mi><mn>2</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "4",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mo>¬</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>w</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "GEP, 3; <math display=\"inline\"><mrow><mi>w</mi><mo>,</mo><mi>u</mi></mrow></math> nuevas",
+         "hip": false
+        },
+        {
+         "n": "5",
+         "maila": 0,
+         "f": "<span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mo>∀</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>w</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo><mo>∀</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>w</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math></span>",
+         "testua": "EG, 2",
+         "hip": false
+        },
+        {
+         "n": "6",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mo>∀</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>w</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "Objetivo <code>?</code>",
+         "hip": false
+        },
+        {
+         "n": "7",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mo>¬</mo><mo>∀</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>w</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "Hipótesis por contradicción",
+         "hip": true
+        },
+        {
+         "n": "8",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>w</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "DN, 7",
+         "hip": false
+        },
+        {
+         "n": "9",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>w</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EG, 8",
+         "hip": false
+        },
+        {
+         "n": "10",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EC, 4",
+         "hip": false
+        },
+        {
+         "n": "11",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>w</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "MP, 9, 10",
+         "hip": false
+        },
+        {
+         "n": "12",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>w</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EC, 4",
+         "hip": false
+        },
+        {
+         "n": "13",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mo>∀</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>w</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "MT, 5, 6",
+         "hip": false
+        },
+        {
+         "n": "14",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>y</mi><mo>¬</mo><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>w</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "NG, 13",
+         "hip": false
+        },
+        {
+         "n": "15",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>F</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>y</mi><mn>0</mn></msub><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo><mi>R</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>w</mi><mo>,</mo><msub><mi>y</mi><mn>0</mn></msub><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "EP, 14; <math display=\"inline\"><msub><mi>y</mi><mn>0</mn></msub></math> nueva",
+         "hip": false
+        },
+        {
+         "n": "16",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>F</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>y</mi><mn>0</mn></msub><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>∧</mo><mo>¬</mo><mi>R</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>w</mi><mo>,</mo><msub><mi>y</mi><mn>0</mn></msub><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "NCC, 15",
+         "hip": false
+        },
+        {
+         "n": "17",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>F</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>y</mi><mn>0</mn></msub><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "EC, 16",
+         "hip": false
+        },
+        {
+         "n": "18",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mi>R</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>w</mi><mo>,</mo><msub><mi>y</mi><mn>0</mn></msub><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "EC, 16",
+         "hip": false
+        },
+        {
+         "n": "19",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>x</mi><mo>¬</mo><mi>R</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><msub><mi>y</mi><mn>0</mn></msub><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "IP, 18",
+         "hip": false
+        },
+        {
+         "n": "20",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mo>∀</mo><mi>x</mi><mi>R</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><msub><mi>y</mi><mn>0</mn></msub><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "NG, 19",
+         "hip": false
+        },
+        {
+         "n": "21",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>F</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>y</mi><mn>0</mn></msub><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>∧</mo><mo>¬</mo><mo>∀</mo><mi>x</mi><mi>R</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><msub><mi>y</mi><mn>0</mn></msub><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "IC, 17, 20",
+         "hip": false
+        },
+        {
+         "n": "22",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>F</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mo>¬</mo><mo>∀</mo><mi>x</mi><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "IP, 21",
+         "hip": false
+        }
+       ]
       },
       {
        "mota": "testua",
@@ -3241,10 +4175,198 @@ KAPITULUAK["00aa_02logika"] = {
        "html": "Escribamos <span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mo>∃</mo><mi>x</mi><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mo>∃</mo><mi>x</mi><mi>G</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mo>∀</mo><mi>x</mi><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math></span> y <math display=\"inline\"><mrow><mi>B</mi><mo>=</mo><mo>∀</mo><mi>x</mi><mi>y</mi><mi>z</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>G</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>. Los objetivos <code>?</code> están en las líneas 1, 2, 4, 5, 14, 16, 18, 20 y 21. <code>u</code> y <code>w</code> son las nuevas variables críticas, distintas, de las aplicaciones de EP de las líneas 22-23."
       },
       {
-       "mota": "irudia",
-       "oina": null,
-       "src": "../media/irudiak/80780a891a7fe010.svg",
-       "zabalera": 516
+       "mota": "fitch",
+       "lerroak": [
+        {
+         "n": "1",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>A</mi><mo>↔</mo><mi>B</mi></mrow></math>",
+         "testua": "Objetivo <code>?</code>",
+         "hip": false
+        },
+        {
+         "n": "2",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>A</mi><mo>→</mo><mi>B</mi></mrow></math>",
+         "testua": "Objetivo <code>?</code>",
+         "hip": false
+        },
+        {
+         "n": "3",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mi>A</mi></math>",
+         "testua": "Hipótesis",
+         "hip": true
+        },
+        {
+         "n": "4",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mi>B</mi></math>",
+         "testua": "Objetivo <code>?</code>",
+         "hip": false
+        },
+        {
+         "n": "5",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>G</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "Objetivo <code>?</code>; <math display=\"inline\"><mrow><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi></mrow></math> arbitrarias",
+         "hip": false
+        },
+        {
+         "n": "6",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>G</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "Hipótesis",
+         "hip": true
+        },
+        {
+         "n": "7",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EC, 6",
+         "hip": false
+        },
+        {
+         "n": "8",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>x</mi><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "IP, 7",
+         "hip": false
+        },
+        {
+         "n": "9",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>x</mi><mi>G</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mo>∀</mo><mi>x</mi><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "MP, 3, 8",
+         "hip": false
+        },
+        {
+         "n": "10",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>G</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EC, 6",
+         "hip": false
+        },
+        {
+         "n": "11",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>x</mi><mi>G</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "IP, 10",
+         "hip": false
+        },
+        {
+         "n": "12",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "MP, 9, 11",
+         "hip": false
+        },
+        {
+         "n": "13",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EG, 12",
+         "hip": false
+        },
+        {
+         "n": "14",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>B</mi><mo>→</mo><mi>A</mi></mrow></math>",
+         "testua": "Objetivo <code>?</code>",
+         "hip": false
+        },
+        {
+         "n": "15",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mi>B</mi></math>",
+         "testua": "Hipótesis",
+         "hip": true
+        },
+        {
+         "n": "16",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mi>A</mi></math>",
+         "testua": "Objetivo <code>?</code>",
+         "hip": false
+        },
+        {
+         "n": "17",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>x</mi><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "Hipótesis",
+         "hip": true
+        },
+        {
+         "n": "18",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>x</mi><mi>G</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mo>∀</mo><mi>x</mi><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "Objetivo <code>?</code>",
+         "hip": false
+        },
+        {
+         "n": "19",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>x</mi><mi>G</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "Hipótesis",
+         "hip": true
+        },
+        {
+         "n": "20",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "Objetivo <code>?</code>",
+         "hip": false
+        },
+        {
+         "n": "21",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "Objetivo <code>?</code>; <math display=\"inline\"><mi>x</mi></math> arbitraria",
+         "hip": false
+        },
+        {
+         "n": "22",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EP, 17; <math display=\"inline\"><mi>u</mi></math> nueva",
+         "hip": false
+        },
+        {
+         "n": "23",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mi>G</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EP, 19; <math display=\"inline\"><mi>w</mi></math> nueva, <math display=\"inline\"><mrow><mi>w</mi><mo>≠</mo><mi>u</mi></mrow></math>",
+         "hip": false
+        },
+        {
+         "n": "24",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>G</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "IC, 22, 23",
+         "hip": false
+        },
+        {
+         "n": "25",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>G</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "GEG, 15",
+         "hip": false
+        },
+        {
+         "n": "26",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "MP, 25, 24",
+         "hip": false
+        },
+        {
+         "n": "27",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>A</mi><mo>↔</mo><mi>B</mi></mrow></math>",
+         "testua": "IB, 2, 14",
+         "hip": false
+        }
+       ]
       },
       {
        "mota": "testua",
@@ -3307,10 +4429,93 @@ KAPITULUAK["00aa_02logika"] = {
        "html": "La línea 1 es un objetivo <code>?</code>. La línea 2 abre su marco de reducción al absurdo; las premisas entran en las líneas originales 5, 7 y 9."
       },
       {
-       "mota": "irudia",
-       "oina": null,
-       "src": "../media/irudiak/4682bb5797a0d0b7.svg",
-       "zabalera": 547
+       "mota": "fitch",
+       "lerroak": [
+        {
+         "n": "1",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mo>∀</mo><mi>x</mi><mi>N</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "Objetivo <code>?</code>",
+         "hip": false
+        },
+        {
+         "n": "2",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mo>¬</mo><mo>∀</mo><mi>x</mi><mi>N</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "Hipótesis por contradicción",
+         "hip": true
+        },
+        {
+         "n": "3",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mi>N</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "DN, 2",
+         "hip": false
+        },
+        {
+         "n": "4",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>N</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EG, 3",
+         "hip": false
+        },
+        {
+         "n": "5",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>a</mi><mo>→</mo><mi>B</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "Premisa <math display=\"inline\"><msub><mi>α</mi><mn>2</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "6",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>a</mi><mo>→</mo><mi>B</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EG, 5",
+         "hip": false
+        },
+        {
+         "n": "7",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>a</mi></mrow></math>",
+         "testua": "Premisa <math display=\"inline\"><msub><mi>α</mi><mn>3</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "8",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>B</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "MP, 6, 7",
+         "hip": false
+        },
+        {
+         "n": "9",
+         "maila": 1,
+         "f": "<span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>B</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∨</mo><mi>N</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>∧</mo><mo>¬</mo><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>B</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>N</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math></span>",
+         "testua": "Premisa <math display=\"inline\"><msub><mi>α</mi><mn>1</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "10",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>B</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∨</mo><mi>N</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>∧</mo><mo>¬</mo><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>B</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>N</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "EG, 9",
+         "hip": false
+        },
+        {
+         "n": "11",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>B</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>N</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "EC, 10",
+         "hip": false
+        },
+        {
+         "n": "12",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>B</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>N</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "IC, 8, 4",
+         "hip": false
+        }
+       ]
       },
       {
        "mota": "testua",
@@ -3362,10 +4567,121 @@ KAPITULUAK["00aa_02logika"] = {
        "html": "Las marcas <code>?</code> de las líneas originales 1 y 4 son el objetivo y el subobjetivo, no premisas nuevas. En el diagrama ambas líneas aparecen como <code>objetivo (?)</code> y el ámbito de las líneas 4-11 se mantiene con una barra vertical."
       },
       {
-       "mota": "irudia",
-       "oina": null,
-       "src": "../media/irudiak/8b017a22bc9e50dd.svg",
-       "zabalera": 419
+       "mota": "fitch",
+       "lerroak": [
+        {
+         "n": "1",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "objetivo (?)",
+         "hip": false
+        },
+        {
+         "n": "2",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mo>∃</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mo>∀</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>y</mi><mo>=</mo><mi>a</mi><mo>→</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>1</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "3",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>x</mi><mo>¬</mo><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mo>¬</mo><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mo>¬</mo><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>2</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "4",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mo>¬</mo><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "subobjetivo (?)",
+         "hip": false
+        },
+        {
+         "n": "5",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mo>¬</mo><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mo>∀</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>y</mi><mo>=</mo><mi>a</mi><mo>→</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "NP, 2",
+         "hip": false
+        },
+        {
+         "n": "6",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mo>∀</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>y</mi><mo>=</mo><mi>a</mi><mo>→</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "EG, 5",
+         "hip": false
+        },
+        {
+         "n": "7",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>y</mi><mo>=</mo><mi>a</mi><mo>→</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>∧</mo><mo>¬</mo><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "NCC, 6",
+         "hip": false
+        },
+        {
+         "n": "8",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>y</mi><mo>=</mo><mi>a</mi><mo>→</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "EC, 7",
+         "hip": false
+        },
+        {
+         "n": "9",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EI, 8",
+         "hip": false
+        },
+        {
+         "n": "10",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EC, 7",
+         "hip": false
+        },
+        {
+         "n": "11",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mo>¬</mo><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "IC, 9, 10",
+         "hip": false
+        },
+        {
+         "n": "12",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mo>¬</mo><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mo>¬</mo><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "DN, 4",
+         "hip": false
+        },
+        {
+         "n": "13",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mo>∃</mo><mi>x</mi><mo>¬</mo><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "MT, 3, 12",
+         "hip": false
+        },
+        {
+         "n": "14",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mo>¬</mo><mo>¬</mo><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "NP, 13",
+         "hip": false
+        },
+        {
+         "n": "15",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mo>¬</mo><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EG, 14",
+         "hip": false
+        },
+        {
+         "n": "16",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "DN, 15",
+         "hip": false
+        }
+       ]
       },
       {
        "mota": "testua",
@@ -3433,10 +4749,184 @@ KAPITULUAK["00aa_02logika"] = {
        "html": "Las marcas <code>?</code> originales se mantienen en las líneas 1, 2, 6, 7, 14 y 18 con la etiqueta <code>objetivo (?)</code>. Las líneas 3, 15 y 19 son las hipótesis condicionales; <math display=\"inline\"><mrow><mi>u</mi><mo>,</mo><mi>w</mi><mo>,</mo><mi>x</mi></mrow></math> arbitrarias muestran los anidamientos de las subpruebas."
       },
       {
-       "mota": "irudia",
-       "oina": null,
-       "src": "../media/irudiak/65c4bac7319e2db4.svg",
-       "zabalera": 641
+       "mota": "fitch",
+       "lerroak": [
+        {
+         "n": "1",
+         "maila": 0,
+         "f": "<span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mo>∀</mo><mi>u</mi><mo>,</mo><mi>w</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>∈</mo><mi>u</mi><mo>↔</mo><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>α</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>∧</mo><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>∈</mo><mi>w</mi><mo>↔</mo><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>α</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo><mi>u</mi><mo>=</mo><mi>w</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math></span>",
+         "testua": "objetivo (?)",
+         "hip": false
+        },
+        {
+         "n": "2",
+         "maila": 1,
+         "f": "<span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>∈</mo><mi>u</mi><mo>↔</mo><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>α</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>∧</mo><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>∈</mo><mi>w</mi><mo>↔</mo><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>α</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo><mi>u</mi><mo>=</mo><mi>w</mi></mrow></math></span>",
+         "testua": "objetivo (?)",
+         "hip": false
+        },
+        {
+         "n": "3",
+         "maila": 2,
+         "f": "<span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>∈</mo><mi>u</mi><mo>↔</mo><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>α</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>∧</mo><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>∈</mo><mi>w</mi><mo>↔</mo><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>α</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math></span>",
+         "testua": "hipótesis",
+         "hip": true
+        },
+        {
+         "n": "4",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>∈</mo><mi>u</mi><mo>↔</mo><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>α</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "EC, 3",
+         "hip": false
+        },
+        {
+         "n": "5",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>∈</mo><mi>w</mi><mo>↔</mo><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>α</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "EC, 3",
+         "hip": false
+        },
+        {
+         "n": "6",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>∈</mo><mi>u</mi><mo>↔</mo><mi>x</mi><mo>∈</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "subobjetivo (?)",
+         "hip": false
+        },
+        {
+         "n": "7",
+         "maila": 4,
+         "f": "<math display=\"inline\"><mrow><mi>x</mi><mo>∈</mo><mi>u</mi><mo>↔</mo><mi>x</mi><mo>∈</mo><mi>w</mi></mrow></math>",
+         "testua": "subobjetivo (?)",
+         "hip": false
+        },
+        {
+         "n": "8",
+         "maila": 4,
+         "f": "<math display=\"inline\"><mrow><mi>x</mi><mo>∈</mo><mi>u</mi><mo>↔</mo><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>α</mi></mrow></math>",
+         "testua": "EG, 4",
+         "hip": false
+        },
+        {
+         "n": "9",
+         "maila": 4,
+         "f": "<math display=\"inline\"><mrow><mi>x</mi><mo>∈</mo><mi>w</mi><mo>↔</mo><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>α</mi></mrow></math>",
+         "testua": "EG, 5",
+         "hip": false
+        },
+        {
+         "n": "10",
+         "maila": 4,
+         "f": "<math display=\"inline\"><mrow><mi>x</mi><mo>∈</mo><mi>u</mi><mo>→</mo><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>α</mi></mrow></math>",
+         "testua": "EB, 8",
+         "hip": false
+        },
+        {
+         "n": "11",
+         "maila": 4,
+         "f": "<math display=\"inline\"><mrow><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>α</mi><mo>→</mo><mi>x</mi><mo>∈</mo><mi>u</mi></mrow></math>",
+         "testua": "EB, 8",
+         "hip": false
+        },
+        {
+         "n": "12",
+         "maila": 4,
+         "f": "<math display=\"inline\"><mrow><mi>x</mi><mo>∈</mo><mi>w</mi><mo>→</mo><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>α</mi></mrow></math>",
+         "testua": "EB, 9",
+         "hip": false
+        },
+        {
+         "n": "13",
+         "maila": 4,
+         "f": "<math display=\"inline\"><mrow><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>α</mi><mo>→</mo><mi>x</mi><mo>∈</mo><mi>w</mi></mrow></math>",
+         "testua": "EB, 9",
+         "hip": false
+        },
+        {
+         "n": "14",
+         "maila": 5,
+         "f": "<math display=\"inline\"><mrow><mi>x</mi><mo>∈</mo><mi>u</mi><mo>→</mo><mi>x</mi><mo>∈</mo><mi>w</mi></mrow></math>",
+         "testua": "subobjetivo (?)",
+         "hip": false
+        },
+        {
+         "n": "15",
+         "maila": 6,
+         "f": "<math display=\"inline\"><mrow><mi>x</mi><mo>∈</mo><mi>u</mi></mrow></math>",
+         "testua": "hipótesis",
+         "hip": true
+        },
+        {
+         "n": "16",
+         "maila": 6,
+         "f": "<math display=\"inline\"><mrow><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>α</mi></mrow></math>",
+         "testua": "MP, 10, 15",
+         "hip": false
+        },
+        {
+         "n": "17",
+         "maila": 6,
+         "f": "<math display=\"inline\"><mrow><mi>x</mi><mo>∈</mo><mi>w</mi></mrow></math>",
+         "testua": "MP, 13, 16",
+         "hip": false
+        },
+        {
+         "n": "18",
+         "maila": 5,
+         "f": "<math display=\"inline\"><mrow><mi>x</mi><mo>∈</mo><mi>w</mi><mo>→</mo><mi>x</mi><mo>∈</mo><mi>u</mi></mrow></math>",
+         "testua": "subobjetivo (?)",
+         "hip": false
+        },
+        {
+         "n": "19",
+         "maila": 6,
+         "f": "<math display=\"inline\"><mrow><mi>x</mi><mo>∈</mo><mi>w</mi></mrow></math>",
+         "testua": "hipótesis",
+         "hip": true
+        },
+        {
+         "n": "20",
+         "maila": 6,
+         "f": "<math display=\"inline\"><mrow><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>α</mi></mrow></math>",
+         "testua": "MP, 12, 19",
+         "hip": false
+        },
+        {
+         "n": "21",
+         "maila": 6,
+         "f": "<math display=\"inline\"><mrow><mi>x</mi><mo>∈</mo><mi>u</mi></mrow></math>",
+         "testua": "MP, 11, 20",
+         "hip": false
+        },
+        {
+         "n": "22",
+         "maila": 4,
+         "f": "<math display=\"inline\"><mrow><mi>x</mi><mo>∈</mo><mi>u</mi><mo>↔</mo><mi>x</mi><mo>∈</mo><mi>w</mi></mrow></math>",
+         "testua": "IB, 14, 18",
+         "hip": false
+        },
+        {
+         "n": "23",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>y</mi><mo>,</mo><mi>z</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mo>∀</mo><mi>x</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>∈</mo><mi>y</mi><mo>↔</mo><mi>x</mi><mo>∈</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>y</mi><mo>=</mo><mi>z</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>1</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "24",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>∈</mo><mi>u</mi><mo>↔</mo><mi>x</mi><mo>∈</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>u</mi><mo>=</mo><mi>w</mi></mrow></math>",
+         "testua": "GEG, 23",
+         "hip": false
+        },
+        {
+         "n": "25",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>u</mi><mo>=</mo><mi>w</mi></mrow></math>",
+         "testua": "MP, 24, 6",
+         "hip": false
+        }
+       ]
       },
       {
        "mota": "testua",
@@ -3514,10 +5004,79 @@ KAPITULUAK["00aa_02logika"] = {
        "html": "La marca <code>?</code> de la línea 1 indica el objetivo de toda la deducción. Como en el original, el antecedente no debe usarse: las líneas 2-10 demuestran directamente <math display=\"inline\"><mrow><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>c</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>."
       },
       {
-       "mota": "irudia",
-       "oina": null,
-       "src": "../media/irudiak/4f6e789cd7398963.svg",
-       "zabalera": 363
+       "mota": "fitch",
+       "lerroak": [
+        {
+         "n": "1",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>c</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>c</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "objetivo (?)",
+         "hip": false
+        },
+        {
+         "n": "2",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>a</mi><mo>=</mo><mi>h</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>c</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>∨</mo><mo>∀</mo><mi>x</mi><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>1</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "3",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>c</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>c</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>2</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "4",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>a</mi><mo>=</mo><mi>h</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>3</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "5",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>c</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>c</mi></mrow></math>",
+         "testua": "EG, 3",
+         "hip": false
+        },
+        {
+         "n": "6",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>=</mo><mi>c</mi><mo>→</mo><mo>¬</mo><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>a</mi><mo>=</mo><mi>h</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "II, 4",
+         "hip": false
+        },
+        {
+         "n": "7",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>c</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>c</mi><mo>→</mo><mo>¬</mo><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>a</mi><mo>=</mo><mi>h</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>c</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "EG, 6",
+         "hip": false
+        },
+        {
+         "n": "8",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>a</mi><mo>=</mo><mi>h</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>c</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "MP, 7, 5",
+         "hip": false
+        },
+        {
+         "n": "9",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "ED, 2, 8",
+         "hip": false
+        },
+        {
+         "n": "10",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>c</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EG, 9",
+         "hip": false
+        }
+       ]
       },
       {
        "mota": "testua",
@@ -3578,10 +5137,107 @@ KAPITULUAK["00aa_02logika"] = {
        "html": "Las marcas <code>?</code> de las líneas 1, 3 y 7 son objetivos. La línea 2 es una hipótesis condicional; las líneas 4 y 8 abren dos subpruebas de reducción al absurdo independientes."
       },
       {
-       "mota": "irudia",
-       "oina": null,
-       "src": "../media/irudiak/d59cbc126a7ce560.svg",
-       "zabalera": 523
+       "mota": "fitch",
+       "lerroak": [
+        {
+         "n": "1",
+         "maila": 0,
+         "f": "<span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mo>¬</mo><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mo>¬</mo><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>b</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>∨</mo><mo>¬</mo><mi>H</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo><mi>H</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>b</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math></span>",
+         "testua": "objetivo (?)",
+         "hip": false
+        },
+        {
+         "n": "2",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mo>¬</mo><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>b</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>∨</mo><mo>¬</mo><mi>H</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "hipótesis",
+         "hip": true
+        },
+        {
+         "n": "3",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>b</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "subobjetivo (?)",
+         "hip": false
+        },
+        {
+         "n": "4",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>b</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "hipótesis por contradicción",
+         "hip": true
+        },
+        {
+         "n": "5",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>b</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>∨</mo><mo>¬</mo><mi>H</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "ID, 4",
+         "hip": false
+        },
+        {
+         "n": "6",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mo>¬</mo><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>b</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>∨</mo><mo>¬</mo><mi>H</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "R, 2",
+         "hip": false
+        },
+        {
+         "n": "7",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>H</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "subobjetivo (?)",
+         "hip": false
+        },
+        {
+         "n": "8",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mi>H</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "hipótesis por contradicción",
+         "hip": true
+        },
+        {
+         "n": "9",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>b</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>∨</mo><mo>¬</mo><mi>H</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "ID, 8",
+         "hip": false
+        },
+        {
+         "n": "10",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mo>¬</mo><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>b</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>∨</mo><mo>¬</mo><mi>H</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "R, 2",
+         "hip": false
+        },
+        {
+         "n": "11",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>=</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "II, 7",
+         "hip": false
+        },
+        {
+         "n": "12",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>b</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>H</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>b</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "EG, 11",
+         "hip": false
+        },
+        {
+         "n": "13",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>b</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "SI, 3",
+         "hip": false
+        },
+        {
+         "n": "14",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>H</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>b</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "MP, 12, 13",
+         "hip": false
+        }
+       ]
       },
       {
        "mota": "testua",
@@ -3635,10 +5291,114 @@ KAPITULUAK["00aa_02logika"] = {
        "html": "Las marcas <code>?</code> de las líneas 1, 2 y 7 son objetivos; las líneas 3 y 8 son las hipótesis condicionales de las dos direcciones. En el EP de la línea 9, <math display=\"inline\"><mi>u</mi></math> es una nueva variable crítica y solo se usa dentro del ámbito del existencial de la línea 8."
       },
       {
-       "mota": "irudia",
-       "oina": null,
-       "src": "../media/irudiak/f03ed95d160711f9.svg",
-       "zabalera": 358
+       "mota": "fitch",
+       "lerroak": [
+        {
+         "n": "1",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mo>∃</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>a</mi><mo>=</mo><mi>y</mi><mo>∧</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "objetivo (?)",
+         "hip": false
+        },
+        {
+         "n": "2",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mo>∃</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>a</mi><mo>=</mo><mi>y</mi><mo>∧</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "subobjetivo (?)",
+         "hip": false
+        },
+        {
+         "n": "3",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "hipótesis",
+         "hip": true
+        },
+        {
+         "n": "4",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>a</mi><mo>=</mo><mi>a</mi></mrow></math>",
+         "testua": "I",
+         "hip": false
+        },
+        {
+         "n": "5",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>a</mi><mo>=</mo><mi>a</mi><mo>∧</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "IC, 3, 4",
+         "hip": false
+        },
+        {
+         "n": "6",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>a</mi><mo>=</mo><mi>y</mi><mo>∧</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "IP, 5",
+         "hip": false
+        },
+        {
+         "n": "7",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>a</mi><mo>=</mo><mi>y</mi><mo>∧</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "subobjetivo (?)",
+         "hip": false
+        },
+        {
+         "n": "8",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>a</mi><mo>=</mo><mi>y</mi><mo>∧</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "hipótesis",
+         "hip": true
+        },
+        {
+         "n": "9",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>a</mi><mo>=</mo><mi>u</mi><mo>∧</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EP, 8; <math display=\"inline\"><mi>u</mi></math> crítica",
+         "hip": false
+        },
+        {
+         "n": "10",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EC, 9",
+         "hip": false
+        },
+        {
+         "n": "11",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>a</mi><mo>=</mo><mi>u</mi></mrow></math>",
+         "testua": "EC, 9",
+         "hip": false
+        },
+        {
+         "n": "12",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>=</mo><mi>u</mi><mo>→</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "II, 10",
+         "hip": false
+        },
+        {
+         "n": "13",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>a</mi><mo>=</mo><mi>u</mi><mo>→</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EG, 12",
+         "hip": false
+        },
+        {
+         "n": "14",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "MP, 13, 11",
+         "hip": false
+        },
+        {
+         "n": "15",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mo>∃</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>a</mi><mo>=</mo><mi>y</mi><mo>∧</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "IB, 2, 7",
+         "hip": false
+        }
+       ]
       },
       {
        "mota": "testua",
@@ -3693,10 +5453,128 @@ KAPITULUAK["00aa_02logika"] = {
        "html": "El objetivo <code>?</code> de la línea 1 se demuestra por reducción al absurdo: en la línea 2 se abre su doble negación. En el EP de la línea 11, <math display=\"inline\"><mi>u</mi></math> es una nueva variable crítica y no se generaliza fuera del existencial."
       },
       {
-       "mota": "irudia",
-       "oina": null,
-       "src": "../media/irudiak/a14ef9687d36c3f2.svg",
-       "zabalera": 479
+       "mota": "fitch",
+       "lerroak": [
+        {
+         "n": "1",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>G</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "objetivo (?)",
+         "hip": false
+        },
+        {
+         "n": "2",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mi>G</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "hipótesis por contradicción",
+         "hip": true
+        },
+        {
+         "n": "3",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>=</mo><mi>c</mi><mo>↔</mo><mo>¬</mo><mo>∃</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>M</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>1</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "4",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>c</mi><mo>=</mo><mi>c</mi><mo>↔</mo><mo>¬</mo><mo>∃</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>M</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "EG, 3",
+         "hip": false
+        },
+        {
+         "n": "5",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>c</mi><mo>=</mo><mi>c</mi><mo>→</mo><mo>¬</mo><mo>∃</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>M</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "EB, 4",
+         "hip": false
+        },
+        {
+         "n": "6",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>c</mi><mo>=</mo><mi>c</mi></mrow></math>",
+         "testua": "I",
+         "hip": false
+        },
+        {
+         "n": "7",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mo>∃</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>M</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "MP, 5, 6",
+         "hip": false
+        },
+        {
+         "n": "8",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mi>G</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mo>¬</mo><mo>∀</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mo>¬</mo><mi>M</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>2</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "9",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mo>∀</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mo>¬</mo><mi>M</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "MP, 8, 2",
+         "hip": false
+        },
+        {
+         "n": "10",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>y</mi><mo>¬</mo><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mo>¬</mo><mi>M</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "NG, 9",
+         "hip": false
+        },
+        {
+         "n": "11",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mo>¬</mo><mi>M</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "EP, 10; <math display=\"inline\"><mi>u</mi></math> crítica",
+         "hip": false
+        },
+        {
+         "n": "12",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mo>¬</mo><mo>¬</mo><mi>M</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "NCC, 11",
+         "hip": false
+        },
+        {
+         "n": "13",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mo>¬</mo><mi>M</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EC, 12",
+         "hip": false
+        },
+        {
+         "n": "14",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EC, 12",
+         "hip": false
+        },
+        {
+         "n": "15",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>M</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "DN, 13",
+         "hip": false
+        },
+        {
+         "n": "16",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>M</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "IC, 14, 15",
+         "hip": false
+        },
+        {
+         "n": "17",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>M</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "IP, 16",
+         "hip": false
+        }
+       ]
       },
       {
        "mota": "testua",
@@ -3757,10 +5635,135 @@ KAPITULUAK["00aa_02logika"] = {
        "html": "Las marcas <code>?</code> de las líneas 1, 7 y 12 indican objetivos anidados. Las líneas 2 y 13 son las hipótesis condicionales; <math display=\"inline\"><mi>x</mi></math> es arbitraria en el ámbito de las líneas 8-17, y la <math display=\"inline\"><mi>v</mi></math> de la línea 15 es un testigo libre para introducir el existencial."
       },
       {
-       "mota": "irudia",
-       "oina": null,
-       "src": "../media/irudiak/95e3309754b4c65d.svg",
-       "zabalera": 624
+       "mota": "fitch",
+       "lerroak": [
+        {
+         "n": "1",
+         "maila": 0,
+         "f": "<span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mo>∀</mo><mi>v</mi><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>v</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>∧</mo><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mo>∃</mo><mi>y</mi><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo><mi>u</mi><mo>=</mo><mi>w</mi></mrow></math></span>",
+         "testua": "objetivo (?)",
+         "hip": false
+        },
+        {
+         "n": "2",
+         "maila": 1,
+         "f": "<span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mo>∀</mo><mi>v</mi><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>v</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>∧</mo><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mo>∃</mo><mi>y</mi><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math></span>",
+         "testua": "hipótesis",
+         "hip": true
+        },
+        {
+         "n": "3",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mo>∀</mo><mi>v</mi><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>v</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "EC, 2",
+         "hip": false
+        },
+        {
+         "n": "4",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mo>∃</mo><mi>y</mi><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "EC, 2",
+         "hip": false
+        },
+        {
+         "n": "5",
+         "maila": 1,
+         "f": "<span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mo>∀</mo><mi>y</mi><mo>,</mo><mi>z</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo><mi>y</mi><mo>=</mo><mi>z</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math></span>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>1</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "6",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo><mi>u</mi><mo>=</mo><mi>w</mi></mrow></math>",
+         "testua": "GEG, 5",
+         "hip": false
+        },
+        {
+         "n": "7",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "subobjetivo (?)",
+         "hip": false
+        },
+        {
+         "n": "8",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mo>∀</mo><mi>v</mi><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>v</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EG, 3",
+         "hip": false
+        },
+        {
+         "n": "9",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mo>∀</mo><mi>v</mi><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>v</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EB, 8",
+         "hip": false
+        },
+        {
+         "n": "10",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mo>∃</mo><mi>y</mi><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EG, 4",
+         "hip": false
+        },
+        {
+         "n": "11",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>y</mi><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EB, 10",
+         "hip": false
+        },
+        {
+         "n": "12",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "subobjetivo (?)",
+         "hip": false
+        },
+        {
+         "n": "13",
+         "maila": 4,
+         "f": "<math display=\"inline\"><mrow><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "hipótesis",
+         "hip": true
+        },
+        {
+         "n": "14",
+         "maila": 4,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>v</mi><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>v</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "MP, 9, 13",
+         "hip": false
+        },
+        {
+         "n": "15",
+         "maila": 4,
+         "f": "<math display=\"inline\"><mrow><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>v</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EG, 14",
+         "hip": false
+        },
+        {
+         "n": "16",
+         "maila": 4,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>y</mi><mi>R</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "IP, 15",
+         "hip": false
+        },
+        {
+         "n": "17",
+         "maila": 4,
+         "f": "<math display=\"inline\"><mrow><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "MP, 11, 16",
+         "hip": false
+        },
+        {
+         "n": "18",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>u</mi><mo>=</mo><mi>w</mi></mrow></math>",
+         "testua": "MP, 6, 7",
+         "hip": false
+        }
+       ]
       },
       {
        "mota": "testua",
@@ -3855,10 +5858,177 @@ KAPITULUAK["00aa_02logika"] = {
        "html": "Las marcas de objetivo <code>?</code> de las líneas originales 1, 4, 5, 7 y 13 se han mantenido en la etiqueta. En EP de la línea 3, <math display=\"inline\"><msub><mi>z</mi><mn>0</mn></msub></math> es crítico nuevo; es el mismo testigo en todo el recinto de las líneas 4-23, y en la línea 24 se saca por IP."
       },
       {
-       "mota": "irudia",
-       "oina": null,
-       "src": "../media/irudiak/54b12fece11ab667.svg",
-       "zabalera": 519
+       "mota": "fitch",
+       "lerroak": [
+        {
+         "n": "1",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>z</mi><mo>∀</mo><mi>w</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mo>∀</mo><mi>x</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi><mo>↔</mo><mi>w</mi><mo>=</mo><mi>z</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "objetivo (?)",
+         "hip": false
+        },
+        {
+         "n": "2",
+         "maila": 0,
+         "f": "<span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mo>∃</mo><mi>z</mi><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi><mo>∧</mo><mo>∃</mo><mi>y</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>z</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math></span>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>2</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "3",
+         "maila": 0,
+         "f": "<span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>x</mi><mo>∧</mo><mo>∃</mo><mi>y</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math></span>",
+         "testua": "EP, 2; <math display=\"inline\"><msub><mi>z</mi><mn>0</mn></msub></math> crítica",
+         "hip": false
+        },
+        {
+         "n": "4",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>w</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mo>∀</mo><mi>x</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi><mo>↔</mo><mi>w</mi><mo>=</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "subobjetivo (?)",
+         "hip": false
+        },
+        {
+         "n": "5",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>w</mi><mo>=</mo><msub><mi>z</mi><mn>0</mn></msub><mo>→</mo><mo>∀</mo><mi>x</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi></mrow></math>",
+         "testua": "subobjetivo (?)",
+         "hip": false
+        },
+        {
+         "n": "6",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mi>w</mi><mo>=</mo><msub><mi>z</mi><mn>0</mn></msub></mrow></math>",
+         "testua": "hipótesis",
+         "hip": true
+        },
+        {
+         "n": "7",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi></mrow></math>",
+         "testua": "subobjetivo (?)",
+         "hip": false
+        },
+        {
+         "n": "8",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>x</mi><mo>∧</mo><mo>∃</mo><mi>y</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><msub><mi>z</mi><mn>0</mn></msub></mrow></math>",
+         "testua": "EG, 3",
+         "hip": false
+        },
+        {
+         "n": "9",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>x</mi></mrow></math>",
+         "testua": "EC, 8",
+         "hip": false
+        },
+        {
+         "n": "10",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>u</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>u</mi><mo>=</mo><msub><mi>z</mi><mn>0</mn></msub><mo>→</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "II, 9",
+         "hip": false
+        },
+        {
+         "n": "11",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mi>w</mi><mo>=</mo><msub><mi>z</mi><mn>0</mn></msub><mo>→</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi></mrow></math>",
+         "testua": "EG, 10",
+         "hip": false
+        },
+        {
+         "n": "12",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi></mrow></math>",
+         "testua": "MP, 11, 6",
+         "hip": false
+        },
+        {
+         "n": "13",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi><mo>→</mo><mi>w</mi><mo>=</mo><msub><mi>z</mi><mn>0</mn></msub></mrow></math>",
+         "testua": "subobjetivo (?)",
+         "hip": false
+        },
+        {
+         "n": "14",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi></mrow></math>",
+         "testua": "hipótesis",
+         "hip": true
+        },
+        {
+         "n": "15",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi></mrow></math>",
+         "testua": "EG, 14",
+         "hip": false
+        },
+        {
+         "n": "16",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>x</mi><mo>∧</mo><mo>∃</mo><mi>y</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><msub><mi>z</mi><mn>0</mn></msub></mrow></math>",
+         "testua": "EG, 3",
+         "hip": false
+        },
+        {
+         "n": "17",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>x</mi></mrow></math>",
+         "testua": "EC, 16",
+         "hip": false
+        },
+        {
+         "n": "18",
+         "maila": 3,
+         "f": "<span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>u</mi><mo>,</mo><mi>w</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>y</mi><mo>∧</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>y</mi><mo>→</mo><mi>u</mi><mo>=</mo><mi>w</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math></span>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>1</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "19",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>x</mi><mo>∧</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi><mo>→</mo><msub><mi>z</mi><mn>0</mn></msub><mo>=</mo><mi>w</mi></mrow></math>",
+         "testua": "GEG, 18",
+         "hip": false
+        },
+        {
+         "n": "20",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>x</mi><mo>∧</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi></mrow></math>",
+         "testua": "IC, 17, 15",
+         "hip": false
+        },
+        {
+         "n": "21",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><msub><mi>z</mi><mn>0</mn></msub><mo>=</mo><mi>w</mi></mrow></math>",
+         "testua": "MP, 19, 20",
+         "hip": false
+        },
+        {
+         "n": "22",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mi>w</mi><mo>=</mo><msub><mi>z</mi><mn>0</mn></msub></mrow></math>",
+         "testua": "SI, 21",
+         "hip": false
+        },
+        {
+         "n": "23",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi><mo>↔</mo><mi>w</mi><mo>=</mo><msub><mi>z</mi><mn>0</mn></msub></mrow></math>",
+         "testua": "IB, 13, 5",
+         "hip": false
+        },
+        {
+         "n": "24",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>z</mi><mo>∀</mo><mi>w</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mo>∀</mo><mi>x</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi><mo>↔</mo><mi>w</mi><mo>=</mo><mi>z</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "IP, 4",
+         "hip": false
+        }
+       ]
       },
       {
        "mota": "testua",
@@ -4056,10 +6226,100 @@ KAPITULUAK["00aa_02logika"] = {
        "html": "La marca <code>?</code> de la línea 1 indica el objetivo general. La barra de las líneas 5-13 es el recinto de los <math display=\"inline\"><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow></math> arbitrarios; no es una hipótesis adicional. En esta deducción no hay variables críticas de EP/GEP."
       },
       {
-       "mota": "irudia",
-       "oina": null,
-       "src": "../media/irudiak/5cb42ec814b37abb.svg",
-       "zabalera": 381
+       "mota": "fitch",
+       "lerroak": [
+        {
+         "n": "1",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>∃</mo><mi>z</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>y</mi></mrow></math>",
+         "testua": "objetivo (?)",
+         "hip": false
+        },
+        {
+         "n": "2",
+         "maila": 0,
+         "f": "<span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>,</mo><mi>z</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math></span>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>1</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "3",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>h</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>k</mi></mrow></math>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>2</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "4",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>k</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi></mrow></math>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>3</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "5",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>k</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>y</mi></mrow></math>",
+         "testua": "EG, 4",
+         "hip": false
+        },
+        {
+         "n": "6",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>=</mo><mi>k</mi><mo>→</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>y</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "II, 5",
+         "hip": false
+        },
+        {
+         "n": "7",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>h</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>k</mi><mo>→</mo><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>h</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>,</mo><mi>y</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>y</mi></mrow></math>",
+         "testua": "EG, 6",
+         "hip": false
+        },
+        {
+         "n": "8",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>h</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>k</mi></mrow></math>",
+         "testua": "EG, 3",
+         "hip": false
+        },
+        {
+         "n": "9",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>h</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>,</mo><mi>y</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>y</mi></mrow></math>",
+         "testua": "MP, 7, 8",
+         "hip": false
+        },
+        {
+         "n": "10",
+         "maila": 1,
+         "f": "<span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mo>∀</mo><mi>z</mi><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>h</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>,</mo><mi>z</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>h</mi><mo>,</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math></span>",
+         "testua": "GEG, 2",
+         "hip": false
+        },
+        {
+         "n": "11",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>h</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>,</mo><mi>y</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>h</mi><mo>,</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "EG, 10",
+         "hip": false
+        },
+        {
+         "n": "12",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>h</mi><mo>,</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>y</mi></mrow></math>",
+         "testua": "TI, 9, 11",
+         "hip": false
+        },
+        {
+         "n": "13",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>z</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>y</mi></mrow></math>",
+         "testua": "IP, 12",
+         "hip": false
+        }
+       ]
       },
       {
        "mota": "testua",
@@ -4191,10 +6451,170 @@ KAPITULUAK["00aa_02logika"] = {
        "html": "Las marcas <code>?</code> de las líneas 1 y 5 son objetivos. En EP, <math display=\"inline\"><mi>u</mi></math> en la línea 4, <math display=\"inline\"><mi>w</mi></math> en la 8 y <math display=\"inline\"><msub><mi>z</mi><mn>0</mn></msub></math> en la 20 son variables críticas nuevas; las tres se eligen después de sus existenciales y no se convierten en premisas libres."
       },
       {
-       "mota": "irudia",
-       "oina": null,
-       "src": "../media/irudiak/79e888a11209b7cb.svg",
-       "zabalera": 421
+       "mota": "fitch",
+       "lerroak": [
+        {
+         "n": "1",
+         "maila": 0,
+         "f": "<span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mo>∃</mo><mi>z</mi><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi><mo>∧</mo><mo>∃</mo><mi>y</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>z</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math></span>",
+         "testua": "objetivo (?)",
+         "hip": false
+        },
+        {
+         "n": "2",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>∃</mo><mi>z</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>y</mi></mrow></math>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>2</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "3",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>z</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>y</mi></mrow></math>",
+         "testua": "GEG, 2",
+         "hip": false
+        },
+        {
+         "n": "4",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>y</mi></mrow></math>",
+         "testua": "EP, 3; <math display=\"inline\"><mi>u</mi></math> crítica",
+         "hip": false
+        },
+        {
+         "n": "5",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi><mo>∧</mo><mo>∃</mo><mi>y</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>u</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "subobjetivo (?)",
+         "hip": false
+        },
+        {
+         "n": "6",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>∃</mo><mi>z</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>z</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>y</mi></mrow></math>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>3</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "7",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>z</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>z</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi></mrow></math>",
+         "testua": "GEG, 6",
+         "hip": false
+        },
+        {
+         "n": "8",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>w</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi></mrow></math>",
+         "testua": "EP, 7; <math display=\"inline\"><mi>w</mi></math> crítica",
+         "hip": false
+        },
+        {
+         "n": "9",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>v</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>v</mi><mo>=</mo><mi>y</mi><mo>→</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>w</mi><mo>,</mo><mi>v</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "II, 8",
+         "hip": false
+        },
+        {
+         "n": "10",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>y</mi><mo>→</mo><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>w</mi><mo>,</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>x</mi></mrow></math>",
+         "testua": "EG, 9",
+         "hip": false
+        },
+        {
+         "n": "11",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>w</mi><mo>,</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>x</mi></mrow></math>",
+         "testua": "MP, 10, 4",
+         "hip": false
+        },
+        {
+         "n": "12",
+         "maila": 1,
+         "f": "<span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>,</mo><mi>z</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math></span>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>1</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "13",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>w</mi><mo>,</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>w</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>,</mo><mi>u</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "GEG, 12",
+         "hip": false
+        },
+        {
+         "n": "14",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>w</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>,</mo><mi>u</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>x</mi></mrow></math>",
+         "testua": "TI, 13, 11",
+         "hip": false
+        },
+        {
+         "n": "15",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>v</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>v</mi><mo>=</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>w</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>v</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "II, 14",
+         "hip": false
+        },
+        {
+         "n": "16",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>x</mi><mo>=</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>w</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi></mrow></math>",
+         "testua": "EG, 15",
+         "hip": false
+        },
+        {
+         "n": "17",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>x</mi><mo>=</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>w</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "SI, 8",
+         "hip": false
+        },
+        {
+         "n": "18",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi></mrow></math>",
+         "testua": "MP, 16, 17",
+         "hip": false
+        },
+        {
+         "n": "19",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>z</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>u</mi></mrow></math>",
+         "testua": "GEG, 2",
+         "hip": false
+        },
+        {
+         "n": "20",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>u</mi></mrow></math>",
+         "testua": "EP, 19; <math display=\"inline\"><msub><mi>z</mi><mn>0</mn></msub></math> crítica",
+         "hip": false
+        },
+        {
+         "n": "21",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>y</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>u</mi></mrow></math>",
+         "testua": "IP, 20",
+         "hip": false
+        },
+        {
+         "n": "22",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi><mo>∧</mo><mo>∃</mo><mi>y</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>u</mi></mrow></math>",
+         "testua": "IC, 18, 21",
+         "hip": false
+        },
+        {
+         "n": "23",
+         "maila": 0,
+         "f": "<span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mo>∃</mo><mi>z</mi><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi><mo>∧</mo><mo>∃</mo><mi>y</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>z</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math></span>",
+         "testua": "IP, 5",
+         "hip": false
+        }
+       ]
       },
       {
        "mota": "testua",
@@ -4386,10 +6806,282 @@ KAPITULUAK["00aa_02logika"] = {
        "html": "Las marcas <code>?</code> de las líneas 1 y 2 indican el objetivo general y su matriz condicionada. La línea 3 es la única hipótesis. Las EP de las líneas 9, 11 y 14 eligen, respectivamente, las variables críticas nuevas <math display=\"inline\"><mrow><msub><mi>z</mi><mn>1</mn></msub><mo>,</mo><msub><mi>z</mi><mn>2</mn></msub><mo>,</mo><msub><mi>z</mi><mn>3</mn></msub></mrow></math>; los nombres y el recinto de uso son los originales."
       },
       {
-       "mota": "irudia",
-       "oina": null,
-       "src": "../media/irudiak/a804ad2b173f6d8e.svg",
-       "zabalera": 493
+       "mota": "fitch",
+       "lerroak": [
+        {
+         "n": "1",
+         "maila": 0,
+         "f": "<span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>u</mi><mo>,</mo><mi>w</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>y</mi><mo>∧</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>y</mi><mo>→</mo><mi>u</mi><mo>=</mo><mi>w</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math></span>",
+         "testua": "objetivo (?)",
+         "hip": false
+        },
+        {
+         "n": "2",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>y</mi><mo>∧</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>y</mi><mo>→</mo><mi>u</mi><mo>=</mo><mi>w</mi></mrow></math>",
+         "testua": "subobjetivo (?)",
+         "hip": false
+        },
+        {
+         "n": "3",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>y</mi><mo>∧</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>y</mi></mrow></math>",
+         "testua": "hipótesis",
+         "hip": true
+        },
+        {
+         "n": "4",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>y</mi></mrow></math>",
+         "testua": "EC, 3",
+         "hip": false
+        },
+        {
+         "n": "5",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>y</mi></mrow></math>",
+         "testua": "EC, 3",
+         "hip": false
+        },
+        {
+         "n": "6",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "TI, 5, 4",
+         "hip": false
+        },
+        {
+         "n": "7",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>∃</mo><mi>z</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>z</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>y</mi></mrow></math>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>3</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "8",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>z</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>z</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>u</mi></mrow></math>",
+         "testua": "GEG, 7",
+         "hip": false
+        },
+        {
+         "n": "9",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>z</mi><mn>1</mn></msub><mo>,</mo><mi>u</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>u</mi></mrow></math>",
+         "testua": "EP, 8; <math display=\"inline\"><msub><mi>z</mi><mn>1</mn></msub></math> crítica",
+         "hip": false
+        },
+        {
+         "n": "10",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>z</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>z</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><msub><mi>z</mi><mn>1</mn></msub></mrow></math>",
+         "testua": "GEG, 7",
+         "hip": false
+        },
+        {
+         "n": "11",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>z</mi><mn>2</mn></msub><mo>,</mo><mi>x</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><msub><mi>z</mi><mn>1</mn></msub></mrow></math>",
+         "testua": "EP, 10; <math display=\"inline\"><msub><mi>z</mi><mn>2</mn></msub></math> crítica",
+         "hip": false
+        },
+        {
+         "n": "12",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>∃</mo><mi>z</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>y</mi></mrow></math>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>2</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "13",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>z</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo>,</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>w</mi></mrow></math>",
+         "testua": "GEG, 12",
+         "hip": false
+        },
+        {
+         "n": "14",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>u</mi><mo>,</mo><msub><mi>z</mi><mn>3</mn></msub><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>w</mi></mrow></math>",
+         "testua": "EP, 13; <math display=\"inline\"><msub><mi>z</mi><mn>3</mn></msub></math> crítica",
+         "hip": false
+        },
+        {
+         "n": "15",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>v</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>v</mi><mo>=</mo><msub><mi>z</mi><mn>1</mn></msub><mo>→</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>v</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>u</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "II, 9",
+         "hip": false
+        },
+        {
+         "n": "16",
+         "maila": 2,
+         "f": "<span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>z</mi><mn>2</mn></msub><mo>,</mo><mi>x</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><msub><mi>z</mi><mn>1</mn></msub><mo>→</mo><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>z</mi><mn>2</mn></msub><mo>,</mo><mi>x</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>,</mo><mi>u</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>u</mi></mrow></math></span>",
+         "testua": "EG, 15",
+         "hip": false
+        },
+        {
+         "n": "17",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>z</mi><mn>2</mn></msub><mo>,</mo><mi>x</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>,</mo><mi>u</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>u</mi></mrow></math>",
+         "testua": "MP, 16, 11",
+         "hip": false
+        },
+        {
+         "n": "18",
+         "maila": 2,
+         "f": "<span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>,</mo><mi>z</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math></span>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>1</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "19",
+         "maila": 2,
+         "f": "<span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>z</mi><mn>2</mn></msub><mo>,</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>z</mi><mn>2</mn></msub><mo>,</mo><mi>x</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>,</mo><mi>u</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math></span>",
+         "testua": "GEG, 18",
+         "hip": false
+        },
+        {
+         "n": "20",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>z</mi><mn>2</mn></msub><mo>,</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>u</mi></mrow></math>",
+         "testua": "TI, 19, 17",
+         "hip": false
+        },
+        {
+         "n": "21",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>v</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>v</mi><mo>=</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>z</mi><mn>2</mn></msub><mo>,</mo><mi>v</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>u</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "II, 20",
+         "hip": false
+        },
+        {
+         "n": "22",
+         "maila": 2,
+         "f": "<span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>z</mi><mn>2</mn></msub><mo>,</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>u</mi></mrow></math></span>",
+         "testua": "EG, 21",
+         "hip": false
+        },
+        {
+         "n": "23",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>z</mi><mn>2</mn></msub><mo>,</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>u</mi></mrow></math>",
+         "testua": "MP, 22, 6",
+         "hip": false
+        },
+        {
+         "n": "24",
+         "maila": 2,
+         "f": "<span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>z</mi><mn>2</mn></msub><mo>,</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>z</mi><mn>2</mn></msub><mo>,</mo><mi>x</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>,</mo><mi>w</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math></span>",
+         "testua": "GEG, 18",
+         "hip": false
+        },
+        {
+         "n": "25",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>z</mi><mn>2</mn></msub><mo>,</mo><mi>x</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>,</mo><mi>w</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>u</mi></mrow></math>",
+         "testua": "TI, 24, 23",
+         "hip": false
+        },
+        {
+         "n": "26",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>v</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>v</mi><mo>=</mo><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>z</mi><mn>2</mn></msub><mo>,</mo><mi>x</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>v</mi><mo>,</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>u</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "II, 25",
+         "hip": false
+        },
+        {
+         "n": "27",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><msub><mi>z</mi><mn>1</mn></msub><mo>=</mo><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>z</mi><mn>2</mn></msub><mo>,</mo><mi>x</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>z</mi><mn>1</mn></msub><mo>,</mo><mi>w</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>u</mi></mrow></math>",
+         "testua": "EG, 26",
+         "hip": false
+        },
+        {
+         "n": "28",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><msub><mi>z</mi><mn>1</mn></msub><mo>=</mo><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>z</mi><mn>2</mn></msub><mo>,</mo><mi>x</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "SI, 11",
+         "hip": false
+        },
+        {
+         "n": "29",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>z</mi><mn>1</mn></msub><mo>,</mo><mi>w</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>u</mi></mrow></math>",
+         "testua": "MP, 27, 28",
+         "hip": false
+        },
+        {
+         "n": "30",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>v</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>v</mi><mo>=</mo><mi>w</mi><mo>→</mo><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>z</mi><mn>1</mn></msub><mo>,</mo><mi>v</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>u</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "II, 29",
+         "hip": false
+        },
+        {
+         "n": "31",
+         "maila": 2,
+         "f": "<span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>u</mi><mo>,</mo><msub><mi>z</mi><mn>3</mn></msub><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>w</mi><mo>→</mo><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>z</mi><mn>1</mn></msub><mo>,</mo><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>u</mi><mo>,</mo><msub><mi>z</mi><mn>3</mn></msub><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>u</mi></mrow></math></span>",
+         "testua": "EG, 30",
+         "hip": false
+        },
+        {
+         "n": "32",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>z</mi><mn>1</mn></msub><mo>,</mo><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>u</mi><mo>,</mo><msub><mi>z</mi><mn>3</mn></msub><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>u</mi></mrow></math>",
+         "testua": "MP, 31, 14",
+         "hip": false
+        },
+        {
+         "n": "33",
+         "maila": 2,
+         "f": "<span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>z</mi><mn>1</mn></msub><mo>,</mo><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>u</mi><mo>,</mo><msub><mi>z</mi><mn>3</mn></msub><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>z</mi><mn>1</mn></msub><mo>,</mo><mi>u</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>,</mo><msub><mi>z</mi><mn>3</mn></msub><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math></span>",
+         "testua": "GEG, 18",
+         "hip": false
+        },
+        {
+         "n": "34",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>z</mi><mn>1</mn></msub><mo>,</mo><mi>u</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>,</mo><msub><mi>z</mi><mn>3</mn></msub><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>u</mi></mrow></math>",
+         "testua": "TI, 32, 33",
+         "hip": false
+        },
+        {
+         "n": "35",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>v</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>v</mi><mo>=</mo><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>z</mi><mn>1</mn></msub><mo>,</mo><mi>u</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>v</mi><mo>,</mo><msub><mi>z</mi><mn>3</mn></msub><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>u</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "II, 34",
+         "hip": false
+        },
+        {
+         "n": "36",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>u</mi><mo>=</mo><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>z</mi><mn>1</mn></msub><mo>,</mo><mi>u</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>u</mi><mo>,</mo><msub><mi>z</mi><mn>3</mn></msub><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>u</mi></mrow></math>",
+         "testua": "EG, 35",
+         "hip": false
+        },
+        {
+         "n": "37",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>u</mi><mo>=</mo><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><msub><mi>z</mi><mn>1</mn></msub><mo>,</mo><mi>u</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "SI, 9",
+         "hip": false
+        },
+        {
+         "n": "38",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>u</mi><mo>,</mo><msub><mi>z</mi><mn>3</mn></msub><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>u</mi></mrow></math>",
+         "testua": "MP, 36, 37",
+         "hip": false
+        },
+        {
+         "n": "39",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>u</mi><mo>=</mo><mi>w</mi></mrow></math>",
+         "testua": "TI, 38, 14",
+         "hip": false
+        }
+       ]
       },
       {
        "mota": "testua",
@@ -4677,10 +7369,240 @@ KAPITULUAK["00aa_02logika"] = {
        "html": "Las marcas <code>?</code> de las líneas 1 y 23 son objetivos. Las líneas 2 y 24 son hipótesis por contradicción. En EP de la línea 5, <math display=\"inline\"><mi>u</mi></math>, y en EP de la línea 7, <math display=\"inline\"><mi>w</mi></math>, son variables críticas nuevas; solo se usan en el recinto de sus existenciales."
       },
       {
-       "mota": "irudia",
-       "oina": null,
-       "src": "../media/irudiak/12313f124901e799.svg",
-       "zabalera": 491
+       "mota": "fitch",
+       "lerroak": [
+        {
+         "n": "1",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mi>S</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>p</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "objetivo (?)",
+         "hip": false
+        },
+        {
+         "n": "2",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mo>¬</mo><mi>S</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>p</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "hipótesis por contradicción",
+         "hip": true
+        },
+        {
+         "n": "3",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>S</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>p</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "DN, 2",
+         "hip": false
+        },
+        {
+         "n": "4",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>S</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>G</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>p</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>3</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "5",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>S</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>G</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>p</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EP, 4; <math display=\"inline\"><mi>u</mi></math> crítica",
+         "hip": false
+        },
+        {
+         "n": "6",
+         "maila": 1,
+         "f": "<span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mo>∃</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>S</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>G</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>x</mi><mo>=</mo><mi>y</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>∧</mo><mi>y</mi><mo>=</mo><mi>r</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math></span>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>1</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "7",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>S</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>G</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>x</mi><mo>=</mo><mi>w</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>∧</mo><mi>w</mi><mo>=</mo><mi>r</mi></mrow></math>",
+         "testua": "EP, 6; <math display=\"inline\"><mi>w</mi></math> crítica",
+         "hip": false
+        },
+        {
+         "n": "8",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>S</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>G</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>x</mi><mo>=</mo><mi>w</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "EC, 7",
+         "hip": false
+        },
+        {
+         "n": "9",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>S</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>G</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>u</mi><mo>=</mo><mi>w</mi></mrow></math>",
+         "testua": "EG, 8",
+         "hip": false
+        },
+        {
+         "n": "10",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>S</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>G</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>u</mi><mo>=</mo><mi>w</mi></mrow></math>",
+         "testua": "EB, 9",
+         "hip": false
+        },
+        {
+         "n": "11",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>S</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>G</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EC, 5",
+         "hip": false
+        },
+        {
+         "n": "12",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>u</mi><mo>=</mo><mi>w</mi></mrow></math>",
+         "testua": "MP, 10, 11",
+         "hip": false
+        },
+        {
+         "n": "13",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>w</mi><mo>=</mo><mi>r</mi></mrow></math>",
+         "testua": "EC, 7",
+         "hip": false
+        },
+        {
+         "n": "14",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>u</mi><mo>=</mo><mi>r</mi></mrow></math>",
+         "testua": "TI, 13, 12",
+         "hip": false
+        },
+        {
+         "n": "15",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>p</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EC, 5",
+         "hip": false
+        },
+        {
+         "n": "16",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>=</mo><mi>u</mi><mo>→</mo><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>p</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "II, 15",
+         "hip": false
+        },
+        {
+         "n": "17",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>r</mi><mo>=</mo><mi>u</mi><mo>→</mo><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>p</mi><mo>,</mo><mi>r</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EG, 16",
+         "hip": false
+        },
+        {
+         "n": "18",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>p</mi><mo>,</mo><mi>r</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "MP, 17, 14",
+         "hip": false
+        },
+        {
+         "n": "19",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mo>,</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mo>¬</mo><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>4</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "20",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>p</mi><mo>,</mo><mi>r</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mo>¬</mo><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>r</mi><mo>,</mo><mi>p</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "GEG, 19",
+         "hip": false
+        },
+        {
+         "n": "21",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>r</mi><mo>,</mo><mi>p</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "MP, 20, 18",
+         "hip": false
+        },
+        {
+         "n": "22",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>S</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mo>¬</mo><mi>x</mi><mo>=</mo><mi>r</mi><mo>→</mo><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>r</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>2</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "23",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mi>p</mi><mo>=</mo><mi>r</mi></mrow></math>",
+         "testua": "subobjetivo (?)",
+         "hip": false
+        },
+        {
+         "n": "24",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mo>¬</mo><mi>p</mi><mo>=</mo><mi>r</mi></mrow></math>",
+         "testua": "hipótesis por contradicción",
+         "hip": true
+        },
+        {
+         "n": "25",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mi>p</mi><mo>=</mo><mi>r</mi></mrow></math>",
+         "testua": "DN, 24",
+         "hip": false
+        },
+        {
+         "n": "26",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mi>p</mi><mo>=</mo><mi>u</mi></mrow></math>",
+         "testua": "TI, 25, 14",
+         "hip": false
+        },
+        {
+         "n": "27",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mi>p</mi><mo>=</mo><mi>u</mi><mo>→</mo><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>p</mi><mo>,</mo><mi>p</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EG, 16",
+         "hip": false
+        },
+        {
+         "n": "28",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>p</mi><mo>,</mo><mi>p</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "MP, 27, 26",
+         "hip": false
+        },
+        {
+         "n": "29",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>p</mi><mo>,</mo><mi>p</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mo>¬</mo><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>p</mi><mo>,</mo><mi>p</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "GEG, 19",
+         "hip": false
+        },
+        {
+         "n": "30",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>p</mi><mo>,</mo><mi>p</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "MP, 29, 28",
+         "hip": false
+        },
+        {
+         "n": "31",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>S</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>p</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mo>¬</mo><mi>p</mi><mo>=</mo><mi>r</mi><mo>→</mo><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>r</mi><mo>,</mo><mi>p</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EG, 22",
+         "hip": false
+        },
+        {
+         "n": "32",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>S</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>p</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mo>¬</mo><mi>p</mi><mo>=</mo><mi>r</mi></mrow></math>",
+         "testua": "IC, 3, 23",
+         "hip": false
+        },
+        {
+         "n": "33",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>S</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>p</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mo>¬</mo><mi>p</mi><mo>=</mo><mi>r</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "MT, 31, 21",
+         "hip": false
+        }
+       ]
       },
       {
        "mota": "testua",
@@ -4922,10 +7844,58 @@ KAPITULUAK["00aa_02logika"] = {
        "html": "<strong>Nota de control.</strong> <strong>Objetivo:</strong> <math display=\"inline\"><mrow><mi>?</mi><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>x</mi><mo>=</mo><mi>a</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo><mi>ι</mi><mi>x</mi><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>a</mi></mrow></math> de la línea 1. <strong>Alcance:</strong> la línea 1 <math display=\"inline\"><msub><mi>M</mi><mn>0</mn></msub></math>; las líneas 2-7 <math display=\"inline\"><msub><mi>M</mi><mn>1</mn></msub></math>. <strong>Frescura:</strong> no hay aplicación de EP ni de GEP."
       },
       {
-       "mota": "irudia",
-       "oina": null,
-       "src": "../media/irudiak/10d310d9c099af2e.svg",
-       "zabalera": 370
+       "mota": "fitch",
+       "lerroak": [
+        {
+         "n": "1",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>?</mi><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>x</mi><mo>=</mo><mi>a</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo><mi>ι</mi><mi>x</mi><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>a</mi></mrow></math>",
+         "testua": "",
+         "hip": false
+        },
+        {
+         "n": "2",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>x</mi><mo>=</mo><mi>a</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "",
+         "hip": true
+        },
+        {
+         "n": "3",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>y</mi><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>x</mi><mo>=</mo><mi>y</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "IP, 2",
+         "hip": false
+        },
+        {
+         "n": "4",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>ι</mi><mi>x</mi><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "DP, 3",
+         "hip": false
+        },
+        {
+         "n": "5",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>ι</mi><mi>x</mi><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>↔</mo><mi>ι</mi><mi>x</mi><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>a</mi></mrow></math>",
+         "testua": "EG, 2",
+         "hip": false
+        },
+        {
+         "n": "6",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>ι</mi><mi>x</mi><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo><mi>ι</mi><mi>x</mi><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>a</mi></mrow></math>",
+         "testua": "EB, 5",
+         "hip": false
+        },
+        {
+         "n": "7",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>ι</mi><mi>x</mi><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>a</mi></mrow></math>",
+         "testua": "MP, 6, 4",
+         "hip": false
+        }
+       ]
       },
       {
        "mota": "taula",
@@ -5017,10 +7987,72 @@ KAPITULUAK["00aa_02logika"] = {
        "html": "<strong>Nota de control.</strong> <strong>Objetivos:</strong> <math display=\"inline\"><mrow><mi>?</mi><mo>¬</mo><mo>∃</mo><mi>x</mi><mi>α</mi><mo>→</mo><mi>ι</mi><mi>x</mi><mi>α</mi><mo>=</mo><mi>ι</mi><mi>u</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo>=</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math> de la línea 1 y <math display=\"inline\"><mrow><mi>?</mi><mo>¬</mo><mo>∃</mo><mi>y</mi><mo>∀</mo><mi>x</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>α</mi><mo>↔</mo><mi>x</mi><mo>=</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math> de la línea 3. <strong>Alcance:</strong> la línea 1 <math display=\"inline\"><msub><mi>M</mi><mn>0</mn></msub></math>; las líneas 2 y 9 <math display=\"inline\"><msub><mi>M</mi><mn>1</mn></msub></math>; la línea 3 <math display=\"inline\"><msub><mi>M</mi><mn>2</mn></msub></math>; las líneas 4-8 <math display=\"inline\"><msub><mi>M</mi><mn>3</mn></msub></math>. <strong>Frescura:</strong> <math display=\"inline\"><mi>y</mi></math> no es libre en la fórmula <math display=\"inline\"><mi>α</mi></math>; esa condición impide la captura de variables."
       },
       {
-       "mota": "irudia",
-       "oina": null,
-       "src": "../media/irudiak/c6728fca3f5f28ab.svg",
-       "zabalera": 297
+       "mota": "fitch",
+       "lerroak": [
+        {
+         "n": "1",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>?</mi><mo>¬</mo><mo>∃</mo><mi>x</mi><mi>α</mi><mo>→</mo><mi>ι</mi><mi>x</mi><mi>α</mi><mo>=</mo><mi>ι</mi><mi>u</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo>=</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "",
+         "hip": false
+        },
+        {
+         "n": "2",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mo>∃</mo><mi>x</mi><mi>α</mi></mrow></math>",
+         "testua": "",
+         "hip": true
+        },
+        {
+         "n": "3",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>?</mi><mo>¬</mo><mo>∃</mo><mi>y</mi><mo>∀</mo><mi>x</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>α</mi><mo>↔</mo><mi>x</mi><mo>=</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "",
+         "hip": false
+        },
+        {
+         "n": "4",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mo>¬</mo><mo>∃</mo><mi>y</mi><mo>∀</mo><mi>x</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>α</mi><mo>↔</mo><mi>x</mi><mo>=</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "",
+         "hip": true
+        },
+        {
+         "n": "5",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>y</mi><mo>∀</mo><mi>x</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>α</mi><mo>↔</mo><mi>x</mi><mo>=</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "DN, 4",
+         "hip": false
+        },
+        {
+         "n": "6",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><msubsup><mi>S</mi><mi>x</mi><mrow><mi>ι</mi><mi>x</mi><mi>α</mi></mrow></msubsup><mi>α</mi></mrow></math>",
+         "testua": "DP, 5",
+         "hip": false
+        },
+        {
+         "n": "7",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>x</mi><mi>α</mi></mrow></math>",
+         "testua": "IP, 6",
+         "hip": false
+        },
+        {
+         "n": "8",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mo>∃</mo><mi>x</mi><mi>α</mi></mrow></math>",
+         "testua": "R, 2",
+         "hip": false
+        },
+        {
+         "n": "9",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>ι</mi><mi>x</mi><mi>α</mi><mo>=</mo><mi>ι</mi><mi>u</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo>=</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "DI, 3",
+         "hip": false
+        }
+       ]
       },
       {
        "mota": "taula",
@@ -5114,10 +8146,79 @@ KAPITULUAK["00aa_02logika"] = {
        "html": "<strong>Nota de control.</strong> <strong>Objetivos:</strong> <math display=\"inline\"><mrow><mi>?</mi><mi>R</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>ι</mi><mi>x</mi><mi>R</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>,</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math> de la línea 1 y <math display=\"inline\"><mrow><mi>?</mi><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>R</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>↔</mo><mi>x</mi><mo>=</mo><mi>c</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math> de la línea 5. <strong>Alcance:</strong> las líneas 1-4 y 9-10 <math display=\"inline\"><msub><mi>M</mi><mn>0</mn></msub></math>; las líneas 5-8 <math display=\"inline\"><msub><mi>M</mi><mn>1</mn></msub></math>. <strong>Frescura:</strong> no hay aplicación de EP ni de GEP."
       },
       {
-       "mota": "irudia",
-       "oina": null,
-       "src": "../media/irudiak/40118ce12f93a0a3.svg",
-       "zabalera": 329
+       "mota": "fitch",
+       "lerroak": [
+        {
+         "n": "1",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>?</mi><mi>R</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>ι</mi><mi>x</mi><mi>R</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>,</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "",
+         "hip": false
+        },
+        {
+         "n": "2",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>R</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>c</mi><mo>,</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>1</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "3",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>=</mo><mi>c</mi><mo>→</mo><mi>R</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "II, 2",
+         "hip": false
+        },
+        {
+         "n": "4",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>R</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo><mi>x</mi><mo>=</mo><mi>c</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>2</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "5",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>?</mi><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>R</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>↔</mo><mi>x</mi><mo>=</mo><mi>c</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "",
+         "hip": false
+        },
+        {
+         "n": "6",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>x</mi><mo>=</mo><mi>c</mi><mo>→</mo><mi>R</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "EG, 3",
+         "hip": false
+        },
+        {
+         "n": "7",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>R</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo><mi>x</mi><mo>=</mo><mi>c</mi></mrow></math>",
+         "testua": "EG, 4",
+         "hip": false
+        },
+        {
+         "n": "8",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>R</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>↔</mo><mi>x</mi><mo>=</mo><mi>c</mi></mrow></math>",
+         "testua": "IB, 6, 7",
+         "hip": false
+        },
+        {
+         "n": "9",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>y</mi><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>R</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>↔</mo><mi>x</mi><mo>=</mo><mi>y</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "IP, 5",
+         "hip": false
+        },
+        {
+         "n": "10",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>R</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>ι</mi><mi>x</mi><mi>R</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>,</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "DP, 9",
+         "hip": false
+        }
+       ]
       },
       {
        "mota": "taula",
@@ -5217,10 +8318,100 @@ KAPITULUAK["00aa_02logika"] = {
        "html": "<strong>Nota de control.</strong> <strong>Objetivo:</strong> <span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mi>?</mi><mo>∃</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>x</mi><mo>=</mo><mi>y</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>∧</mo><mi>B</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo><mi>B</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>ι</mi><mi>x</mi><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math></span> de la línea 1. <strong>Alcance:</strong> la línea 1 <math display=\"inline\"><msub><mi>M</mi><mn>0</mn></msub></math>; las líneas 2-13 <math display=\"inline\"><msub><mi>M</mi><mn>1</mn></msub></math>. <strong>Frescura:</strong> en EP de la línea 3, <math display=\"inline\"><mi>u</mi></math> es un testigo nuevo, que no aparece en las líneas anteriores."
       },
       {
-       "mota": "irudia",
-       "oina": null,
-       "src": "../media/irudiak/08be614691eaed0a.svg",
-       "zabalera": 384
+       "mota": "fitch",
+       "lerroak": [
+        {
+         "n": "1",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>?</mi><mo>∃</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>x</mi><mo>=</mo><mi>y</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>∧</mo><mi>B</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo></mrow></math> <br> <math display=\"inline\"><mrow><mi>B</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>ι</mi><mi>x</mi><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "",
+         "hip": false
+        },
+        {
+         "n": "2",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>x</mi><mo>=</mo><mi>y</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>∧</mo><mi>B</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "",
+         "hip": true
+        },
+        {
+         "n": "3",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>x</mi><mo>=</mo><mi>u</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>∧</mo><mi>B</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EP, 2",
+         "hip": false
+        },
+        {
+         "n": "4",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>x</mi><mo>=</mo><mi>u</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "EC, 3",
+         "hip": false
+        },
+        {
+         "n": "5",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>y</mi><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>x</mi><mo>=</mo><mi>y</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "IP, 4",
+         "hip": false
+        },
+        {
+         "n": "6",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>H</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>ι</mi><mi>x</mi><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "DP, 5",
+         "hip": false
+        },
+        {
+         "n": "7",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>H</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>ι</mi><mi>x</mi><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>↔</mo><mi>ι</mi><mi>x</mi><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>u</mi></mrow></math>",
+         "testua": "EG, 4",
+         "hip": false
+        },
+        {
+         "n": "8",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>H</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>ι</mi><mi>x</mi><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo><mi>ι</mi><mi>x</mi><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>u</mi></mrow></math>",
+         "testua": "EB, 7",
+         "hip": false
+        },
+        {
+         "n": "9",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>ι</mi><mi>x</mi><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>u</mi></mrow></math>",
+         "testua": "MP, 8, 6",
+         "hip": false
+        },
+        {
+         "n": "10",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>B</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EC, 3",
+         "hip": false
+        },
+        {
+         "n": "11",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>=</mo><mi>u</mi><mo>→</mo><mi>B</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "II, 10",
+         "hip": false
+        },
+        {
+         "n": "12",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>ι</mi><mi>x</mi><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>u</mi><mo>→</mo><mi>B</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>ι</mi><mi>x</mi><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "EG, 11",
+         "hip": false
+        },
+        {
+         "n": "13",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>B</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>ι</mi><mi>x</mi><mi>H</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "MP, 12, 9",
+         "hip": false
+        }
+       ]
       },
       {
        "mota": "taula",
@@ -5338,10 +8529,100 @@ KAPITULUAK["00aa_02logika"] = {
        "html": "<strong>Nota de control.</strong> <strong>Objetivo:</strong> <span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mi>?</mi><mo>∃</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mo>∀</mo><mi>x</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>α</mi><mo>↔</mo><mi>x</mi><mo>=</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>B</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo><mi>B</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>ι</mi><mi>x</mi><mi>α</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math></span> de la línea 1. <strong>Alcance:</strong> la línea 1 <math display=\"inline\"><msub><mi>M</mi><mn>0</mn></msub></math>; las líneas 2-13 <math display=\"inline\"><msub><mi>M</mi><mn>1</mn></msub></math>. <strong>Frescura:</strong> <math display=\"inline\"><mi>y</mi></math> no es libre en la fórmula <math display=\"inline\"><mi>α</mi></math>; en EP de la línea 3, <math display=\"inline\"><mi>u</mi></math> es un testigo nuevo."
       },
       {
-       "mota": "irudia",
-       "oina": null,
-       "src": "../media/irudiak/e51bedba9527c9c0.svg",
-       "zabalera": 357
+       "mota": "fitch",
+       "lerroak": [
+        {
+         "n": "1",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>?</mi><mo>∃</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mo>∀</mo><mi>x</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>α</mi><mo>↔</mo><mi>x</mi><mo>=</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>B</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo></mrow></math> <br> <math display=\"inline\"><mrow><mi>B</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>ι</mi><mi>x</mi><mi>α</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "",
+         "hip": false
+        },
+        {
+         "n": "2",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mo>∀</mo><mi>x</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>α</mi><mo>↔</mo><mi>x</mi><mo>=</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>B</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "",
+         "hip": true
+        },
+        {
+         "n": "3",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>α</mi><mo>↔</mo><mi>x</mi><mo>=</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>B</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EP, 2",
+         "hip": false
+        },
+        {
+         "n": "4",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>α</mi><mo>↔</mo><mi>x</mi><mo>=</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EC, 3",
+         "hip": false
+        },
+        {
+         "n": "5",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>y</mi><mo>∀</mo><mi>x</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>α</mi><mo>↔</mo><mi>x</mi><mo>=</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "IP, 4",
+         "hip": false
+        },
+        {
+         "n": "6",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><msubsup><mi>S</mi><mi>x</mi><mrow><mi>ι</mi><mi>x</mi><mi>α</mi></mrow></msubsup><mi>α</mi></mrow></math>",
+         "testua": "DP, 5",
+         "hip": false
+        },
+        {
+         "n": "7",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><msubsup><mi>S</mi><mi>x</mi><mrow><mi>ι</mi><mi>x</mi><mi>α</mi></mrow></msubsup><mi>α</mi><mo>↔</mo><mi>ι</mi><mi>x</mi><mi>α</mi><mo>=</mo><mi>u</mi></mrow></math>",
+         "testua": "EG, 4",
+         "hip": false
+        },
+        {
+         "n": "8",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><msubsup><mi>S</mi><mi>x</mi><mrow><mi>ι</mi><mi>x</mi><mi>α</mi></mrow></msubsup><mi>α</mi><mo>→</mo><mi>ι</mi><mi>x</mi><mi>α</mi><mo>=</mo><mi>u</mi></mrow></math>",
+         "testua": "EB, 7",
+         "hip": false
+        },
+        {
+         "n": "9",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>ι</mi><mi>x</mi><mi>α</mi><mo>=</mo><mi>u</mi></mrow></math>",
+         "testua": "MP, 8, 6",
+         "hip": false
+        },
+        {
+         "n": "10",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>B</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EC, 3",
+         "hip": false
+        },
+        {
+         "n": "11",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>=</mo><mi>u</mi><mo>→</mo><mi>B</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "II, 10",
+         "hip": false
+        },
+        {
+         "n": "12",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>ι</mi><mi>x</mi><mi>α</mi><mo>=</mo><mi>u</mi><mo>→</mo><mi>B</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>ι</mi><mi>x</mi><mi>α</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EG, 11",
+         "hip": false
+        },
+        {
+         "n": "13",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>B</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>ι</mi><mi>x</mi><mi>α</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "MP, 12, 9",
+         "hip": false
+        }
+       ]
       },
       {
        "mota": "taula",
@@ -5459,10 +8740,114 @@ KAPITULUAK["00aa_02logika"] = {
        "html": "<strong>Nota de control.</strong> <strong>Objetivos:</strong> la equivalencia de la línea 1; la implicación de izquierda a derecha de la línea 2; y la implicación de derecha a izquierda de la línea 5. <strong>Alcance:</strong> las líneas 1 y 15 <math display=\"inline\"><msub><mi>M</mi><mn>0</mn></msub></math>; las líneas 2 y 5 <math display=\"inline\"><msub><mi>M</mi><mn>1</mn></msub></math>; las líneas 3-4 y 6-14 <math display=\"inline\"><msub><mi>M</mi><mn>2</mn></msub></math>. <strong>Frescura:</strong> en EP de la línea 7, <math display=\"inline\"><mi>u</mi></math> es un testigo nuevo."
       },
       {
-       "mota": "irudia",
-       "oina": null,
-       "src": "../media/irudiak/85434ce468942dd7.svg",
-       "zabalera": 409
+       "mota": "fitch",
+       "lerroak": [
+        {
+         "n": "1",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>?</mi><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>x</mi><mo>=</mo><mi>ι</mi><mi>x</mi><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>↔</mo></mrow></math> <br> <math display=\"inline\"><mrow><mo>∃</mo><mi>y</mi><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>x</mi><mo>=</mo><mi>y</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "",
+         "hip": false
+        },
+        {
+         "n": "2",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>?</mi><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>x</mi><mo>=</mo><mi>ι</mi><mi>x</mi><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo></mrow></math> <br> <math display=\"inline\"><mrow><mo>∃</mo><mi>y</mi><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>x</mi><mo>=</mo><mi>y</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "",
+         "hip": false
+        },
+        {
+         "n": "3",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>x</mi><mo>=</mo><mi>ι</mi><mi>x</mi><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "",
+         "hip": true
+        },
+        {
+         "n": "4",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>y</mi><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>x</mi><mo>=</mo><mi>y</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "IP, 3",
+         "hip": false
+        },
+        {
+         "n": "5",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>?</mi><mo>∃</mo><mi>y</mi><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>x</mi><mo>=</mo><mi>y</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo></mrow></math> <br> <math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>x</mi><mo>=</mo><mi>ι</mi><mi>x</mi><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "",
+         "hip": false
+        },
+        {
+         "n": "6",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>y</mi><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>x</mi><mo>=</mo><mi>y</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "",
+         "hip": true
+        },
+        {
+         "n": "7",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>x</mi><mo>=</mo><mi>u</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "EP, 6",
+         "hip": false
+        },
+        {
+         "n": "8",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>ι</mi><mi>x</mi><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "DP, 6",
+         "hip": false
+        },
+        {
+         "n": "9",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>ι</mi><mi>x</mi><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>↔</mo><mi>ι</mi><mi>x</mi><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>u</mi></mrow></math>",
+         "testua": "EG, 7",
+         "hip": false
+        },
+        {
+         "n": "10",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>ι</mi><mi>x</mi><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo><mi>ι</mi><mi>x</mi><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>u</mi></mrow></math>",
+         "testua": "EB, 9",
+         "hip": false
+        },
+        {
+         "n": "11",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>ι</mi><mi>x</mi><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>u</mi></mrow></math>",
+         "testua": "MP, 10, 8",
+         "hip": false
+        },
+        {
+         "n": "12",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>w</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>w</mi><mo>=</mo><mi>u</mi><mo>→</mo><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>x</mi><mo>=</mo><mi>w</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "II, 7",
+         "hip": false
+        },
+        {
+         "n": "13",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>ι</mi><mi>x</mi><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>u</mi><mo>→</mo></mrow></math> <br> <math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>x</mi><mo>=</mo><mi>ι</mi><mi>x</mi><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "EG, 12",
+         "hip": false
+        },
+        {
+         "n": "14",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>x</mi><mo>=</mo><mi>ι</mi><mi>x</mi><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "MP, 13, 11",
+         "hip": false
+        },
+        {
+         "n": "15",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>x</mi><mo>=</mo><mi>ι</mi><mi>x</mi><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>↔</mo></mrow></math> <br> <math display=\"inline\"><mrow><mo>∃</mo><mi>y</mi><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>x</mi><mo>=</mo><mi>y</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "IB, 2, 5",
+         "hip": false
+        }
+       ]
       },
       {
        "mota": "taula",
@@ -5602,10 +8987,121 @@ KAPITULUAK["00aa_02logika"] = {
        "html": "<strong>Nota de control.</strong> <strong>Objetivo:</strong> <math display=\"inline\"><mrow><mi>?</mi><mi>ι</mi><mi>x</mi><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>p</mi></mrow></math> de la línea 1. <strong>Alcance:</strong> todas las líneas 1-16 están en el nivel <math display=\"inline\"><msub><mi>M</mi><mn>0</mn></msub></math>. <strong>Frescura:</strong> en EP de la línea 5, <math display=\"inline\"><mi>u</mi></math> es un testigo nuevo."
       },
       {
-       "mota": "irudia",
-       "oina": null,
-       "src": "../media/irudiak/0fbe7b55e75e27f2.svg",
-       "zabalera": 381
+       "mota": "fitch",
+       "lerroak": [
+        {
+         "n": "1",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>?</mi><mi>ι</mi><mi>x</mi><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>p</mi></mrow></math>",
+         "testua": "",
+         "hip": false
+        },
+        {
+         "n": "2",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>A</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>m</mi><mo>,</mo><mi>ι</mi><mi>x</mi><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>4</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "3",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>y</mi><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>m</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>x</mi><mo>=</mo><mi>y</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>1</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "4",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>A</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>m</mi><mo>,</mo><mi>ι</mi><mi>x</mi><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>m</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "DP, 3",
+         "hip": false
+        },
+        {
+         "n": "5",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>m</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>x</mi><mo>=</mo><mi>u</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "EP, 3",
+         "hip": false
+        },
+        {
+         "n": "6",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>A</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>m</mi><mo>,</mo><mi>ι</mi><mi>x</mi><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>m</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>↔</mo><mi>ι</mi><mi>x</mi><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>m</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>u</mi></mrow></math>",
+         "testua": "EG, 5",
+         "hip": false
+        },
+        {
+         "n": "7",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>A</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>m</mi><mo>,</mo><mi>ι</mi><mi>x</mi><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>m</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo><mi>ι</mi><mi>x</mi><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>m</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>u</mi></mrow></math>",
+         "testua": "EB, 6",
+         "hip": false
+        },
+        {
+         "n": "8",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>ι</mi><mi>x</mi><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>m</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>u</mi></mrow></math>",
+         "testua": "MP, 7, 4",
+         "hip": false
+        },
+        {
+         "n": "9",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>A</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>m</mi><mo>,</mo><mi>ι</mi><mi>x</mi><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>↔</mo><mi>ι</mi><mi>x</mi><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>u</mi></mrow></math>",
+         "testua": "EG, 5",
+         "hip": false
+        },
+        {
+         "n": "10",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>A</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>m</mi><mo>,</mo><mi>ι</mi><mi>x</mi><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo><mi>ι</mi><mi>x</mi><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>u</mi></mrow></math>",
+         "testua": "EB, 9",
+         "hip": false
+        },
+        {
+         "n": "11",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>ι</mi><mi>x</mi><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>u</mi></mrow></math>",
+         "testua": "MP, 10, 2",
+         "hip": false
+        },
+        {
+         "n": "12",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>ι</mi><mi>x</mi><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>m</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>ι</mi><mi>x</mi><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "TI, 8, 11",
+         "hip": false
+        },
+        {
+         "n": "13",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>ι</mi><mi>x</mi><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>m</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>ι</mi><mi>x</mi><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>2</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "14",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>ι</mi><mi>x</mi><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>ι</mi><mi>x</mi><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "TI, 12, 13",
+         "hip": false
+        },
+        {
+         "n": "15",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>ι</mi><mi>x</mi><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>a</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>p</mi></mrow></math>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>3</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "16",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>ι</mi><mi>x</mi><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>a</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>p</mi></mrow></math>",
+         "testua": "TI, 14, 15",
+         "hip": false
+        }
+       ]
       },
       {
        "mota": "taula",
@@ -5751,10 +9247,128 @@ KAPITULUAK["00aa_02logika"] = {
        "html": "<strong>Nota de control.</strong> <strong>Objetivo:</strong> <math display=\"inline\"><mrow><mi>?</mi><mi>t</mi><mo>=</mo><mi>r</mi></mrow></math> de la línea 1. <strong>Alcance:</strong> todas las líneas 1-17 están en el nivel <math display=\"inline\"><msub><mi>M</mi><mn>0</mn></msub></math>. <strong>Frescura:</strong> en EP de la línea 8, <math display=\"inline\"><mi>u</mi></math> es un testigo nuevo."
       },
       {
-       "mota": "irudia",
-       "oina": null,
-       "src": "../media/irudiak/05eadc48446b74f9.svg",
-       "zabalera": 360
+       "mota": "fitch",
+       "lerroak": [
+        {
+         "n": "1",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>?</mi><mi>t</mi><mo>=</mo><mi>r</mi></mrow></math>",
+         "testua": "",
+         "hip": false
+        },
+        {
+         "n": "2",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mo>¬</mo><mi>S</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>k</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>3</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "3",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mi>S</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>r</mi><mo>,</mo><mi>k</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>r</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EG, 2",
+         "hip": false
+        },
+        {
+         "n": "4",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mi>S</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>r</mi><mo>,</mo><mi>k</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>2</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "5",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>r</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "MP, 3, 4",
+         "hip": false
+        },
+        {
+         "n": "6",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>y</mi><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>x</mi><mo>=</mo><mi>y</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>4</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "7",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>A</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>ι</mi><mi>x</mi><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>,</mo><mi>c</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "DP, 6",
+         "hip": false
+        },
+        {
+         "n": "8",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>x</mi><mo>=</mo><mi>u</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "EP, 6",
+         "hip": false
+        },
+        {
+         "n": "9",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>A</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>ι</mi><mi>x</mi><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>,</mo><mi>c</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>↔</mo><mi>ι</mi><mi>x</mi><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>u</mi></mrow></math>",
+         "testua": "EG, 8",
+         "hip": false
+        },
+        {
+         "n": "10",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>A</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>ι</mi><mi>x</mi><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>,</mo><mi>c</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo><mi>ι</mi><mi>x</mi><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>u</mi></mrow></math>",
+         "testua": "EB, 9",
+         "hip": false
+        },
+        {
+         "n": "11",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>ι</mi><mi>x</mi><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>u</mi></mrow></math>",
+         "testua": "MP, 10, 7",
+         "hip": false
+        },
+        {
+         "n": "12",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>r</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>r</mi><mo>=</mo><mi>u</mi></mrow></math>",
+         "testua": "EG, 8",
+         "hip": false
+        },
+        {
+         "n": "13",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>r</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>r</mi><mo>=</mo><mi>u</mi></mrow></math>",
+         "testua": "EB, 12",
+         "hip": false
+        },
+        {
+         "n": "14",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>r</mi><mo>=</mo><mi>u</mi></mrow></math>",
+         "testua": "MP, 13, 5",
+         "hip": false
+        },
+        {
+         "n": "15",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>ι</mi><mi>x</mi><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>r</mi></mrow></math>",
+         "testua": "TI, 11, 14",
+         "hip": false
+        },
+        {
+         "n": "16",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>t</mi><mo>=</mo><mi>ι</mi><mi>x</mi><mi>A</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>c</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>1</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "17",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>t</mi><mo>=</mo><mi>r</mi></mrow></math>",
+         "testua": "TI, 16, 15",
+         "hip": false
+        }
+       ]
       },
       {
        "mota": "taula",
@@ -5896,10 +9510,135 @@ KAPITULUAK["00aa_02logika"] = {
        "html": "<strong>Nota de control.</strong> <strong>Objetivos:</strong> la implicación de la línea 1 y <math display=\"inline\"><mrow><mi>?</mi><mo>¬</mo><mo>∃</mo><mi>y</mi><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>x</mi><mo>=</mo><mi>y</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math> de la línea 4. <strong>Alcance:</strong> la línea 1 <math display=\"inline\"><msub><mi>M</mi><mn>0</mn></msub></math>; las líneas 2-3 y 18 <math display=\"inline\"><msub><mi>M</mi><mn>1</mn></msub></math>; la línea 4 <math display=\"inline\"><msub><mi>M</mi><mn>2</mn></msub></math>; las líneas 5-17 <math display=\"inline\"><msub><mi>M</mi><mn>3</mn></msub></math>. <strong>Frescura:</strong> en GEP de la línea 3, <math display=\"inline\"><mi>u</mi></math> y <math display=\"inline\"><mi>w</mi></math> son variables nuevas; en EP de la línea 7, <math display=\"inline\"><mi>v</mi></math> es un testigo nuevo."
       },
       {
-       "mota": "irudia",
-       "oina": null,
-       "src": "../media/irudiak/ad1d451d0d03cca4.svg",
-       "zabalera": 378
+       "mota": "fitch",
+       "lerroak": [
+        {
+         "n": "1",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>?</mi><mo>∀</mo><mi>x</mi><mo>,</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mo>¬</mo><mi>x</mi><mo>=</mo><mi>y</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>→</mo></mrow></math> <br> <math display=\"inline\"><mrow><mi>ι</mi><mi>x</mi><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>ι</mi><mi>z</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>z</mi><mo>=</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "",
+         "hip": false
+        },
+        {
+         "n": "2",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mo>,</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mo>¬</mo><mi>x</mi><mo>=</mo><mi>y</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "",
+         "hip": true
+        },
+        {
+         "n": "3",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mo>¬</mo><mi>u</mi><mo>=</mo><mi>w</mi></mrow></math>",
+         "testua": "GEP, 2",
+         "hip": false
+        },
+        {
+         "n": "4",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>?</mi><mo>¬</mo><mo>∃</mo><mi>y</mi><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>x</mi><mo>=</mo><mi>y</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "",
+         "hip": false
+        },
+        {
+         "n": "5",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mo>¬</mo><mo>∃</mo><mi>y</mi><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>x</mi><mo>=</mo><mi>y</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "",
+         "hip": true
+        },
+        {
+         "n": "6",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>y</mi><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>x</mi><mo>=</mo><mi>y</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "DN, 5",
+         "hip": false
+        },
+        {
+         "n": "7",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>x</mi><mo>=</mo><mi>v</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "EP, 6",
+         "hip": false
+        },
+        {
+         "n": "8",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>u</mi><mo>=</mo><mi>v</mi></mrow></math>",
+         "testua": "EG, 7",
+         "hip": false
+        },
+        {
+         "n": "9",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>u</mi><mo>=</mo><mi>v</mi></mrow></math>",
+         "testua": "EB, 8",
+         "hip": false
+        },
+        {
+         "n": "10",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EC, 3",
+         "hip": false
+        },
+        {
+         "n": "11",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mi>u</mi><mo>=</mo><mi>v</mi></mrow></math>",
+         "testua": "MP, 9, 10",
+         "hip": false
+        },
+        {
+         "n": "12",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>↔</mo><mi>w</mi><mo>=</mo><mi>v</mi></mrow></math>",
+         "testua": "EG, 7",
+         "hip": false
+        },
+        {
+         "n": "13",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>w</mi><mo>=</mo><mi>v</mi></mrow></math>",
+         "testua": "EB, 12",
+         "hip": false
+        },
+        {
+         "n": "14",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EC, 3",
+         "hip": false
+        },
+        {
+         "n": "15",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mi>w</mi><mo>=</mo><mi>v</mi></mrow></math>",
+         "testua": "MP, 13, 14",
+         "hip": false
+        },
+        {
+         "n": "16",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mi>u</mi><mo>=</mo><mi>w</mi></mrow></math>",
+         "testua": "TI, 11, 15",
+         "hip": false
+        },
+        {
+         "n": "17",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mi>u</mi><mo>=</mo><mi>w</mi></mrow></math>",
+         "testua": "EC, 3",
+         "hip": false
+        },
+        {
+         "n": "18",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>ι</mi><mi>x</mi><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>ι</mi><mi>z</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>z</mi><mo>=</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "DI, 4",
+         "hip": false
+        }
+       ]
       },
       {
        "mota": "taula",
@@ -6057,10 +9796,135 @@ KAPITULUAK["00aa_02logika"] = {
        "html": "<strong>Nota de control.</strong> <strong>Objetivo:</strong> <span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mi>?</mi><mo>¬</mo><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>d</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mo>∃</mo><mi>z</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>M</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>z</mi><mo>,</mo><mi>ι</mi><mi>x</mi><mo>¬</mo><mo>∃</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>M</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math></span> de la línea 1. <strong>Alcance:</strong> la línea 1 <math display=\"inline\"><msub><mi>M</mi><mn>0</mn></msub></math>; las líneas 2-18 <math display=\"inline\"><msub><mi>M</mi><mn>1</mn></msub></math>. <strong>Frescura:</strong> en EP de la línea 4, <math display=\"inline\"><mi>u</mi></math> es un testigo nuevo y no queda libre en la conclusión final."
       },
       {
-       "mota": "irudia",
-       "oina": null,
-       "src": "../media/irudiak/eb03be8f6a3f68b9.svg",
-       "zabalera": 372
+       "mota": "fitch",
+       "lerroak": [
+        {
+         "n": "1",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>?</mi><mo>¬</mo><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>d</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mo>∃</mo><mi>z</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo></mrow></math> <br> <math display=\"inline\"><mrow><mi>M</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>z</mi><mo>,</mo><mi>ι</mi><mi>x</mi><mo>¬</mo><mo>∃</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>M</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "",
+         "hip": false
+        },
+        {
+         "n": "2",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>¬</mo><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>d</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "",
+         "hip": true
+        },
+        {
+         "n": "3",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>x</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>3</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "4",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EP, 3",
+         "hip": false
+        },
+        {
+         "n": "5",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo></mrow></math> <br> <math display=\"inline\"><mrow><mo>∀</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mo>¬</mo><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>M</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>4</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "6",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo></mrow></math> <br> <math display=\"inline\"><mrow><mo>∀</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mo>¬</mo><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>M</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "EG, 5",
+         "hip": false
+        },
+        {
+         "n": "7",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mo>¬</mo><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>M</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "MP, 6, 4",
+         "hip": false
+        },
+        {
+         "n": "8",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>d</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mo>¬</mo><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>d</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>→</mo><mi>M</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo>,</mo><mi>d</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EG, 7",
+         "hip": false
+        },
+        {
+         "n": "9",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>d</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>2</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "10",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>d</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mo>¬</mo><mi>E</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>d</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "IC, 9, 2",
+         "hip": false
+        },
+        {
+         "n": "11",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>M</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo>,</mo><mi>d</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "MP, 8, 10",
+         "hip": false
+        },
+        {
+         "n": "12",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>w</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>w</mi><mo>=</mo><mi>d</mi><mo>→</mo><mi>M</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo>,</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "II, 11",
+         "hip": false
+        },
+        {
+         "n": "13",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>ι</mi><mi>x</mi><mo>¬</mo><mo>∃</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>M</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>d</mi></mrow></math>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>1</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "14",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>ι</mi><mi>x</mi><mo>¬</mo><mo>∃</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>M</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>d</mi><mo>→</mo></mrow></math> <br> <math display=\"inline\"><mrow><mi>M</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>u</mi><mo>,</mo><mi>ι</mi><mi>x</mi><mo>¬</mo><mo>∃</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>M</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "EG, 12",
+         "hip": false
+        },
+        {
+         "n": "15",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>M</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>u</mi><mo>,</mo><mi>ι</mi><mi>x</mi><mo>¬</mo><mo>∃</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>M</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "MP, 14, 13",
+         "hip": false
+        },
+        {
+         "n": "16",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "EC, 4",
+         "hip": false
+        },
+        {
+         "n": "17",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo></mrow></math> <br> <math display=\"inline\"><mrow><mi>M</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>u</mi><mo>,</mo><mi>ι</mi><mi>x</mi><mo>¬</mo><mo>∃</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>M</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "IC, 16, 15",
+         "hip": false
+        },
+        {
+         "n": "18",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>z</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo></mrow></math> <br> <math display=\"inline\"><mrow><mi>M</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>z</mi><mo>,</mo><mi>ι</mi><mi>x</mi><mo>¬</mo><mo>∃</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>P</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∧</mo><mi>M</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>y</mi><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></math>",
+         "testua": "IP, 17",
+         "hip": false
+        }
+       ]
       },
       {
        "mota": "taula",
@@ -6208,10 +10072,156 @@ KAPITULUAK["00aa_02logika"] = {
        "html": "<strong>Nota de control.</strong> <strong>Objetivos (?)</strong>: líneas 1, 4, 5, 6 y 14. <strong>Alcance:</strong> las líneas 1-3 y 20-21 <math display=\"inline\"><msub><mi>M</mi><mn>0</mn></msub></math>; la línea 4 <math display=\"inline\"><msub><mi>M</mi><mn>1</mn></msub></math>; las líneas 5 y 19 <math display=\"inline\"><msub><mi>M</mi><mn>2</mn></msub></math>; las líneas 6 y 14 <math display=\"inline\"><msub><mi>M</mi><mn>3</mn></msub></math>; las líneas 7-13 y 15-18 <math display=\"inline\"><msub><mi>M</mi><mn>4</mn></msub></math>. <strong>Frescura:</strong> en EP de la línea 3, <math display=\"inline\"><msub><mi>z</mi><mn>0</mn></msub></math> es nuevo; en la subdeducción 4-19, <math display=\"inline\"><mi>y</mi></math> es arbitrario."
       },
       {
-       "mota": "irudia",
-       "oina": null,
-       "src": "../media/irudiak/9e754cc117b22eba.svg",
-       "zabalera": 521
+       "mota": "fitch",
+       "lerroak": [
+        {
+         "n": "1",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mi>?</mi><mo>∀</mo><mi>x</mi><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>ι</mi><mi>y</mi><mo>∀</mo><mi>x</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>x</mi></mrow></math>",
+         "testua": "",
+         "hip": false
+        },
+        {
+         "n": "2",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>z</mi><mo>∀</mo><mi>x</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>z</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi></mrow></math>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>1</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "3",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>x</mi></mrow></math>",
+         "testua": "EP, 2",
+         "hip": false
+        },
+        {
+         "n": "4",
+         "maila": 1,
+         "f": "<math display=\"inline\"><mrow><mi>?</mi><mo>∀</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mo>∀</mo><mi>x</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi><mo>↔</mo><mi>y</mi><mo>=</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "",
+         "hip": false
+        },
+        {
+         "n": "5",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mi>?</mi><mo>∀</mo><mi>x</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi><mo>↔</mo><mi>y</mi><mo>=</mo><msub><mi>z</mi><mn>0</mn></msub></mrow></math>",
+         "testua": "",
+         "hip": false
+        },
+        {
+         "n": "6",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mi>?</mi><mo>∀</mo><mi>x</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi><mo>→</mo><mi>y</mi><mo>=</mo><msub><mi>z</mi><mn>0</mn></msub></mrow></math>",
+         "testua": "",
+         "hip": false
+        },
+        {
+         "n": "7",
+         "maila": 4,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi></mrow></math>",
+         "testua": "",
+         "hip": true
+        },
+        {
+         "n": "8",
+         "maila": 4,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi></mrow></math>",
+         "testua": "EG, 7",
+         "hip": false
+        },
+        {
+         "n": "9",
+         "maila": 4,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>x</mi></mrow></math>",
+         "testua": "EG, 3",
+         "hip": false
+        },
+        {
+         "n": "10",
+         "maila": 4,
+         "f": "<span class=\"j-mat-luzea\"><math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>u</mi><mo>,</mo><mi>w</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>y</mi><mo>∧</mo><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>w</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>y</mi><mo>→</mo><mi>u</mi><mo>=</mo><mi>w</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math></span>",
+         "testua": "prem. <math display=\"inline\"><msub><mi>α</mi><mn>2</mn></msub></math>",
+         "hip": false
+        },
+        {
+         "n": "11",
+         "maila": 4,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi><mo>∧</mo><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>x</mi><mo>→</mo><mi>y</mi><mo>=</mo><msub><mi>z</mi><mn>0</mn></msub></mrow></math>",
+         "testua": "GEG, 10",
+         "hip": false
+        },
+        {
+         "n": "12",
+         "maila": 4,
+         "f": "<math display=\"inline\"><mrow><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi><mo>∧</mo><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>x</mi></mrow></math>",
+         "testua": "IC, 8, 9",
+         "hip": false
+        },
+        {
+         "n": "13",
+         "maila": 4,
+         "f": "<math display=\"inline\"><mrow><mi>y</mi><mo>=</mo><msub><mi>z</mi><mn>0</mn></msub></mrow></math>",
+         "testua": "MP, 11, 12",
+         "hip": false
+        },
+        {
+         "n": "14",
+         "maila": 3,
+         "f": "<math display=\"inline\"><mrow><mi>?</mi><mi>y</mi><mo>=</mo><msub><mi>z</mi><mn>0</mn></msub><mo>→</mo><mo>∀</mo><mi>x</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi></mrow></math>",
+         "testua": "",
+         "hip": false
+        },
+        {
+         "n": "15",
+         "maila": 4,
+         "f": "<math display=\"inline\"><mrow><mi>y</mi><mo>=</mo><msub><mi>z</mi><mn>0</mn></msub></mrow></math>",
+         "testua": "",
+         "hip": true
+        },
+        {
+         "n": "16",
+         "maila": 4,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>u</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>u</mi><mo>=</mo><msub><mi>z</mi><mn>0</mn></msub><mo>→</mo><mo>∀</mo><mi>x</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "II, 3",
+         "hip": false
+        },
+        {
+         "n": "17",
+         "maila": 4,
+         "f": "<math display=\"inline\"><mrow><mi>y</mi><mo>=</mo><msub><mi>z</mi><mn>0</mn></msub><mo>→</mo><mo>∀</mo><mi>x</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi></mrow></math>",
+         "testua": "EG, 16",
+         "hip": false
+        },
+        {
+         "n": "18",
+         "maila": 4,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi></mrow></math>",
+         "testua": "MP, 17, 15",
+         "hip": false
+        },
+        {
+         "n": "19",
+         "maila": 2,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi><mo>↔</mo><mi>y</mi><mo>=</mo><msub><mi>z</mi><mn>0</mn></msub></mrow></math>",
+         "testua": "IB, 6, 14",
+         "hip": false
+        },
+        {
+         "n": "20",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∃</mo><mi>z</mi><mo>∀</mo><mi>y</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mo>∀</mo><mi>x</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi><mo>↔</mo><mi>y</mi><mo>=</mo><mi>z</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+         "testua": "IP, 4",
+         "hip": false
+        },
+        {
+         "n": "21",
+         "maila": 0,
+         "f": "<math display=\"inline\"><mrow><mo>∀</mo><mi>x</mi><mi>f</mi><mrow><mo stretchy=\"true\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>ι</mi><mi>y</mi><mo>∀</mo><mi>x</mi><mi>f</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mi>x</mi><mo stretchy=\"true\" form=\"postfix\">)</mo></mrow><mo>=</mo><mi>x</mi></mrow></math>",
+         "testua": "DP, 20",
+         "hip": false
+        }
+       ]
       },
       {
        "mota": "taula",

@@ -196,7 +196,8 @@ KAPITULUAK["02td_01termodinamika"] = {
        "mota": "testua",
        "html": "Esta sección se construye a partir de los materiales propios del usuario. El criterio no es hacer un resumen, sino recoger el contenido de las transparencias de forma íntegra y desarrollada: conservando los pasos, las fórmulas, los razonamientos, los esquemas de las figuras y las dudas que aparecen en la fuente."
       }
-     ]
+     ],
+     "barne": true
     }
    ]
   },
@@ -19323,7 +19324,8 @@ KAPITULUAK["02td_01termodinamika"] = {
      "mota": "testua",
      "html": "Encabezamientos, fuentes y notas de transcripción de los tres bloques de la colección original (Ejercicios / Exámenes / Controles), guardados aquí; los problemas están ahora en sus temas, y el origen en la etiqueta."
     }
-   ]
+   ],
+   "barne": true
   },
   {
    "id": "a70",
