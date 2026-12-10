@@ -193,6 +193,10 @@ window.esc = esc;
   };
   const ezkutua = n => n && n.nodeType === 1 && n.classList.contains("j-barne");
   function barnekoak(root){
+    // (2026-12-10, egilearen agindua: «ocúltalo como los códigos internos») ITURRIA eta ITZULGAI kutxak OSORIK ezkutuan:
+    // xehetasunak jatorrizko ikastaroaren egilearen izena eta urtea erakusten zituen (hirugarren baten izena web publikoan).
+    // Datuetan jarraitzen dute; ?barne=1ekin ikusten dira. Fitxetan kopiatuta daudenak ere bai.
+    (root || document).querySelectorAll(".j-iturria:not(.j-barne), .j-itzulgai:not(.j-barne)").forEach(k => k.classList.add("j-barne"));
     (root || document).querySelectorAll("code:not(.j-barne):not(.j-kodea)").forEach(c => {
       const iturriKutxa = c.parentNode.classList && (c.parentNode.classList.contains("j-iturria") || c.parentNode.classList.contains("j-itzulgai"));
       if (!(FITX.test(c.textContent.trim()) || (iturriKutxa && KOADERNO.test(c.textContent.trim())))) return;

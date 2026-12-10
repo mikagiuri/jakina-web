@@ -241,7 +241,7 @@ function kapOrriaErakutsi(gakoa, k, non){
   const aurrekoKap = gi > 0 ? txartela("#kapitulua/" + gakoak[gi - 1], "← Anterior", KATALOGOA[gakoak[gi - 1]].azala) : "<span></span>";
   const hurrengoKap = gi < gakoak.length - 1 ? txartela("#kapitulua/" + gakoak[gi + 1], "Siguiente →", KATALOGOA[gakoak[gi + 1]].azala) : "";
   // (2026-12-09) «Iturburua» oina: datuetan dago, ikasleari ezkutatuta (j-barne); ?barne=1ekin ikusten da
-  const iturburua = '<p class="kap-iturburua j-barne">Iturburua: <code class="j-barne">edicion2/' + esc(k.iturburua) + "</code> (JAKINA, Typst).</p>";
+  const iturburua = '<p class="kap-iturburua j-barne">Fuente: <code class="j-barne">edicion2/' + esc(k.iturburua) + "</code> (JAKINA, Typst).</p>";
   let html;
   if (!orriak){
     // kapitulu laburra: lehen bezala, dena orri batean
