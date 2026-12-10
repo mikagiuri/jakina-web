@@ -1779,7 +1779,7 @@ KAPITULUAK["05mk_07oszilazioak"] = {
     {
      "mota": "irudia",
      "oina": "Modos normales del sistema de la figura 7.19 con <em>Mathematica</em>.",
-     "src": "../media/irudiak/4c9b069a7b76aed5.svg",
+     "src": "../media/irudiak/8adc606a17e8c707.svg",
      "zabalera": 3
     },
     {

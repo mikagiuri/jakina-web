@@ -1779,8 +1779,8 @@ KAPITULUAK["05mk_07oszilazioak"] = {
     {
      "mota": "irudia",
      "oina": "7.19 irudiko sistemaren modu normalak <em>Mathematica</em>-ren bidez.",
-     "src": "media/irudiak/4c9b069a7b76aed5.svg",
-     "zabalera": 3
+     "src": "media/irudiak/8adc606a17e8c707.svg",
+     "zabalera": 689
     },
     {
      "mota": "testua",
